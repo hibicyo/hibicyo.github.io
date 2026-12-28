@@ -1,7 +1,7 @@
 {
   "name": "日々账本",
   "short_name": "日々账本",
-  "description": "在日本生活的记账本：円・元・$ 混着记，告诉你今天还能花多少。",
+  "description": "在日本生活的记账本：多种货币混着记，告诉你今天还能花多少。",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
