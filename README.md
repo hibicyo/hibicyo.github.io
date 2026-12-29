@@ -32,7 +32,7 @@
 |---|---|
 | `index.html` | 整个应用 |
 | `fonts/` | 数字字体 Barlow Semi Condensed（SIL OFL 1.1） |
-| `ocr/` | 识别图片文字用的数据（PP-OCRv6，Apache 2.0，见 `ocr/NOTICE.txt`） |
+| `ocr/` | 识别图片文字用的数据（PP-OCRv6，Apache 2.0，见 `ocr/NOTICE.txt`）；内置的日本店铺名单以 name-suggestion-index 公开数据为基础（BSD 3-Clause，见 `ocr/SHOPS-LICENSE.txt`） |
 | `version.json` | 当前版本号，手机上开着的旧页面靠它换到新版 |
 | `sw.js` | 离线打开 |
 | `manifest.webmanifest`、`*.png` | 主屏幕图标 |

@@ -333,6 +333,9 @@ const I18N = {
  "deleted":["已删除","削除しました","Deleted"],
  "scan.wait":["照片只在手机上识别，不会上传。第一次要下载约 12MB 的识别数据，之后不用再下载。","写真は端末内で読み取り、アップロードしません。初回のみ約12MBをダウンロードします。","Read on your device, never uploaded. The first time downloads about 12 MB, just once."],
  "scan.stop":["停止","中止","Stop"],
+ "scan.kept":["已记下，「{0}」这个店名也记住了","記録しました。店名「{0}」も覚えました","Saved, and I will remember “{0}”"],
+ "scan.old":["来过这家店，按上次填好了","前にも行ったお店です。前回のとおりに入れました","You have been here before, so it is filled in like last time"],
+ "scan.vague":["店名的字比较花，不对就改一下，下次会记得","店名が読みにくいロゴでした。直すと次から覚えます","The shop name was hard to read. Correct it once and it will be remembered"],
  "scan.saved":["已记下 {0} {1}","記録しました {0} {1}","Saved {0} {1}"],
  "undo":["撤销","取り消す","Undo"],
  "scan.again":["手机内存不够，页面刚才被关掉了。请再选一次照片","メモリ不足でページが閉じられました。もう一度写真を選んでください","Your phone ran low on memory and closed the page. Please pick the photo again."],
@@ -769,7 +772,7 @@ const VI = {
  "ed.fxRate":"Tỷ giá của bạn {0} · {1}","ed.loss":"mất khoảng {0}","ed.gain":"lợi hơn thị trường {0}",
  "ed.scanned":"Đã đọc từ ảnh. Kiểm tra số tiền rồi chạm một mục","ed.scannedLow":"Không thấy tổng tiền. Bạn nhập tay nhé",
  "saved":"Đã ghi","updated":"Đã cập nhật","deleted":"Đã xóa",
- "scan.wait":"Ảnh chỉ được đọc trên máy bạn, không tải lên mạng. Lần đầu cần tải khoảng 12 MB, chỉ một lần.","scan.stop":"Dừng","scan.saved":"Đã ghi {0} {1}","undo":"Hoàn tác",
+ "scan.wait":"Ảnh chỉ được đọc trên máy bạn, không tải lên mạng. Lần đầu cần tải khoảng 12 MB, chỉ một lần.","scan.stop":"Dừng","scan.kept":"Đã ghi và nhớ tên cửa hàng “{0}”","scan.old":"Bạn đã đến đây rồi, đã điền như lần trước","scan.vague":"Tên cửa hàng khó đọc. Sửa một lần, lần sau sẽ nhớ","scan.saved":"Đã ghi {0} {1}","undo":"Hoàn tác",
  "scan.again":"Máy thiếu bộ nhớ nên trang vừa bị đóng. Hãy chọn lại ảnh",
  "scan.fail":"Không đọc được ảnh này. Hãy thử ảnh khác hoặc nhập tay",
  "st.cat":"Tiền đi đâu","st.pay":"Theo cách trả","st.paySub":"Tiền quẹt thẻ sẽ trừ vào tháng sau, nhớ để dành","st.empty":"Tháng này chưa chi gì","unset":"Chưa chọn",
@@ -914,7 +917,7 @@ const firstCat=(kind,want)=>{const l=catsOf(kind);return l.some(c=>c[0]===want)?
 /* a shop or bill type that contains the name of a category the person made: "瑞幸咖啡" → 咖啡 */
 function ownMatch(text){const k=nk(text);if(!k||k.length>80)return null;const c=catList.find(c=>c[5]==="exp"&&c[0].startsWith("c_")&&!catOffs.has(c[0])&&nk(c[2]).length>1&&k.includes(nk(c[2])));return c?c[0]:null}
 
-const DEFAULT_SETTINGS = {base:"JPY", curs:null, home:null, rates:{JPY:1,CNY:24.11,USD:162}, budget:0, lang:null, fixed:[], plans:[], learn:{}, myRates:null, income:0};
+const DEFAULT_SETTINGS = {base:"JPY", curs:null, home:null, rates:{JPY:1,CNY:24.11,USD:162}, budget:0, lang:null, fixed:[], plans:[], learn:{}, shops:{}, myRates:null, income:0};
 const ICON = {
   down:'<path d="M6 9l6 6 6-6"/>',
   search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
@@ -960,7 +963,7 @@ function cleanData(j){
   }
   const s=obj(j.settings),d=clone(DEFAULT_SETTINGS);
   const settings=Object.assign(d,s,{base:cur(s.base),curs:Array.isArray(s.curs)?["JPY",...new Set(s.curs.filter(c=>typeof c==="string"&&CUR[c]&&c!=="JPY"))]:null,home:typeof s.home==="string"&&CUR[s.home]&&s.home!=="JPY"?s.home:null,budget:pos(s.budget),income:pos(s.income),cats,fam:cleanFam(s.fam),lang:LI[s.lang]!=null?s.lang:null,
-    rates:Object.assign(cleanR(s.rates),{JPY:1}),learn:obj(s.learn),
+    rates:Object.assign(cleanR(s.rates),{JPY:1}),learn:obj(s.learn),shops:Object.fromEntries(Object.entries(obj(s.shops)).filter(([k,v])=>/^(?:T\d{13}|0\d{9,10}|=.{2,40})$/.test(k)&&Array.isArray(v)&&typeof v[0]==="string"&&v[0]).slice(-900).map(([k,v])=>[k,[v[0].slice(0,40),str(v[1],20)]])),
     myRates:s.myRates&&pos(s.myRates.jpyPerCNY)&&pos(s.myRates.jpyPerUSD)?Object.assign({},s.myRates,{x:cleanX(s.myRates.x)}):null,
     fixed:(Array.isArray(s.fixed)?s.fixed:[]).filter(r=>r&&r.id&&pos(r.amt)).map(r=>Object.assign({},r,{type:r.type==="inc"?"inc":"exp",cur:cur(r.cur),name:str(r.name,30),day:Math.min(31,Math.max(1,r.day|0||1)),cat:catMap[r.cat]?r.cat:"other",posted:Array.isArray(r.posted)?r.posted:[]})),
     plans:(Array.isArray(s.plans)?s.plans:[]).filter(p=>p&&p.id&&pos(p.amt)).map(p=>Object.assign({},p,{cur:cur(p.cur),name:str(p.name,30),m:Math.min(12,Math.max(1,p.m|0||1)),rep:p.rep==="y"?"y":"o"}))});
@@ -1061,10 +1064,67 @@ const RULES=[
  ["med",["病院","クリニック","医院","歯科","調剤薬局","診療所","诊所"]],
  ["tax",["区役所","市役所","国民年金","住民税","国民健康保険","年金事務所","ふるさと納税","さとふる","ふるなび"]]
 ].map(([c,kw])=>[c,kw.map(nk)]);
+/* shops of Japan: open brand data (name-suggestion-index, BSD-3-Clause) with our own additions; one line per category, name=other spelling */
+const SHOPS=`mart:オーケー=OKストア,ライフ=LIFE,コープみらい,ユーコープ,コープデリ,パルシステム,生活クラブ,文化堂,三和,フードワン,食品館あおば,そうてつローゼン,西鉄ストア,京王ストア,小田急OX=ODAKYUOX,京成ストア,リブレ京成,クイーンズ伊勢丹,紀ノ国屋=KINOKUNIYA,明治屋,カルディコーヒーファーム=カルディ=KALDI,北野エース,ジュピターコーヒー=ジュピター,信濃屋,やまや,カクヤス,ハローズ,ハローデイ,サンリブ,マルキョウ,トーホーストア,スーパー三和,アキダイ,スーパーみらべる=みらべる,よしや,サカガミ,マルマンストア,マルマンスタジオ,ココス ナカムラ,たいらや,エコス,ジャパンミート,肉のハナマサ=ハナマサ,プライスマート,ヤマイチ,富士シティオ,フーディアム,マルダイ,ワイズマート,カスミ,フードスクエア,ランドローム,せんどう,ナリタヤ,ヤックス,ベルク,マミーマート,ロヂャース,フレッセイ,とりせん,ビッグハウス,ウジエスーパー,ヨークベニマル,ヤマザワ,ユニバース,マックスバリュ=MAXVALU,ダイイチ,東光ストア,北雄ラッキー,原信,ウオロク,チャレンジャー,アオーレ,バロー,クスリのアオキ,アルビス,大阪屋ショップ,バンビーナ,ゲンキー,フィール,アオキスーパー,ナフコ不二屋,サンヨネ,遠鉄ストア,しずてつストア,マックスバリュ東海,ぎゅーとら,オークワ,松源,平和堂=HEIWADO,フレスコ,フレッシュバザール,さとう,ハートフレンド,イズミヤ,関西スーパー,コノミヤ,サタケ,スーパー玉出,玉出,ラ・ムー=LAMU,ディオ,マルアイ,山陽マルナカ,ハピーズ,ニシナ,天満屋ハピータウン,フジ,マルヨシセンター,キョーエイ,サニーマート,サンプラザ,サニー,マルショク,ルミエール,トライアル=TRIAL,ミスターマックス=MRMAX,スーパーセンタートライアル,タイヨー,ニシムタ,Aコープ=エーコープ=ACOOP,サンエー,かねひで,リウボウストア,ユニオン,ビッグ・エー=BIGA=ビッグA,ジェーソン,業務スーパー,ドン・キホーテ=ドンキ=DONQUIJOTE,ピカソ,メガドンキ,コストコ=COSTCO,成城石井=SEIJOISHII,西友=SEIYU,東急ストア,プレッセ,ピーコックストア,いなげや,サミット=サミットストア=SUMMIT,マルエツ=MARUETSU,ヤオコー=YAOKO,ロピア=LOPIA,オオゼキ,まいばすけっと=MYBASKET,セブン-イレブン=7ELEVEN=SEVENELEVEN,ローソン=LAWSON,ローソンストア100=LAWSONSTORE100,ナチュラルローソン=NATURALLAWSON,ファミリーマート=ファミマ=FAMILYMART,ミニストップ=MINISTOP,デイリーヤマザキ=DAILYYAMAZAKI,ニューデイズ=NEWDAYS,セイコーマート=SEICOMART,ポプラ,アンスリー,トモニー,キオスク=KIOSK,BeSTA,陽光城,華僑服務社,友誼商店,永祥生鮮館,聯合市場,中国貿易公司,海羽日本,アジアスーパーストア,ソウル市場,韓国広場,新大久保 イスラム横丁,ヤマザキショップ,セイムス,伊勢丹=ISETAN,三越=MITSUKOSHI,高島屋=TAKASHIMAYA,大丸=DAIMARU,松坂屋,西武百貨店,そごう,東武百貨店,小田急百貨店,京王百貨店,阪急百貨店,阪神百貨店,近鉄百貨店,あべのハルカス,イオンモール,イオンスタイル=AEONSTYLE,ららぽーと=LALAPORT,Bio C' Bon,C!ty'super=citysuper,MEGAドン・キホーテ=MEGA Don Quijote=MegaDonki,MEGAドン・キホーテUNY=MEGA Don Quijote UNY,アコレ=Acolle,アピタ=APITA,イオン=AEON,イオンスーパーセンター=AEON SUPERCENTER,イトーヨーカドー=Ito-Yokado=イトーヨーカ堂,オーケーストア=OK Store,オリンピック=Olympic,グルメシティ=Gourmet City,コープ=CO・OP,コープこうべ=Co-op Kobe,コープさっぽろ=COOP SAPPORO,コモディイイダ=Comodi-iida,ザ・ビッグ=THE BIG,ザ・ビッグ エクスプレス=THE BIG Express,サンディ=Sundi,シティ,シティマート=CITY mart,スーパーアークス=SUPER ARCS,スーパーアルプス=Super Alps,スーパーバリュー=Super Value,ダイエー=Daiei,ツルヤ=Tsuruya,デイリーカナート=Daily Qanat=Izumiya,デイリーカナートイズミヤ=Daily Qanat Izumiya,デリシア=Delicia,トウズ=Tou's,ドン・キホーテUNY=Don Quijote UNY=Donki,ピアゴ=PIAGO,フジグラン=Fuji GRAND,フレスタ=Fresta,フレンドマート=Friend Mart,ベイシア=Beisia,ベルクス=Bel'x,マツモト=Matsumoto,マルエツプチ=Maruetsu Petit,マルナカ=Marunaka,ヤマナカ=Yamanaka,ユーパレット=Gyomu Super=YOU Palette,ゆめタウン=YouMe Town,ヨークマート=YorkMart,ラッキー=LUCKY,ラッキーマート=LUCKY mart,ラルズマート=RALSE MART,万代=Mandai,東武ストア=Tobu Store,相鉄ローゼン=Sotetsu Rosen,綿半スーパーセンター=Watahan Super Center,阪急オアシス=Hankyu OASIS,日本経済新聞=The Nikkei,朝日新聞=Asahi Shimbun,毎日新聞=Mainichi Shimbun=毎日ニュースポート,産経新聞=Sankei Shimbun=サンケイ新聞,読売新聞=Yomiuri Shimbun,アリオ=Ario,アル・プラザ=AL.PLAZA,キヨスク,トークス=toks,ローソンプラストークス=LAWSON+toks=ローソン+トークス,ロッテ免税=Lotte Duty Free,miniピアゴ=mini Piago=ミニピアゴ,コミュニティ・ストア=Community Store,スリーエフ=Three F,セーブオン=Save On,ファミマ!!=Famima!!,ローソン・スリーエフ=LAWSON+Three F=Lawson Three F=LAWSON+スリーエフ,ローソン・ポプラ=LAWSON+Poplar=Lawson Poplar=LAWSON+ポプラ,ニュー・クイック=New-Quick,リカーマウンテン=Liquor Mountain
+food:コメダ珈琲店=コメダ=KOMEDA,スターバックスコーヒー=スターバックス=STARBUCKS,ドトールコーヒーショップ=ドトール=DOUTOR,タリーズコーヒー=タリーズ=TULLYS,エクセルシオールカフェ=EXCELSIOR,サンマルクカフェ=サンマルク,プロント=PRONTO,ベローチェ,カフェ・ド・クリエ,ルノアール,星乃珈琲店,上島珈琲店,倉式珈琲店,高倉町珈琲,むさしの森珈琲,椿屋珈琲,猿田彦珈琲,ブルーボトルコーヒー=BLUEBOTTLECOFFEE,丸福珈琲店,マクドナルド=MCDONALDS=マック,モスバーガー=MOSBURGER,ケンタッキーフライドチキン=ケンタッキー=KFC,バーガーキング=BURGERKING,ロッテリア,ゼッテリア,フレッシュネスバーガー,サブウェイ=SUBWAY,シェイクシャック=SHAKESHACK,ミスタードーナツ=MISTERDONUT=ミスド,クリスピー・クリーム・ドーナツ=KRISPYKREME,サーティワンアイスクリーム=BASKINROBBINS=サーティワン,ハーゲンダッツ,コールドストーン,ゴンチャ=GONGCHA=貢茶,春水堂,蜜雪冰城=MIXUE,一點點,CoCo都可,すき家=SUKIYA,吉野家=YOSHINOYA,松屋=MATSUYA,なか卯,松のや,かつや,やよい軒,大戸屋,伝説のすた丼屋=すた丼屋,東京チカラめし,てんや,天丼てんや,CoCo壱番屋=カレーハウスCOCO壱番屋=ココイチ=COCOICHI,ゴーゴーカレー,日乃屋カレー,もうやんカレー,サイゼリヤ=SAIZERIYA,ガスト,バーミヤン,ジョナサン,夢庵,しゃぶ葉,ステーキガスト,藍屋,デニーズ=DENNYS,ロイヤルホスト=ROYALHOST,ココス,ジョイフル,ビッグボーイ,びっくりドンキー,ジョリーパスタ,オリーブの丘,華屋与兵衛,和食さと,和食麺処サガミ,とんでん,木曽路,スシロー=SUSHIRO,くら寿司=KURASUSHI,はま寿司,かっぱ寿司,魚べい,元気寿司,銚子丸,すし銚子丸,がってん寿司,すしざんまい,梅丘寿司の美登利,根室花まる,トリトン,丸亀製麺=MARUGAMESEIMEN,はなまるうどん,資さんうどん,山田うどん,ウエスト,富士そば=名代富士そば,ゆで太郎,小諸そば,箱根そば,いろり庵きらく,嵯峨谷,日高屋=熱烈中華食堂日高屋,幸楽苑,餃子の王将,大阪王将,ぎょうざの満洲,リンガーハット,天下一品,一蘭=ICHIRAN,一風堂=IPPUDO,来来亭,ラーメン魁力屋,ラーメン山岡家,町田商店,横浜家系ラーメン,蒙古タンメン中本,中本,らあめん花月嵐,れんげ食堂Toshu,三田製麺所,つけ麺専門店三田製麺所,博多天神,博多風龍,どうとんぼり神座,神座,味千ラーメン,桂花ラーメン,麺屋武蔵,AFURI=阿夫利,ラーメン二郎,牛角,焼肉きんぐ,焼肉ライク,安楽亭,叙々苑,トラジ,牛繁,七輪焼肉安安,焼肉キング,いきなり!ステーキ,ステーキのどん,ブロンコビリー,やっぱりステーキ,ペッパーランチ,とんかつ和幸,和幸,さぼてん,新宿さぼてん,とんかつまい泉,まい泉,スープストックトーキョー=SOUPSTOCKTOKYO,ねぎし,牛たんねぎし,利久,築地銀だこ=銀だこ,ほっともっと,ほっかほっか亭,オリジン弁当,キッチンオリジン,本家かまどや,おむすび権米衛,崎陽軒,柿安,RF1,神戸コロッケ,まつおか,おぼんdeごはん,海底撈火鍋=海底捞=HAIDILAO,小肥羊,小尾羊,沙県小吃=沙县小吃,楊国福麻辣湯=楊国福,張亮麻辣湯,七宝麻辣湯,馬子禄牛肉麺,蘭州拉麺,味坊,鼎泰豊=DINTAIFUNG,南翔饅頭店,紅虎餃子房,フォー24,ドミノ・ピザ=DOMINOS,ピザーラ=PIZZALA,ピザハット=PIZZAHUT,銀のさら,ピザポケット,UberEats=ウーバーイーツ,出前館,Wolt,シャトレーゼ,不二家=FUJIYA,銀座コージーコーナー=コージーコーナー,ルピシア,とらや,文明堂,ヴィ・ド・フランス=VIEDEFRANCE,サンジェルマン,アンデルセン=ANDERSEN,神戸屋キッチン,神戸屋,ドンク=DONQ,リトルマーメイド,ポンパドウル,メゾンカイザー=MAISONKAYSER,パンの田島,乃が美,銀座に志かわ,ブーランジェリー,山崎製パン,おかしのまちおか,二木の菓子,551蓬莱,551HORAI,Lola's Cupcakes,Sadaharu Aoki,京樽=Kyotaru,シェ・レカミエ,Godiva,エーワンベーカリー=A-1 Bakery,てつおじさんの店=Uncle Tetsu's Cheesecake,Hachiban Ramen=Ramen Number 8 Shop=no.8 ramen,Lina Stores,LITTLE SHEEP=xiao fei yang,Mo-Mo Paradise=momo,ラーメン暖暮=Ramen Danbo,Sizzler,The Old Spaghetti Factory,The Original Pancake House=original pancake house,Tim Ho Wan,あさくま=Asakuma,かごの屋,カプリチョーザ=Capricciosa,からやま=Karayama,から好し=Karayoshi,くるまやラーメン=Kurumaya Ramen,サガミ=Sagami,しゃぶしゃぶ温野菜,すたみな太郎=Stamina Taro,ステーキ宮=Steak Miya,トマト＆オニオン=Tomato & Onion,ばんどう太郎=Bando Taro,らーめん山頭火=Hokkaido Ramen Santouka,ワンカルビ,三商巧福=Mercuries Food=Mercuries Group=マーキュリーズ・アンド・アソシエイツ,丸源ラーメン=Marugen Ramen,増田屋,张亮麻辣烫=Zhangliang Spicy Hot Pot,杨国福麻辣烫=Yangguofu Spicy Hot Pot,焼肉トラジ=Yakiniku Toraji,Eggslut,Guzman y Gomez,Teddy's Bigger Burgers,ウェンディーズ=Wendy's,ちよだ鮨=Chiyoda Sushi,どんどん亭=Dondontei,ピザ・カリフォルニア=Pizza California,ファーストキッチン=First Kitchen,小僧寿し=Kozosushi,杵屋麦丸=Kineya Mugimaru,道とん堀=Dohtonbori,ベックスコーヒーショップ=BECK'S COFFEE SHOP=beck's coffe shop,薡茶=Ding Tea,Flash Coffee,Starbucks Reserve,Streamer Coffee Company,Stumptown Coffee Roasters,カフェ・ベローチェ=CAFE VELOCE,珈琲館=Kohikan,珍煮丹=Truedan=トゥルーダン
+social:鳥貴族=TORIKIZOKU,磯丸水産,和民=ワタミ,ミライザカ,三代目鳥メロ,鳥メロ,白木屋,魚民,笑笑,山内農場,目利きの銀次,千年の宴,塚田農場,庄や,日本海庄や,大庄水産,やるき茶屋,つぼ八,甘太郎,土間土間,はなの舞,さかなや道場,串カツ田中,串家物語,一軒め酒場,金の蔵,新時代,それゆけ!鶏ヤロー,世界の山ちゃん,風来坊,養老乃瀧,八剣伝,や台ずし,赤から,肉汁餃子のダンダダン,ダンダダン酒場,晩杯屋,清龍,HUB,ビアホールライオン,銀座ライオン,くいもの屋わん,串かつでんがな=Kushikatsu Dengana,Coyote Ugly=Coyote Ugly Saloon
+daily:マツモトキヨシ=マツキヨ=MATSUMOTOKIYOSHI,ウエルシア=ウエルシア薬局=WELCIA,スギ薬局=スギドラッグ,ツルハドラッグ=ツルハ,サンドラッグ=SUNDRUG,ココカラファイン=COCOKARAFINE,クリエイトエス・ディー=クリエイトSD,コスモス薬品=ドラッグストアコスモス=ディスカウントドラッグコスモス,カワチ薬品,ドラッグセイムス,富士薬品,トモズ=TOMODS,くすりの福太郎,ぱぱす,OSドラッグ,ダイコクドラッグ,コクミン,キリン堂,ドラッグイレブン,ウォンツ,ザグザグ,レデイ薬局,V・ドラッグ,杏林堂,薬王堂,サツドラ,サッポロドラッグストアー,アインズ&トルペ,ダイソー=DAISO,セリア=SERIA,キャンドゥ=CANDO,ワッツ,スリーコインズ=3COINS,スタンダードプロダクツ=STANDARDPRODUCTS,THREEPPY,サンキューマート,ニトリ=NITORI,ニトリデコホーム,無印良品=MUJI,イケア=IKEA,ロフト=LOFT,ハンズ=東急ハンズ=HANDS,PLAZA,アットコスメストア=@COSMESTORE,フランフラン=FRANCFRANC,ナチュラルキッチン,アフタヌーンティー=AFTERNOONTEA,ヨドバシカメラ=ヨドバシ=YODOBASHI,ビックカメラ=BICCAMERA,ヤマダデンキ=ヤマダ電機=YAMADA,ケーズデンキ,エディオン=EDION,ノジマ=NOJIMA,ジョーシン=JOSHIN,コジマ=コジマ×ビックカメラ,ソフマップ,ドスパラ,パソコン工房,アップルストア=APPLESTORE,カインズ=CAINZ,コーナン,DCM=DCMカーマ=DCMダイキ=DCMホーマック=DCMケーヨーデイツー,コメリ,ビバホーム,島忠=島忠ホームズ,ナフコ,ロイヤルホームセンター,ジョイフル本田,ユニディ,ドイト,西松屋,アカチャンホンポ=赤ちゃん本舗,トイザらス=TOYSRUS,ベビーザらス,ペットの専門店コジマ,ブックオフ=BOOKOFF,ハードオフ=HARDOFF,セカンドストリート=2NDSTREET,トレジャーファクトリー,オフハウス,駿河屋,郵便局=日本郵便,ヤマト運輸=クロネコヤマト,佐川急便,ポニークリーニング,白洋舎,AMAZON=アマゾン,100えんハウス レモン=100 House Lemon,ダイレックス=Direx,イエロー・サブマリン=Yellow Submarine,ホビーオフ=Hobby Off,買取王国=Treasure Bomb,カメラのキタムラ=Kitamura Camera=カメラのキタムラ(kitamura co. ltd.),コイデカメラ=Koide Camera,パレットプラザ=Palette Plaza,イオンペット=Aeonpet,大黒屋=Daikokuya,アコム=Acom,プロミス=Promise,カギの110番=Kagi110,カギの救急車=Key Ambulancy,The Conran Shop,京王アートマン=Keio Atman=アートマン,パッケージプラザ=Package Plaza,青山フラワーマーケット=Aoyama Flower Market,100満ボルト=100 Man Volt=100mv,あきばお〜=Akibaoo=あきばお~,デンキチ=Denkichi,ベスト電器=Best Denki,うさちゃんクリーニング=Usachan Cleaning,ダイヤクリーニング=Dia Cleaning,タカケンサンシャイン=Takaken Sunshine=タカケンクリーング,ポニー=Pony,ホワイト急便=WHITE EXPRESS,ヤングドライ=Young Dry,ディーシーエム,DCMニコット=DCM nicot,アマノ=Amano,カインズホーム=cainz home,ケーヨーデイツー,コーナンPRO=Kohnan=Kohnan PRO,コメリPRO=KOMERI=Komeri PRO,コメリハード&グリーン=Komeri Hard & Green,コメリパワー=Komeri Power,ジョイフルエーケー=Joyful AK=ジョイフルAK,スーパービバホーム=SUPER VIVA Home=VIVA Home,ホーマックニコット=Homac nicot,ロイヤルプロ=Royal Home Center=Royal Pro,綿半ホームエイド=Watahan Home Aid,資生堂=Shiseido,アクセア=Accea,PCデポ=PC Depot=ピーシーデポ,アプライド=Applied,イオシス=IOSYS,じゃんぱら=Janpara,ツクモ=TSUKUMO,ウェルパーク=Welpark,オーエスドラッグ=OS Drug,クリエイト薬局=Create Pharmacy,コスモス,スーパードラッグひまわり=Super Drug Himawari,セイジョー=Seijo,フィットケアデポ=Fit Care DEPOT
+cloth:ユニクロ=UNIQLO,ジーユー,しまむら=ファッションセンターしまむら,アベイル=AVAIL,ワークマン=WORKMAN,H&M,ZARA,GAP,ABCマート=ABCMART,エービーシー・マート,東京靴流通センター,シュープラザ,アシックス=ASICS,NIKE=ナイキ,アディダス=ADIDAS,スポーツオーソリティ,ゼビオ=スーパースポーツゼビオ=XEBIO,アルペン,スポーツデポ,ムラサキスポーツ,洋服の青山,アオキ=AOKI,はるやま,コナカ,ビームス=BEAMS,ユナイテッドアローズ=UNITEDARROWS,アーバンリサーチ,グローバルワーク=GLOBALWORK,ニコアンド=NIKOAND,ローリーズファーム=LOWRYSFARM,アースミュージック&エコロジー,ウィゴー=WEGO,ハニーズ,ライトオン,ルミネ=LUMINE,アトレ=ATRE,パルコ=PARCO,マルイ=OIOI,JINS=ジンズ,Zoff=ゾフ,眼鏡市場,パリミキ,メガネスーパー,和真メガネ,QBハウス=QBHOUSE,サンキューカット,プラージュ,イレブンカット,マジックミシン=Magic Machine,ラファ=Rapha,ゴルフ・ドゥ=Golf・Do,ゴルフパートナー=Golf Partner,Arche,Naot,つるや,靴専科=Kutsusenka,L.L.Bean,上州屋=Johshuya,オンデーズ=OWNDAYS,メガネストアー=Megane Store,メガネドラッグ=Megane Drug,メガネの三城=Megane no Miki=Paris Miki,ヨンドシー,ジュエルカフェ=Crane=Jewel Cafe=クレイン,ツツミ=Tsutsumi,周大福=Chow Tai Fook,カットコムズ=Cutcomz,カットファクトリー=Cut Factory,ファミリーカット1000=Family Cut 1000=ファミリーカット,Alice + Olivia,Eddie Bauer,エドウイン=EDWIN=エドウィン,桃太郎 ジーンズ=Momotaro Jeans,TravisMathew,エフワン=F-one,サンキ=Sanki,ジーンズメイト=Jeans Mate,シャンブル=Chambre,チュチュアンナ=tutuanna,バースデイ=Birthday,パシオス=Paseos,マックハウス=Mac-House
+fun:カラオケまねきねこ=まねきねこ,ビッグエコー=BIGECHO,カラオケ館,カラオケの鉄人,ジャンカラ=ジャンボカラオケ広場,JOYSOUND,コート・ダジュール,カラオケBanBan,ラウンドワン=ROUND1,GiGO,タイトーステーション=TAITOSTATION,namco=ナムコ,アドアーズ,モーリーファンタジー,快活CLUB=快活クラブ,マンボー,自遊空間,TOHOシネマズ=TOHOCINEMAS,109シネマズ,イオンシネマ,ユナイテッド・シネマ,MOVIX,新宿ピカデリー,TSUTAYA=蔦屋書店,ゲオ=GEO,アニメイト=ANIMATE,らしんばん,まんだらけ,東京ディズニーランド,東京ディズニーシー,ユニバーサル・スタジオ・ジャパン,富士急ハイランド,サンリオピューロランド,エニタイムフィットネス=ANYTIMEFITNESS,チョコザップ=CHOCOZAP,ゴールドジム=GOLDSGYM,コナミスポーツ,ティップネス,極楽湯,スパ銭,湯楽の里,ドーミーイン,東横INN,アパホテル=APAHOTEL,ルートイン,ホテルサンルート=Hotel Sunroute,Lotte Hotel=Lotte Hotels & Resorts,アパートメントホテルミマル=MIMARU Apartment Hotel,相鉄フレッサイン=Sotetsu Fresa Inn,スーパーホテル=Super Hotel,SureStay Plus,ホテルルートイン=Hotel Route Inn,東横イン=Toyoko Inn,山野楽器=Yamano Music,島村楽器=Shimamura Music,タワーレコード=Tower Records=タワレコ,ディスクユニオン=Disk Union,タムタム=TamTam,ポポンデッタ=Popondetta,リラク=Re.Ra.Ku,カラダファクトリー=Karada Factory,りらくる=RELXLE,キャスティング=Casting,タックルベリー=Tackle Berry,ケイ・ブックス=K-BOOKS,ジャンプショップ=Jump Shop=ジャンプ,ポケモンセンター,CycleBar,カーブス=Curves,コナミスポーツクラブ=Konami Sports Club,ジョイフィット=JOYFIT,メガロス=MEGALOS,アピナ=Apina,クラブセガ=Club Sega=Sega World=クラブsega,ピーアーク=P ARK,ガイア=GAIA,ダイナム=Dynam,マルハン=Maruhan,カラオケバンバン=Karaoke BanBan,シダックス=Shidax,ジョイサウンド,アプレシオ=Aprecio,コミック・バスター=Comic Buster,メディアカフェポパイ=Media Cafe Popeye
+study:紀伊國屋書店=紀伊国屋書店,丸善=MARUZEN,ジュンク堂書店=ジュンク堂,有隣堂,くまざわ書店,三省堂書店=三省堂,未来屋書店,八重洲ブックセンター,リブロ,文教堂,宮脇書店,旭屋書店,ブックファースト=BOOK1ST,未来屋,世界堂,伊東屋,あおい書店,オリオン書房=Orion Books,とらのあな=Comic Toranoana=Toranoana,メロンブックス=Melonbooks,公文=KUMON,九大進学会=Kyudai Shingakukai=SHINGAKUKAI,京大進学会=Kyodai Shingakukai,仙台練成会=RENSEIKAI=Sendai Renseikai,個別教室のトライ,函館練成会=Hakodate Renseikai,北大学力増進会,北見練成会=Kitami Renseikai,名大進学会=Meidai Shingakukai,小樽練成会=Otaru Renseikai,山形練成会=Yamagata Renseikai,岩見沢練成会=Iwamizawa Renseikai,日能研=Nichinoken,旭川練成会=Asahikawa Renseikai,明光義塾,札幌練成会=Sapporo Renseikai,東北大進学会=Tohokudai Shingakukai,東大進学会=Todai Shingakukai,東進ハイスクール=Toshin High School,東進衛星予備校=Toshin Eisei Yobiko,栄光ゼミナール=Eikoh Seminar=eikoh,滝川練成会=Takikawa Renseikai,畜大練成会=Chikudai Renseikai,秀英予備校=Shuei Yobiko,苫小牧練成会=Tomakomai Renseikai,釧路練成会=Kushiro Renseikai,青森練成会=Aomori Renseikai,ヤマハ音楽教室=Yamaha Music School,ECC外語学院,GABA,NOVA,シェーン英会話=Shane English School,セイハ英語学院=Seiha English Academy,ペッピーキッズクラブ=Peppy Kids Club,ベルリッツ=Berlitz
+trans:ENEOS=エネオス,出光=出光興産=アポロステーション=APOLLOSTATION,昭和シェル,コスモ石油,キグナス石油,ホクレンSS,タイムズ=タイムズパーキング=TIMES,三井のリパーク=リパーク=REPARK,NPC24H,コインパーク,エコロパーク,パラカ,ナビパーク,トラストパーク,名鉄協商パーキング,JR東日本,JR東海,JR西日本,JR九州,JR北海道,東京メトロ,都営地下鉄,東急電鉄,小田急電鉄,京王電鉄,西武鉄道,東武鉄道,京成電鉄,京急電鉄,相模鉄道,ニッポンレンタカー,トヨタレンタカー,オリックスレンタカー,タイムズカー,日本交通,国際自動車,帝都自動車交通,オートバックス=AUTOBACS,イエローハット,九州旅客鉄道=Kyushu Railway Company,北海道旅客鉄道=Hokkaido Railway Company,四国旅客鉄道=Shikoku Railway Company,東日本旅客鉄道,東海旅客鉄道=jr tokai,西日本旅客鉄道,名古屋鉄道=Nagoya Railroad,神戸電鉄,近畿日本鉄道=Kintetsu Railway Company,NTTル・パルク=NTT LePerc=ル・パルク,アップルパーク=Apple Park,パークジャパン=Park Japan,Cockpit,ENEOSフロンティア=Eneos Frontier,カーコンビニ倶楽部=Car Convenience Club,ガリバー=Gulliver,スズキアリーナ=Suzuki Arena,ダイハツ=Daihatsu,トヨタ=Toyota=トヨタカローラ=トヨタ自動車,ホンダ=Honda,日産=Nissan,アップガレージ=Up Garage,ジェームス,タイヤ館=Taiyakan,tokyobike,イオンバイク=Aeon Bike,サイクルスポット=Cycle Spot,サイクルベースあさひ=Cycle Base Asahi,ダイワサイクル=Daiwa Cycle,Dパーキング=D-Parking,SANパーク=SAN Park,カーエネクス=Carenex,エネオス エネジェット=ENEOS EneJet=enejet=esso,ジェイエイ-エスエス=JA-SS=ジェイエー,SOLATO,コストコ ガスステーション=Costco Gasoline=costco gas,コスモ=Cosmo,Jネットレンタカー,ガッツレンタカー=Guts Rent-a-car,ジャパンレンタカー=Japan Rent a Car,ニコニコレンタカー=NICONICO RENTACAR,日産レンタカー=NISSAN RENT A CAR,ベイバイク=baybike,Cyclocity=cyclocity Inc.,DATE BIKE=Docomo Bike Share,ecobike,ハローサイクリング=HELLO CYCLING=OpenStreet,ダイチャリ=DAICHARI=Sinanen Mobility+=シナネンモビリティ+,ちよくる=Chiyocle,つるがシェアサイクル=Tsuruga Share Cycle=株式会社 日本海コンサルタント,ドコモ・バイクシェア
+med:日本調剤,アイン薬局,クオール薬局,さくら薬局,そうごう薬局,なの花薬局,アイセイ薬局,ひまわり薬局,あい薬局=Ai Pharmacy=Drug Yutaka,オレンジ薬局,クオール,ドラッグユタカ,ププレひまわり薬局=Pupule Himawari Pharmacy,ユタカ調剤薬局=Yutaka Pharmacy,ホワイトエッセンス=White Essence
+phone:ドコモショップ=ドコモ=DOCOMO,ソフトバンク=SOFTBANK,ワイモバイル=YMOBILE,auショップ,UQスポット,楽天モバイル,ソフトバンクショップ=SoftBank Shop,テルル=Teluru`;
+const SHOP=(()=>{
+  const fold=x=>x.normalize("NFD").replace(/[\u3099\u309A]/g,"").replace(/[ァィゥェォッャュョヮぁぃぅぇぉっゃゅょゎ]/g,c=>String.fromCharCode(c.charCodeAt(0)+1)).replace(/口/g,"ロ").replace(/力/g,"カ").replace(/二/g,"ニ").replace(/工/g,"エ").replace(/[一ｰ]/g,"").replace(/0/g,"O").replace(/[1|!]/g,"I"); // what OCR takes for one another
+  /* words any shop may use: they never make two shops the same */
+  const COMMON=/ドラッグ(?:ストア)?|スーパー(?:マーケット)?|ストアー?|マート|マーケット|ホーム(?:センター)?|センター|ショップ|薬局|薬品|ラーメン|らーめん|うどん|そば|珈琲店?|コーヒー(?:ショップ)?|カフェ|カレー|ステーキ|バーガー|ピザ|寿司|鮨|焼肉|食堂|弁当|書店|ブックス?|クリニック|クリーニング|パーキング|パーク|デンキ|電器|カラオケ|ベーカリー|キッチン|レストラン|レンタカー|石油|百貨店|DRUG|STORE|MART|MARKET|CAFE|COFFEE|SHOP|PARKING|BAKERY|KITCHEN|BURGER/g;
+  let ex=null,L=null,memo=new Map(),ownKey="";
+  const add=(w,n,c)=>{const k=nk(w);if(k.length<2||ex.has(k))return;const f=fold(k),o={k,f,n,c,w,own:fold(k.replace(COMMON,"")).length};ex.set(k,o);L.push(o)};
+  function init(){
+    const mem=S.settings.shops||{},key=Object.keys(mem).length+":"+Object.values(mem).map(v=>v[0]).join();if(ex&&key===ownKey)return;ownKey=key;ex=new Map();L=[];memo.clear();
+    /* the shops this person goes to come first */
+    for(const [n,c] of Object.values(mem)){add(n,n,c);const b=n.replace(/\s+\S{1,14}店$/,"");if(b!==n&&nk(b).length>2)add(b,b,c)}
+    for(const line of SHOPS.split("\n")){const i=line.indexOf(":"),c=line.slice(0,i);if(i>0)for(const it of line.slice(i+1).split(",")){const ns=it.split("=");ns.forEach(w=>add(w,ns[0],c))}}
+  }
+  const tail=/^.{0,12}(?:店|支店|営業所|出張所|号館|売場|SS|ST)$/;
+  /* is a shop we know printed in this line, and does the line consist mostly of it? */
+  function find(text){
+    init();const k=nk(text).slice(0,40);if(k.length<2)return null;if(memo.has(k))return memo.get(k);let hit=null;if([0,2,3,4,5,6,7,8,9].some(n=>(!n||/店$/.test(k))&&SLIP.KINDS.test(k.slice(0,k.length-n))))return null;
+    /* where words end: at a space or a dot, or where the script changes */
+    const gap=[];{let g=true;for(const ch of text.normalize("NFKC")){const c=nk(ch);if(!c){if(!/[ーｰ\-]/.test(ch))g=true;continue}for(let i=0;i<c.length;i++){gap.push(g);g=false}}gap.push(true)}
+    const kindOf=c=>/[ァ-ヺ]/.test(c)?1:/[ぁ-ゖ]/.test(c)?2:/[A-Z0-9]/.test(c)?3:4,end=j=>j>=k.length||gap[j]||kindOf(k[j])!==kindOf(k[j-1])||kindOf(k[j])===4&&!/^.店$/.test(k.slice(j));
+    for(let l=Math.min(24,k.length);l>1&&!hit;l--)for(let i=0;i+l<=k.length;i++){const o=ex.get(k.slice(i,i+l));if(!o||!end(i+l))continue;const rest=k.slice(i+l),cjk=/[^\x00-\x7F]/.test(o.k);
+      if(l===k.length||!i&&tail.test(rest)&&!(l<4&&rest==="店")||l>=(cjk?4:5)&&(l/k.length>=.4||!i&&gap[i+l]&&l>4)&&(!i||o.own>2)){hit={n:o.n,c:o.c,exact:true,l};break}}
+    if(!hit&&k.length>3&&k.length<25){
+      const at=[];let q="";[...text].forEach((ch,i)=>{for(const c of fold(nk(ch))){q+=c;at.push(i)}});const has=new Set(q),m=q.length;let top=1e9;
+      for(const o of L){const n=o.f.length,max=o.own<4||o.own<5&&n<6?0:o.own<10?1:2;if(n<4||o.own<2||n>m+max)continue;let miss=0;for(const ch of o.f)if(!has.has(ch)&&++miss>max)break;if(miss>max)continue;
+        /* letters in front cost, apart from one: the picture beside a name is often read as a letter */
+        let row=[0,0],from=[0,1];for(let j=2;j<=m;j++){row[j]=j-1;from[j]=j}for(let i=1;i<=n;i++){const nx=[i],nf=[0];for(let j=1;j<=m;j++){const a=row[j]+1,b=nx[j-1]+1,c=row[j-1]+(o.f[i-1]===q[j-1]?0:1),v=Math.min(a,b,c);nx[j]=v;nf[j]=v===c?from[j-1]:v===a?from[j]:nf[j-1]}row=nx;from=nf}
+        let end=0;for(let j=1;j<=m;j++)if(row[j]<row[end])end=j;const d=row[end],rest=q.slice(end);if(d>max||d/n>=top||rest.length>1&&!tail.test(rest)&&(d||n/m<.5||kindOf(q[end])===kindOf(q[end-1])&&at[end]===at[end-1]+1))continue;top=d/n;const z=at[end-1],back=text.slice(z+1).replace(/^[ー\s]+/,"");
+        hit={n:o.n,c:o.c,exact:false,l:n,name:(from[end]>1?text.slice(0,at[from[end]]):"")+o.n+(tail.test(rest)&&back?" "+back.trim():"")}}}
+    if(memo.size>2000)memo.clear();memo.set(k,hit);return hit;
+  }
+  /* what identifies a shop on its slip: the registration number of the company and the telephone number of the branch */
+  const okT=d=>{let n=0;for(let i=1;i<=12;i++)n+=+d[13-i]*(i%2?1:2);return +d[0]===9-n%9};
+  function ids(R){let tel="",T="";for(const {s} of R){const x=s.replace(/[=~―‐–—一ー]/g,"-");
+      if(!T){const m=x.match(/T\s?(\d{13})(?!\d)/)||/登[録绿綠]番号/.test(x)&&x.match(/(?<!\d)[T7]?\s?(\d{13})(?!\d)/);if(m)T="T"+m[1]}
+      if(!tel&&!/FAX.*TEL|フリー|お客様|相談|本社|本部/.test(x)){const m=x.replace(/FAX.*/i,"").match(/(?<![\d-])(0\d{1,4})[-() ]{1,2}(\d{1,4})[-() ]{1,2}(\d{3,4})(?![\d-])/);if(m){const d=m[1]+m[2]+m[3];if((d.length===10||d.length===11)&&!/^0(?:120|800|570)/.test(d))tel=d}}}
+    return {tel,T,ok:!!T&&okT(T.slice(1))}}
+  /* this slip's shop, if it has been here before: by the branch's telephone, by the way its sign was read, or by the company's number */
+  const bare=n=>n.replace(/\s+\S{1,14}店$/,"");
+  function known(id,raw){const M=S.settings.shops||{},a=id.tel&&M[id.tel],k=nk(bare(raw)),b=find(raw);if(a)return {name:a[0],cat:a[1],all:true};
+    if(b&&b.exact)return null;const x=k.length>1&&M["="+k]||id.ok&&M[id.T];return x?{name:bare(x[0]),cat:x[1],all:false}:null}
+  /* called when a scanned slip is saved: whatever the person called the shop is its name from now on */
+  function remember(id,raw,name,cat){name=String(name||"").trim();if(!name||!id)return false;const M=Object.assign({},S.settings.shops||{}),k=nk(bare(raw||"")),b=find(raw||""),keys=[id.tel,id.ok&&id.T,k.length>1&&k!==nk(bare(name))&&!(b&&b.exact)&&!SLIP.KINDS.test(k)&&"="+k].filter(Boolean);if(!keys.length)return false;
+    for(const q of keys){delete M[q];M[q]=[name.slice(0,40),cat]}Object.keys(M).slice(0,-900).forEach(q=>delete M[q]);S.settings.shops=M;return true}
+  return {find,ids,known,remember};
+})();
 const INVEST_RE=/証券|投信|積立|NISA|IDECO|MONEX|マネックス/;
 function guessCat(name){const k=nk(name);if(!k)return null;
   const L=S.settings.learn||{};if(L[k]&&catMap[L[k]]&&!catOffs.has(L[k]))return L[k];const own=ownMatch(name);if(own)return own;
-  for(const [c,kws] of RULES)if(kws.some(w=>w&&k.includes(w)))return catOffs.has(c)?null:c;return null}
+  for(const [c,kws] of RULES)if(kws.some(w=>w&&k.includes(w)))return catOffs.has(c)?null:c;
+  const b=SHOP.find(name);return b&&b.exact&&catMap[b.c]&&!catOffs.has(b.c)?b.c:null}
 function learn(shop,cat){const k=nk(shop);if(!k||!catMap[cat]||catMap[cat][5]!=="exp")return false;const L=Object.assign({},S.settings.learn||{});
   if(L[k]===cat)return false;if(!L[k]&&guessCat(shop)===cat)return false;L[k]=cat;const keys=Object.keys(L);if(keys.length>400)delete L[keys[0]];S.settings.learn=L;return true}
 
@@ -1588,7 +1648,7 @@ const actions={
 };
 
 /* ================= boot (data lives in this browser) ================= */
-const APP_VER="3.5.1";
+const APP_VER="3.6";
 function loadStore(){
   const raw=localStorage.getItem(LS_KEY);if(!raw)return;
   let j=null;try{j=JSON.parse(raw);const d=cleanData(j);S.months=d.months;S.settings=d.settings;S.mail=d.mail;syncCats();lsStamp=raw}
@@ -2122,11 +2182,40 @@ const OCR=(()=>{
   /* scratch canvases are used again for every strip: phones limit how much picture memory a page may hold */
   const strip=mk(8,48),mid=mk(8,96);
   function pixels(src,b){
+    if(b.alt){src=b.alt.src;b=b.alt.b}if(b.up)return upright(src,b);
     const w=Math.min(1920,Math.max(16,Math.round(48*b.w/b.h*(b.w>b.h*4.5?.85:1)))),W=Math.ceil(w/8)*8;strip.width=W;strip.height=48;const x=pen(strip);x.fillStyle="#808080";x.fillRect(0,0,W,48);
     /* shrink big letters in steps, otherwise thin strokes drop out */
     const lay=(y,w,h)=>{y.translate(w/2,h/2);y.scale(w/b.w,h/b.h);y.rotate(-b.t);y.drawImage(src,-b.cx,-b.cy);y.setTransform(1,0,0,1,0,0)};
     if(b.h>96){mid.width=w*2;mid.height=96;const y=pen(mid);y.fillStyle="#808080";y.fillRect(0,0,w*2,96);lay(y,w*2,96);x.drawImage(mid,0,0,w*2,96,0,0,w,48)}else lay(x,w,48);
     return x.getImageData(0,0,W,48);
+  }
+  /* a signboard written from top to bottom: cut it between the letters and set them side by side */
+  function upright(src,b){
+    /* first look: how wide the letters really are, and whether the box cuts through the first or the last one */
+    const lay=(w,off,ends)=>{const k=48/w,H=Math.min(900,Math.round((b.h+2*ends)*k));mid.width=48;mid.height=H;const y=pen(mid);y.fillStyle="#808080";y.fillRect(0,0,48,H);y.translate(24-off*k,H/2);y.scale(k,k);y.rotate(-b.t);y.drawImage(src,-b.cx,-b.cy);y.setTransform(1,0,0,1,0,0);const d=y.getImageData(0,0,48,H).data,v=[];for(let i=1;i<d.length;i+=16)v.push(d[i]);v.sort((p,q)=>p-q);
+      return {H,k,bg:v[Math.floor(v.length*.8)],dark:(r,c)=>d[(r*48+c)*4+1]<(v[Math.floor(v.length*.05)]+v[Math.floor(v.length*.8)])/2}};
+    let g=lay(b.w,0,0);const col=new Float32Array(48);for(let c=0;c<48;c++)for(let r=0;r<g.H;r++)if(g.dark(r,c))col[c]++;const m=Math.max(...col);let l=0,q=47;while(l<20&&col[l]<m*.3)l++;while(q>27&&col[q]<m*.3)q--;
+    l-=5;q+=5;const w=(q-l+1)/g.k,off=((l+q)/2-23.5)/g.k,ends=w*.7;g=lay(w,off,ends);const H=g.H,ink=new Float32Array(H+1);for(let r=0;r<H;r++)for(let c=3;c<45;c++)if(g.dark(r,c))ink[r]++;
+    let top=Math.round(ends*g.k),end=H-top;while(top>0&&ink[top]>1)top--;while(end<H&&ink[end]>1)end++;
+    /* best cuts: little ink on the cut, letters about as tall as they are wide */
+    const N=end-top;let cells=[],low=1e9;
+    for(let p=36;p<=84;p+=6){const cost=new Float32Array(N+1).fill(1e9),from=new Int32Array(N+1);cost[0]=0;for(let e=20;e<=N;e++)for(let h=Math.max(20,p-22);h<=p+22;h++){const a=e-h;if(a<0)break;const c=cost[a]+(e<N?ink[top+e]:0)+Math.abs(h-p)*.15;if(c<cost[e]){cost[e]=c;from[e]=a}}
+      const l=[];if(cost[N]<1e9)for(let e=N;e>0;e=from[e])l.unshift([top+from[e],top+e]);const v=(cost[N]+Math.abs(p-52)*.03*l.length)/(l.length||1);if(l.length&&v<low){low=v;cells=l}}
+    const W=Math.ceil(Math.max(1,cells.length)*50/8)*8;strip.width=W;strip.height=48;const x=pen(strip);x.fillStyle=`rgb(${g.bg},${g.bg},${g.bg})`;x.fillRect(0,0,W,48);
+    cells.forEach(([a,e],i)=>{const h=e-a,z=Math.min(1,46/h);x.drawImage(mid,0,a,48,h,i*50+1+24*(1-z),24-h*z/2,48*z,h*z)});return x.getImageData(0,0,W,48);
+  }
+  /* white letters on a black disc or bar are invisible to the search: find the black shapes, turn them round and look inside */
+  function discs(c,mh){
+    const k=8/mh,W=Math.round(c.width*k),top=0,H=Math.round(c.height*k);if(W<40||H<12)return [];const s=mk(W,H),x=pen(s);x.drawImage(c,0,top,c.width,H/k,0,0,W,H);const p=x.getImageData(0,0,W,H).data,L=new Uint8Array(W*H),v=[];for(let i=0;i<L.length;i++){L[i]=p[i*4+1];if(i%7===0)v.push(L[i])}
+    v.sort((a,b)=>a-b);const lim=v[Math.floor(v.length*.7)]*.55,I=new Int32Array((W+1)*(H+1));for(let j=0;j<H;j++)for(let i=0,r=0;i<W;i++){r+=L[j*W+i]<lim;I[(j+1)*(W+1)+i+1]=I[j*(W+1)+i+1]+r}
+    const on=(i,j)=>{const a=Math.max(0,i-4),b=Math.min(W,i+4),e=Math.max(0,j-4),f=Math.min(H,j+4);return I[f*(W+1)+b]-I[e*(W+1)+b]-I[f*(W+1)+a]+I[e*(W+1)+a]>.52*(b-a)*(f-e)},seen=new Uint8Array(W*H),out=[];
+    for(let q=0;q<seen.length;q++){if(seen[q]||!on(q%W,(q/W)|0)){seen[q]=1;continue}const st=[q];seen[q]=1;let x0=W,x1=0,z0=H,z1=0,n=0;while(st.length){const i=st.pop(),X=i%W,Y=(i/W)|0;n++;x0=Math.min(x0,X);x1=Math.max(x1,X);z0=Math.min(z0,Y);z1=Math.max(z1,Y);for(const [a,b] of [[X-1,Y],[X+1,Y],[X,Y-1],[X,Y+1]]){if(a<0||b<0||a>=W||b>=H)continue;const j=b*W+a;if(!seen[j]&&on(a,b)){seen[j]=1;st.push(j)}}}
+      const w=x1-x0+1,h=z1-z0+1;if(x0<3||z0<1||x1>W-4||z1>H-2||w<12||h<7||h>60||n<w*h*.5)continue;out.push({x:(x0-3)/k,y:top+(z0-3)/k,w:(w+6)/k,h:(h+6)/k})}
+    return out.slice(0,3);
+  }
+  async function inside(w,c,r,plain){
+    const k=Math.min(1,(plain?960:640)/Math.max(r.w,r.h)),W=Math.max(64,Math.round(r.w*k/32)*32),H=Math.max(64,Math.round(r.h*k/32)*32),s=mk(W,H),x=pen(s);x.drawImage(c,r.x,r.y,r.w,r.h,0,0,W,H);const g=x.getImageData(0,0,W,H);if(!plain){for(let i=0;i<g.data.length;i++)if(i%4<3)g.data[i]=255-g.data[i];x.putImageData(g,0,0)}
+    const B=await w.call("find",[g.data,W,H],[g.data.buffer]);return B.filter(b=>plain||b.w>b.h*.8).map(b=>({cx:r.x+b.cx*r.w/W,cy:r.y+b.cy*r.h/H,w:b.w*r.w/W,h:b.h*r.h/H,t:b.t,p:b.p,alt:{src:s,b}}));
   }
   const readOn=(w,src,b)=>{const g=pixels(src,b);return w.call("read",[g.data,g.width],[g.data.buffer])};
   /* strips on one printed line form a row. Paper curls and leans, so the slope is taken from the long strips nearby, not from the whole page */
@@ -2146,33 +2235,43 @@ const OCR=(()=>{
 
   async function page(img,o){busy++;try{return await look1(img,o||{})}finally{busy--;later()}}
   async function look1(img,o){
-    const T=[performance.now()],lap=()=>T.push(performance.now()),stop=o.stopped||(()=>false),W=img.naturalWidth||img.width,H=img.naturalHeight||img.height,all={x:0,y:0,w:W,h:H};
+    const shot=o.flat,T=[performance.now()],lap=()=>T.push(performance.now()),stop=o.stopped||(()=>false),W=img.naturalWidth||img.width,H=img.naturalHeight||img.height,all={x:0,y:0,w:W,h:H};
     /* 1. a small copy shows where the paper is and which way it lies */
     let k0=Math.min(1,640/Math.max(W,H)),B=await find(cut(img,all,k0,0),1);if(stop())return null;
     if(B.length<6&&k0<1){k0=Math.min(1,1280/Math.max(W,H));B=await find(cut(img,all,k0,0),1);if(stop())return null}lap();
     if(!B.length)return {rows:[],turn:0,n:0,read:0,ms:[]};
-    const side=B.length>3&&B.filter(b=>b.h>b.w*1.5).length>B.length*.6,good=B.filter(b=>b.p>.6),G=good.length>3?good:B,ext=(b,c,s)=>(Math.abs(b.w*c(b.t))+Math.abs(b.h*s(b.t)))/2,pad=12/k0;
+    const side=B.length>3&&B.filter(b=>b.h>b.w*1.5).length>B.length*.6,good=B.filter(b=>b.p>.6),G=good.length>3?good:B,ext=(b,c,s)=>(Math.abs(b.w*c(b.t))+Math.abs(b.h*s(b.t)))/2,size=median(G.map(b=>Math.min(b.w,b.h)))/k0,pad=12/k0;
     const x0=Math.max(0,Math.min(...G.map(b=>b.cx-ext(b,Math.cos,Math.sin)))/k0-pad),x1=Math.min(W,Math.max(...G.map(b=>b.cx+ext(b,Math.cos,Math.sin)))/k0+pad),y0=Math.max(0,Math.min(...G.map(b=>b.cy-ext(b,Math.sin,Math.cos)))/k0-pad),y1=Math.min(H,Math.max(...G.map(b=>b.cy+ext(b,Math.sin,Math.cos)))/k0+pad),area={x:x0,y:y0,w:x1-x0,h:y1-y0};
     /* 2. the paper itself, large enough to read; the search for lines works on a copy where a line is about `line` pixels high */
-    const size=median(G.map(b=>Math.min(b.w,b.h)))/k0,tall=Math.max(...G.map(b=>Math.min(b.w,b.h)))/k0,kc=Math.min(1,3600/Math.max(area.w,area.h),60/size>1?1:Math.max(.5,60/size)),see=q=>{const c=cut(img,area,kc,q);return {c,q}},look=s=>{const m=Math.max(s.c.width,s.c.height);return o.flat?find(s.c,Math.min(1,1280/m),false,1):find(s.c,Math.min(1,Math.max(36/(size*kc),960/m),1440/m),true,3,tall*kc)};
+    const tall=Math.max(...G.map(b=>Math.min(b.w,b.h)))/k0,kc=Math.min(1,3600/Math.max(area.w,area.h),60/size>1?1:Math.max(.5,60/size)),see=q=>{const c=cut(img,area,kc,q);return {c,q}},look=s=>{const m=Math.max(s.c.width,s.c.height);return o.flat?find(s.c,Math.min(1,1280/m),false,1):find(s.c,Math.min(1,Math.max(36/(size*kc),960/m),1440/m),true,3,tall*kc)};
     const trust=async(s,b)=>{const m=median(b.map(z=>z.h)),l=long(b.filter(z=>z.h>m*.6&&z.w<z.h*9)).slice(0,9),r=await share(l.map(z=>w=>readOn(w,s.c,z)));const v=r.map(x=>x.c*Math.min(1,x.s.trim().length/3));return median(v)};
     let S;const over=(c,B)=>B.map(b=>({...b,cx:c.width-b.cx,cy:c.height-b.cy}));
     if(side){const a=see(1);a.B=await look(a);const b=see(3);b.B=over(a.c,a.B);S=await trust(a,a.B)>=await trust(b,b.B)?a:b}else{S=see(0);S.B=await look(S)}
     lap();if(stop())return null;B=S.B;let src=S.c,q=S.q;
     /* 3. read. The head of the slip and the big figures first; once the total is found, the lines around it; the goods last */
-    const out=[];let todo=[],headY=0,totalY=null,mh=1,ended=false,flip=null;
-    const plan=()=>{const tilt=median(long(B).slice(0,12).map(b=>b.t));mh=median(B.map(b=>b.h));B.forEach(b=>{b.y=b.cy*Math.cos(tilt)-b.cx*Math.sin(tilt)});const ys=B.map(b=>b.y).sort((a,b)=>a-b);headY=ys[Math.floor(ys.length*.3)]||0;const span=ys[ys.length-1]-ys[0]||1;
+    const out=[];let todo=[],headY=0,yTop=0,totalY=null,mh=1,ended=false,flip=null;
+    const plan=()=>{const tilt=median(long(B).slice(0,12).map(b=>b.t));mh=median(B.map(b=>b.h));B.forEach(b=>{b.y=b.cy*Math.cos(tilt)-b.cx*Math.sin(tilt);b.up=b.h>b.w*1.9&&b.w>mh*.55});const ys=B.map(b=>b.y).sort((a,b)=>a-b);headY=ys[Math.floor(ys.length*.3)]||0;const span=ys[ys.length-1]-ys[0]||1;
       /* two queues that take turns: the head from the top down; below it the short strips, where the word "total" and the figures stand, starting where totals usually are. Long sentences come last */
       const low=b=>Math.abs((b.y-ys[0])/span-.68)+(b.w>b.h*6?2:0)+(b.w<b.h*1.2?1:0)-(b.h>mh*1.35&&b.w>b.h*1.6?.5:0);
-      B.slice().sort((a,b)=>a.y-b.y).forEach((b,i)=>{b.head=b.h>mh*1.35?-1:i});B.slice().sort((a,b)=>low(a)-low(b)).forEach((b,i)=>{b.low=i+.5});todo=B.slice()};plan();
+      B.slice().sort((a,b)=>a.y-b.y).forEach((b,i)=>{b.head=b.h>mh*1.35?-1:i});yTop=ys[0]||0;B.slice().sort((a,b)=>low(a)-low(b)).forEach((b,i)=>{b.low=i+.5});todo=B.slice()};plan();
     const near=b=>b.y>totalY-mh*4.2&&b.y<totalY+mh*6.5;
     const score=b=>b.y<=headY?b.head:totalY==null?b.low:Math.abs(b.y-totalY)<mh*.7?-2:near(b)?-1+Math.abs(b.y-totalY)/mh*.1:1e3+b.low;
     const next=()=>{let m=-1,v=1e9;todo.forEach((b,i)=>{const s=score(b);if(s<v){v=s;m=i}});return m<0?null:todo.splice(m,1)[0]};
     const headDone=()=>!todo.some(b=>b.y<=headY)&&!busyHead();const now=new Set(),busyHead=()=>[...now].some(b=>b.y<=headY);
     const aroundDone=()=>totalY!=null&&!todo.some(near)&&![...now].some(near);
-    const pass=async()=>{ended=false;await each(async w=>{
-      while(!ended&&!stop()&&!flip){const b=next();if(!b)break;now.add(b);const r=await readOn(w,src,b);now.delete(b);if(ended||stop())break;
-        if(r.s.trim()&&r.c>.45){out.push({s:r.s.trim(),ja:r.ja.trim(),c:r.c,b});if(totalY==null&&b.y>headY&&o.label&&o.label(r.s))totalY=b.y;if(b.y<=headY&&o.date&&o.date(r.s))headY=Math.min(headY,b.y)}
+    /* the signboard decides the name of the shop: an unsure reading is tried again without the picture beside it */
+    const again1=async(w,b,r)=>{if(b.up||b.alt||b.h<mh*1.3||r.c>.95||o.known&&o.known(r.s)||b.w<b.h*2.2||b.w>b.h*12)return r;let m=r;
+      for(const [l,g] of [[.95,0],[0,.95],[.95,.95]]){const c=Math.cos(b.t),s=Math.sin(b.t),d=(l-g)*b.h/2,x=await readOn(w,src,{...b,cx:b.cx+d*c,cy:b.cy+d*s,w:b.w-(l+g)*b.h});const X=[...x.s.replace(/\s/g,"")],R=[...r.s.replace(/\s/g,"")];
+        /* a letter was cut off, not a picture */
+        if(x.c<=m.c+.03||X.length<R.length-1-(l&&g?1:0)||X.length<2||l&&X.length<R.length&&X[0]===R[1]||g&&X.length<R.length&&X[X.length-1]===R[R.length-2]||r.s.includes(x.s))continue;m=x}return m};
+    const pass=async()=>{ended=false;/* the signboard may stand above the first line that was found: look at that part of the picture by itself */
+      let holes=[],roof=null,lift=0,push=0;if(!shot&&!q){const m=mh/kc*4,ax=Math.max(0,area.x-m*.6),ay=Math.max(0,area.y-m);lift=(area.y-ay)*kc;push=(area.x-ax)*kc;roof=cut(img,{x:ax,y:ay,w:Math.min(W,area.x+area.w+m*.6)-ax,h:area.y-ay+Math.max(m,(headY+mh)/kc)},kc,0);
+        holes=discs(roof,mh).filter(d=>!B.some(b=>b.cx+push>d.x&&b.cx+push<d.x+d.w&&b.cy+lift>d.y&&b.cy+lift<d.y+d.h*.86&&b.w>d.w*.4));
+        /* ink above the first line, or a sign cut through by the edge: that strip is searched again, sharper */
+        if(lift>mh*.6)holes.push({x:0,y:0,w:roof.width,h:Math.min(roof.height,lift+mh*1.5),over:true})}await each(async w=>{
+      const d=holes.pop();if(d&&!stop()){now.add(d);d.y=yTop;for(const b of await inside(w,roof,d,d.over)){b.cy-=lift;b.cx-=push;if(d.over){if(b.cy-b.h/2>mh*.25||b.h<mh*.5||b.p<.5)continue;b.up=b.h>b.w*1.9&&b.w>mh*.55;const cutBy=B.filter(z=>Math.abs(z.cx-b.cx)<(z.w+b.w)*.45&&Math.abs(z.cy-b.cy)<Math.max(z.h,b.h)*.6);if(cutBy.some(z=>z.h>b.h*.95&&z.w>b.w*.95))continue;const r=await readOn(w,src,b);if(!r.s.trim()||r.c<.6)continue;cutBy.forEach(z=>z.dead=true);for(let i=out.length;i--;)if(out[i].b.dead)out.splice(i,1);b.y=b.cy;out.push({s:r.s.trim(),ja:r.ja.trim(),c:r.c,b});continue}if(B.some(q=>Math.abs(q.cx-b.cx)<q.w/2&&Math.abs(q.cy-b.cy)<q.h/2))continue;const r=await readOn(w,src,b);b.y=b.cy;if(r.s.trim()&&r.c>.6)out.push({s:r.s.trim(),ja:r.ja.trim(),c:r.c,b})}now.delete(d)}
+      while(!ended&&!stop()&&!flip){const b=next();if(!b)break;now.add(b);let r=await readOn(w,src,b);if(b.y<=headY&&!shot)r=await again1(w,b,r);now.delete(b);if(ended||stop())break;
+        if(r.s.trim()&&r.c>.45&&!b.dead){out.push({s:r.s.trim(),ja:r.ja.trim(),c:r.c,b});if(totalY==null&&b.y>headY&&o.label&&o.label(r.s))totalY=b.y;if(b.y<=headY&&o.date&&o.date(r.s))headY=Math.min(headY,b.y)}
         (pass.c=pass.c||[]).push([r.c,b.w/b.h]);
         /* the words make no sense: is the slip upside down? */
         if(!pass.turned&&pass.c.length<24){const z=pass.c.filter(c=>c[1]>2);if(z.length>5&&z.filter(c=>c[0]>.85).length<z.length*.25){flip=true;break}}
@@ -2223,8 +2322,12 @@ const SLIP={
   sub:/小計|小计|SUBTOTAL|税抜(?:合計|計|金額)/,tax:/外税|消費税|税額|TAX/,
   paid:/PAYPAY|クレジット|カード|CARD|VISA|MASTER|JCB|AMEX|現計|現金|電子マネー|QUICPAY|^ID|交通系|SUICA|PASMO|NANACO|WAON|EDY|WECHAT|ALIPAY|LINEPAY|楽天(?:ペイ|PAY)|D払い|AUPAY|メルペイ|支払/,
   PAY:[["paypay",/PAYPAY/],["ic",/交通系|SUICA|PASMO|ICOCA|TOICA|MANACA/],["wechat",/WECHAT|微信|零钱/],["alipay",/ALIPAY|支付宝|花呗|余额宝/],["credit",/クレジット|CREDIT|VISA|MASTER|JCB|AMEX|信用卡|カード支払/],["cash",/現金|現計|お?預り?(?!残)|现金/]],
+  /* what kind of shop it is, not what it is called */
+  KINDS:/^(?:(?:高級|本格|手作り|手打ち?|焼き?たて|自家製|炭火|讃岐|浅場げ|大衆|創作|季節|一膳|地元|産地直送|黒毛|国産|旬の?)?(?:スーパーマーケット|スーパー|食品館|食料品|ドラッグストア|ディスカウント(?:ストア)?|コンビニ(?:エンス)?(?:ストア)?|ホームセンター|リサイクルショップ|買取(?:販売)?|工具と園芸|ベーカリー|食?パン(?:屋|工房)?|洋?和?菓子|手?土産[菓果]子|和[菓果]子?|一膳料理|甘味処?|カフェ|喫茶店?|珈琲|コーヒー|レストラン|食堂|定食|寿司処?|回転寿司|鮨|蕎麦処?|そば処?|うどん|ラーメン|らーめん|中華そば|中華料理|韓国料理|日本料理|料理|和食|洋食|割烹|小割烹|焼肉|和牛|串焼き?|串揚げ|焼き?鳥|やきとり|居酒屋|酒場|弁当|惣菜|日帰り湯|温泉|銭湯|野菜|青果店?|精肉店?|鮮魚店?|酒店|薬局|調剤薬局|美容室|美容院|理容室|書店|本屋|文具|雑貨|花屋|駐車場|クリーニング|RESTAURANT|UDON|SOBA|SUSHI|RAMEN|YAKINIKU|YAKITORI|IZAKAYA|ONSEN|KARAOKE|APPAREL|FASHION|SWEETS|FOODS?|FRESH|OUTLET|アウトレット|ルーム利用|CAFE(?:&BAR)?|COFFEE(?:SHOP)?|BAKERY|BOOKSTORE|BOOKS?|SUPERMARKET|MARKET|STORE|SHOP|DISCOUNT(?:FOODS|STORE)?|DRUGSTORE|PHARMACY|DINING|KITCHEN|BAR|HOTEL|SINCE\d*)[・&と]?)+$/,
+  /* brush letters and pictures beside the name: repair what is certain */
+  clean(s){return s.replace(/[_＿]/g,"").replace(/^[\s(（「『【<\[|!！・.,、。:;'"~\-]+|[\s)）」』】>\]|・.,、。:;'"~\-]+$/g,"").replace(/(?<=[ぁ-ん])末|末(?=[ぁ-ん])/g,"ま").replace(/[二ニ](?=[かきくけさしすせそたちてとはひふへほま-ろ])/g,"こ").replace(/[兼藥]匠/g,"菓匠").replace(/カフ(?=$|\s)/g,"カフェ").replace(/製[類麵麪]/g,"製麺").replace(/醉/g,"酔").replace(/(?<=[\u3041-\u9FFF])\s?[a-z]$/,"").replace(/^[a-zPO0]\s?(?=[\u3041-\u9FFF]{2})/,"").trim()},
   /* top-of-receipt lines that are never the shop */
-  skip:/^(?:領収|レシート|RECEIPT|いらっしゃい|ありがとう|毎度|またの|営業|受付|登録|責|担当|レジ|伝票|TEL|FAX|電話|〒|HTTP|WWW|\*|収据|收据|欢迎|谢谢|お客様|本社|発行|取引|控え|NO\.|[(（【\[])|お客様|ありがとう|\d{2,4}-\d{2,4}-\d{3,4}|T\d{13}|時間|番号|株式会社$/,
+  skip:/^(?:領_?収|御?計算書|納品書|御?明細|お買上|レシート|RECEIPT|いらっしゃい|ありがとう|毎度|またの|営業|受付|登録|責|担当|レジ|伝票|TEL|FAX|電話|〒|HTTP|WWW|\*|収据|收据|欢迎|谢谢|お客様|本社|発行|取引|控え|NO\.|[(（【\[](?!.{2,12}[)）】\]]$)|控え?$|税)|お客様|ありがとう|\d{2,4}-\d{2,4}-\d{3,4}|T\d{13}|時間|番号|株式会社$/,
   place:/(?:[都道府県]|市|区).*(?:\d|丁目|[一二三四五六七八九十]番)|^〒|(?:[町村]|丁目)\d+/,
   /* words that tell the kind of shop when its name is not a known chain */
   KIND:[["mart",/スーパー|マート|ストア|生鮮|青果|精肉|鮮魚|食品館|酒店|DISCOUNTFOODS|MARKET|マーケット|コンビニ/],["daily",/ドラッグ|薬局|薬店|ホームセンター|100円|雑貨|文具/],["med",/医院|病院|クリニック|歯科|調剤/],["trans",/駐車|パーキング|PARKING|きっぷ|乗車|高速|運賃|チャージ|駅(?:$|務|売)/],["food",/食堂|ベーカリー|BAKERY|パン|喫茶|カフェ|CAFE|珈琲|ダイニング|キッチン|弁当|そば|うどん|ラーメン|定食|寿司|鮨|麺|茶屋|茶房|焼|鍋|丼|菓子|甘味|割烹|料理|バーガー|BURGER|居酒屋|酒場|バル|レストラン|テーブル|伝票NO/]],
@@ -2263,15 +2366,25 @@ const SLIP={
     return md},
   shop(R,shot){
     const by=re=>{for(const r of R){const m=r.s.replace(/\s/g," ").match(re);if(m)return m[1].trim()}return ""};
-    const label=by(/^(?:[ごこ二]?利用先|お?支払い?先|加盟店名?|店舗名?|店名|利用店名?)[\s:_.。、]*([^\d\s_].{1,38})$/);if(label)return label;
+    const label=by(/^(?:[ごこ二]?利用先|お?支払い?先|加盟店名?|店舗名?|店名|利用店名?)[\s:_.。、]*([^\d\s_].{1,38})$/);if(label)return [label,true];
     const stop=R.findIndex(r=>/20\d{2}\s*[年\/.\-]\s*\d|登録番号|小計|合計/.test(r.s)),top=R.slice(0,shot?R.length:Math.max(3,stop<0?8:Math.min(stop,12))),fine=r=>{const s=r.s,k=r.k;if(k.length<2||SLIP.skip.test(k)||SLIP.skip.test(s)||SLIP.place.test(s)&&!/店$/.test(k))return false;
       if((s.match(/\d/g)||[]).length/k.length>.4||/[¥円]\s*\d|\d\s*円|\S\s\d{2,}$/.test(s))return false;return !(shot&&(/^\d{1,2}:\d{2}|%$|(?:完了|成功|詳細|履歴|内容|明細|详情)$/.test(k)||/^(?:当前|支付|付款|交易|创建|订单|商品|商户|收款|账单|转账|取引|注文|配送|ご?利用|お?支払|ポイント|チャージ|クレジット|残高|日時|付与|獲得)/.test(k)))};
-    const C=top.filter(fine);if(shot)return (C[0]||{n:by(/^(?:商户全称|收款方|商品(?:说明)?)[\s:]*(?!の|[小合]計|代金|金額)([^\d\s¥]{2,38})$/)}).n||"";
-    if(!C.length)return "";const known=C.find(r=>guessCat(r.s)),hs=R.map(r=>r.h).sort((a,b)=>a-b),mid=hs[hs.length>>1],tall=C.reduce((m,r)=>r.h>m.h?r:m);
-    let n=known||(tall.h>=mid*1.25?tall:C[0]),name=n.n;const i=C.indexOf(n);
-    if(!known)for(const j of [i-1,i+1]){const o=C[j];if(o&&Math.abs(R.indexOf(o)-R.indexOf(n))===1&&o.h>=n.h*.8&&(n.h>=mid*1.03||n.h>=mid*.85&&R.indexOf(n)<2&&R.indexOf(o)<2)&&!/店$/.test(o.k)&&/^[\x20-\x7e]+$/.test(o.s+n.s))name=j<i?o.n+" "+name:name+" "+o.n}
-    const br=C.find(r=>r!==n&&/^[^\s]{1,14}(?:店|支店|営業所)$/.test(r.k)&&!/(?:飲食|商|酒|書|売)店$/.test(r.k));name=name.replace(/[ヤユヨ](?=[ャュョ])/g,"").replace(/([シチジ])([ヤユヨ])(?=[ーッルンマ])/g,(m,a,b)=>a+"ャュョ"["ヤユヨ".indexOf(b)]);
-    const bn=br?br.n.startsWith(name)?br.n:name+" "+br.n.split(" ").pop():"";return (br&&!name.includes(br.n)?bn:name).slice(0,40)},
+    const C=top.filter(fine);if(shot)return [(C[0]||{n:by(/^(?:商户全称|收款方|商品(?:说明)?)[\s:]*(?!の|[小合]計|代金|金額)([^\d\s¥]{2,38})$/)}).n||"",true];
+    const hs=R.map(r=>r.h).sort((a,b)=>a-b),mid=hs[hs.length>>1]||1,kind=k=>SLIP.KINDS.test(k)||/店$/.test(k)&&[1,2,3,4,5,6,7,8].some(n=>SLIP.KINDS.test(k.slice(0,-1-n))||C.some(q=>q.k!==k&&q.k===k.slice(0,-1-n)));
+    /* the sign over the door: large, clear, near the top, and best of all a shop we know */
+    const rate=(r,i)=>{const c=Math.max(...r.ps.map(p=>p.c)),low=Math.min(...r.ps.filter(p=>p.s.length>1).map(p=>p.c).concat(c)),b=SHOP.find(r.s),len=[...r.k].length;
+      return (b?b.exact?7:5:0)+Math.max(-1,Math.min(5,(r.h/mid-1)*6))-(low<.6?3:low<.75?1.5:low<.9?.5:0)-(!b&&kind(r.k)?4:0)-(!b&&/店$/.test(r.k)?/(?:飲食|商|酒|書|売|茶|料|喫茶|珈琲|麺|本)店$/.test(r.k)?.5:3:0)-i*.2-(len<2?6:len<3?1:0)-(/(?:株式|有限|合同)会社/.test(r.s)?1.5:0)-(/^[(（【\[]/.test(r.s)&&r.h<mid*1.3?3:0)-(/[\u3041-\u9FFFA-Za-z]{2}/.test(r.k)?0:4)};
+    let n=null,top1=-1e9;C.forEach((r,i)=>{const v=rate(r,i);if(v>top1){top1=v;n=r}});
+    /* nothing certain at the top: a known shop may be named further down, in a greeting or an advertisement */
+    if(!n||top1<0||top1<2&&n.ps.some(p=>p.c<.7)){let far=null;for(const r of R){if(r.v!=null)continue;const b=SHOP.find(r.s.replace(/(?:を?ご利用|公式|アプリ|カード|へようこそ|オンライン|ポイント).*$/,""));if(b&&b.exact&&b.l>3){far=b;break}}if(far)return [far.n,true]}
+    if(!n)return ["",true];
+    const B=SHOP.find(n.s);let name=B&&!B.exact&&B.name||SLIP.clean(n.n).replace(/^(?:株式|有限|合同)会社\s*|\s*(?:株式|有限|合同)会社$/g,"");const i=C.indexOf(n);
+    if(!B)for(const j of [i-1,i+1]){const o=C[j];if(o&&Math.abs(R.indexOf(o)-R.indexOf(n))===1&&o.h>=n.h*.8&&(n.h>=mid*1.03||n.h>=mid*.85&&R.indexOf(n)<2&&R.indexOf(o)<2)&&!/店$/.test(o.k)&&!kind(o.k)&&/^[\x20-\x7e]+$/.test(o.s+n.s))name=j<i?o.n+" "+name:name+" "+o.n}
+    name=name.replace(/[ヤユヨ](?=[ャュョ])/g,"").replace(/([シチジ])([ヤユヨ])(?=[ーッルンマ])/g,(m,a,b)=>a+"ャュョ"["ヤユヨ".indexOf(b)]);
+    /* the branch stands on its own line, sometimes behind the kind of shop: 和菓子 本町店 */
+    let br="";if(!/店$/.test(name))for(const r of C){if(r===n||!/店$/.test(r.k)||/(?:飲食|商|酒|書|売|茶|食料品|喫茶)店$/.test(r.k)&&r.k.length<5)continue;let x=r.n.split(" ").pop();if(x===r.n.trim()){const cutAt=[1,2,3,4,5,6,7,8].map(m=>x.length-1-m).filter(m=>m>1).find(m=>SLIP.KINDS.test(x.slice(0,m))||C.some(q=>q!==r&&RC.compact(q.n)===x.slice(0,m)));if(cutAt)x=x.slice(cutAt);else if(nk(x).startsWith(nk(name)))x=x.slice(name.replace(/\s/g,"").length)}
+      if([...x].length>1&&[...x].length<13&&!name.includes(x)&&!/\d{3}/.test(x)){br=x;break}}
+    return [(name+(br?" "+br:"")).slice(0,40),!!B||Math.min(...n.ps.filter(p=>p.s.length>1).map(p=>p.c).concat(1))>.86]},
   pay(R){for(const [id,re] of SLIP.PAY)if(R.some(r=>re.test(r.k)&&!/ポイント|使え|募集|入会/.test(r.k)))return id;return ""},
   cur(R,v){const tx=R.map(r=>r.s).join("\n"),kana=(tx.match(/[\u3041-\u30FA]/g)||[]).length;if(/₫|VND|\d\s?đ/i.test(tx))return "VND";if(kana<3&&/支付|交易|付款|人民币|合计|实付|找零|元/.test(tx)&&!/\d\s*円|JPY/.test(tx))return "CNY";if(kana>2||/円|JPY|¥/.test(tx))return v&&v%1?(/\$/.test(tx)?"USD":"CNY"):"JPY";return /\$|USD/.test(tx)?"USD":v&&v%1?"CNY":"JPY"},
   /* while reading: is this strip the word "total", is it a date */
@@ -2283,9 +2396,11 @@ const SLIP={
   enough(d,around){return d.sure&&d.dated&&!!d.merchant&&d.n>4&&(d.why.includes("named")||d.why.includes("sub+tax"))&&(around||!!d.pay&&(d.why.includes("paid")||d.why.includes("paid-change")))},
   read(rows,shot){
     const R=SLIP.rows(rows.filter(r=>r.s)),paper=[/領収|レシート|RECEIPT/,/小計|外税|内税|内消費/,/預|釣/,/対象/,/登録番号|T\d{13}/,/レジ|責|担当/].filter(re=>R.some(r=>re.test(r.k))).length;if(paper>2)shot=false; // an electronic receipt is as flat as a payment screen
-    const T=SLIP.total(R,shot),shop=T.many?"":SLIP.shop(R,shot),head=R.slice(0,10).map(r=>r.k).join(" ");
+    const T=SLIP.total(R,shot),id=SHOP.ids(R),[raw,plain]=T.many?["",true]:SLIP.shop(R,shot),old=shot||T.many?null:SHOP.known(id,raw);let shop=raw;
+    /* been here before: the name as the person keeps it */
+    if(old){const br=(shop.match(/\s(\S{1,14}店)$/)||[])[1];shop=old.all||!br?old.name:old.name+" "+br}const head=R.slice(0,10).map(r=>r.k).join(" ");
     const all=R.map(r=>r.k).join(" "),kind=x=>{const h=SLIP.KIND.find(([c,re])=>re.test(x)&&!catOffs.has(c));return h?h[0]:null};
-    return {total:T.v,sure:T.sure,many:T.many,why:T.why,n:T.n,cur:SLIP.cur(R,T.v),dated:!!SLIP.date(R),date:SLIP.date(R)||ymd(new Date()),pay:SLIP.pay(R),merchant:shop,cat:T.many?"other":guessCat(shop)||(shot?null:guessCat(head))||kind(shop)||fuzzyCat(shop)||kind(shot?"":head)||(/伝票NO.*テーブル|テーブルNO|[1-9]名様?$/.test(all)?"food":null)||"other"}}
+    return {total:T.v,sure:T.sure,many:T.many,why:T.why,n:T.n,cur:SLIP.cur(R,T.v),dated:!!SLIP.date(R),date:SLIP.date(R)||ymd(new Date()),pay:SLIP.pay(R),merchant:shop,id,raw,old:!!old,vague:!plain&&!old,cat:T.many?"other":old&&catMap[old.cat]&&!catOffs.has(old.cat)&&old.cat||guessCat(shop)||(shot?null:guessCat(head))||kind(shop)||(b=>b&&catMap[b.c]&&!catOffs.has(b.c)?b.c:null)(SHOP.find(shop))||fuzzyCat(shop)||kind(shot?"":head)||(/伝票NO.*テーブル|テーブルNO|[1-9]名様?$/.test(all)?"food":null)||"other"}}
 };
 /* a screenshot is flat and noise-free, unlike a photo of paper */
 function isShot(img){
@@ -2299,7 +2414,7 @@ async function readPicture(img,stopped,tell,found){
   const shot=isShot(img);let last="";
   const show=rows=>{const d=SLIP.read(rows,shot);if(!stopped()){const k=JSON.stringify([d.sure&&d.total,d.date,d.dated,d.merchant,d.pay,d.cat,d.cur]);if(k!==last){last=k;found(d)}}return d};
   const go=async o=>{await OCR.load(o,p=>tell("scan.loading",p));if(stopped())return null;tell("scan.reading2",0);
-    const r=await OCR.page(img,{stopped,label:SLIP.label,date:SLIP.dateLike,partial:show,flat:shot,step:shot?null:(rows,head,around)=>SLIP.enough(show(rows),around),need:shot?null:rows=>SLIP.lacks(SLIP.read(rows,false))});return r&&SLIP.read(r.rows,shot)};
+    const r=await OCR.page(img,{stopped,label:SLIP.label,known:s=>(b=>b&&b.exact)(SHOP.find(s)),date:SLIP.dateLike,partial:show,flat:shot,step:shot?null:(rows,head,around)=>SLIP.enough(show(rows),around),need:shot?null:rows=>SLIP.lacks(SLIP.read(rows,false))});return r&&SLIP.read(r.rows,shot)};
   try{return await go(lowMem()?{...READER,workers:2}:READER)}
   /* a reader gave up, most likely for lack of memory: once more with a single one */
   catch(e){if(stopped()||!OCR.up())throw e;OCR.rest();return go({...READER,workers:1})}
@@ -2380,7 +2495,7 @@ function openSheet(existing,scan,startType,opts){
   const head=()=>`<div class="kinds">${["exp","inc","fx"].map(k=>`<button data-type="${k}" aria-pressed="${st.type===k}">${esc(t("kind."+k))}</button>`).join("")}</div>`;
   const scanned=()=>scan?`<div class="scanned" id="scanBox">${scan.thumb?`<img src="${scan.thumb}" alt="">`:""}<div role="status">${scanSay()}</div>${scan.busy?`<button class="linkbtn" data-scan-stop>${esc(t("scan.stop"))}</button>`:""}</div>`:"";
   const scanSay=()=>scan.busy?`<span class="spin sm" aria-hidden="true"></span> ${esc(t(scan.say))}${scan.say==="scan.loading"&&scan.share<1?` <span class="num" id="ocrPct">${Math.round(scan.share*100)}%</span><small>${esc(t("scan.wait"))}</small>`:""}`
-    :scan.why&&!d?`<b>${esc(t(scan.why))}</b>`:`${d&&d.total&&!d.sure?`<b>${esc(t("scan.unsure"))}</b>`:esc(t(d&&d.total?"ed.scanned":d&&d.many?"scan.many":"ed.scannedLow"))}${d&&d.total&&!d.dated?`<br><b>${esc(t("scan.nodate"))}</b>`:""}`;
+    :scan.why&&!d?`<b>${esc(t(scan.why))}</b>`:`${d&&d.total&&!d.sure?`<b>${esc(t("scan.unsure"))}</b>`:esc(t(d&&d.total?"ed.scanned":d&&d.many?"scan.many":"ed.scannedLow"))}${d&&d.total&&!d.dated?`<br><b>${esc(t("scan.nodate"))}</b>`:""}${d&&!mine.shop&&d.merchant&&(d.old||d.vague)?`<small>${esc(t(d.old?"scan.old":"scan.vague"))}</small>`:""}`;
   /* the slip is still being read: what is found goes into the form, except where the person has already put something */
   const mine={},own=(k,x)=>{mine[k]=true;return x};
   if(scan){
@@ -2552,15 +2667,16 @@ function openSheet(existing,scan,startType,opts){
     ["demo","rcpt","src","mid","fixed","tm"].forEach(k=>{const v=(existing&&existing[k])||(opts.draft&&opts.draft[k]);if(v)out[k]=v});
     if(!existing&&scan)out.rcpt=true;if(out.type==="exp"&&(fam()?st.sh:e.sh))out.sh=true;
     let msg="";if(out.type==="exp"&&out.shop&&st.catPicked&&learn(out.shop,out.cat))msg=t("learned",out.shop,catName(out.cat));
-    if(!putEntry(out,existing&&existing.date))return false;
-    if(quick()){landed(out);return true}
+    const kept=scan&&d&&!d.many&&out.type==="exp"&&out.shop&&SHOP.remember(d.id,d.raw,out.shop,out.cat)&&nk(out.shop)!==nk(d.merchant);
+    if(!putEntry(out,existing&&existing.date))return false;if(kept)msg=t("scan.kept",out.shop);
+    if(quick()){landed(out,kept&&msg);return true}
     if(opts.onSaved)opts.onSaved(out);
     close();toast(msg||(existing?t("updated"):t("saved")));if(S.tab==="list")jumpTo(out);render();return true;
   }
   /* back to the page: the new line drops in and the sun moves */
-  function landed(x){
+  function landed(x,say){
     close();S.fresh=x.id;S.day=null;if(S.tab==="list"){S.f={q:"",cat:null,on:false};jumpTo(x)}render();if(S.tab==="list")window.scrollTo({top:0,behavior:calm()?"auto":"smooth"});
-    toast(t("scan.saved",x.shop||catName(x.cat),fmt(x.amt,x.cur)),t("undo"),()=>{removeEntry(x);render()});
+    toast((say?say+" ":t("scan.saved",x.shop||catName(x.cat),fmt(x.amt,x.cur))),t("undo"),()=>{removeEntry(x);render()});
   }
   function close(){stopScan();root.innerHTML=""}
   paint(true);
