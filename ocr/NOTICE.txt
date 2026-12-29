@@ -1,0 +1,13 @@
+Text reader data used by index.html
+
+find-1.onnx     from PP-OCRv6 tiny detection model
+read-1.onnx     from PP-OCRv6 small recognition model
+letters-1.json  from the PP-OCRv6 character list
+
+Copyright (c) PaddlePaddle Authors. Licensed under the Apache License 2.0 (LICENSE.txt).
+Source: https://github.com/PaddlePaddle/PaddleOCR, ONNX files from https://github.com/PT-Perkasa-Pilar-Utama/ppu-paddle-ocr-models
+
+Changes made: weights are stored in half precision; the output layer and the character list keep only
+Japanese, Chinese and Latin characters, digits and symbols.
+
+The engine, ONNX Runtime Web 1.22.0 (Copyright (c) Microsoft Corporation, MIT License), is loaded from jsDelivr.
