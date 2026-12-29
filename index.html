@@ -1588,7 +1588,7 @@ const actions={
 };
 
 /* ================= boot (data lives in this browser) ================= */
-const APP_VER="3.5";
+const APP_VER="3.5.1";
 function loadStore(){
   const raw=localStorage.getItem(LS_KEY);if(!raw)return;
   let j=null;try{j=JSON.parse(raw);const d=cleanData(j);S.months=d.months;S.settings=d.settings;S.mail=d.mail;syncCats();lsStamp=raw}
@@ -2175,11 +2175,11 @@ const OCR=(()=>{
         if(r.s.trim()&&r.c>.45){out.push({s:r.s.trim(),ja:r.ja.trim(),c:r.c,b});if(totalY==null&&b.y>headY&&o.label&&o.label(r.s))totalY=b.y;if(b.y<=headY&&o.date&&o.date(r.s))headY=Math.min(headY,b.y)}
         (pass.c=pass.c||[]).push([r.c,b.w/b.h]);
         /* the words make no sense: is the slip upside down? */
-        if(!pass.turned&&pass.c.length<24){const z=pass.c.filter(c=>c[1]>2);if(z.length>4&&z.reduce((a,c)=>a+c[0],0)/z.length<.7){flip=true;break}}
+        if(!pass.turned&&pass.c.length<24){const z=pass.c.filter(c=>c[1]>2);if(z.length>5&&z.filter(c=>c[0]>.85).length<z.length*.25){flip=true;break}}
         o.progress&&o.progress((out.length+1)/(B.length+1));
         if(o.step&&out.length>4){if(o.step(rows(best(out)),headDone(),aroundDone())&&headDone()){ended=true;break}}}})};
     await pass();
-    if(flip&&!stop()){pass.turned=true;const s2=see((q+2)%4),b2=over(src,B);const a=await trust(S,B),b=await trust(s2,b2);flip=null;if(b>a){S=s2;src=s2.c;B=b2;q=s2.q}out.length=0;totalY=null;now.clear();plan();await pass()}
+    if(flip&&!stop()){pass.turned=true;const s2=see((q+2)%4),b2=over(src,B);const a=await trust(S,B),b=await trust(s2,b2);flip=null;if(b>a){S=s2;src=s2.c;B=b2;q=s2.q;out.length=0;totalY=null;now.clear();plan()}await pass()}
     lap();if(stop())return null;
     /* 4. something is still missing: show what there is, then look at the paper once more, undivided and closer, and read only what was not seen before */
     let again=false;
