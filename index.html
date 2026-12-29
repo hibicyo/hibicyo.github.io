@@ -2000,12 +2000,19 @@ const OCR=(()=>{
   const mk=(w,h)=>{const c=document.createElement("canvas");c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
   let loading=null;
   const load=(o,progress)=>{if(rec)return Promise.resolve();
-    return loading||(loading=(async()=>{const seen={},get=async(u,size)=>{const r=await fetch(u);if(!r.ok)throw new Error("model");if(!r.body)return new Uint8Array(await r.arrayBuffer());
-        const out=[];let got=0;const rd=r.body.getReader();for(;;){const {done,value}=await rd.read();if(done)break;out.push(value);got+=value.length;seen[u]=got/size;const k=Object.values(seen);progress&&progress(Math.min(1,k.reduce((a,b)=>a+b,0)/3))}
-        const a=new Uint8Array(got);let n=0;for(const x of out){a.set(x,n);n+=x.length}return a};
-      const [w,d,r,t]=await Promise.all([get(o.engine+"ort-wasm-simd-threaded.wasm",11236e3),get(o.base+o.det,938e3),get(o.base+o.rec,8674e3),fetch(o.base+o.dict).then(x=>{if(!x.ok)throw new Error("model");return x.json()}),window.ort||loadScript(o.engine+"ort.wasm.min.js")]);
-      ort.env.wasm.numThreads=1;ort.env.wasm.wasmPaths=o.engine;ort.env.wasm.wasmBinary=w.buffer;const so={executionProviders:["wasm"],graphOptimizationLevel:"all"};
-      det=await ort.InferenceSession.create(d,so);dict=t.both+t.ja+t.zh;nBoth=t.both.length;nJa=nBoth+t.ja.length;rec=await ort.InferenceSession.create(r,so)})().catch(e=>{loading=null;throw e}))};
+    const seen={};let alive=Date.now();
+    /* a stalled download is dropped after 12 seconds without a single byte and asked for again, twice at most */
+    const get=async(u,size,left=2)=>{const ac=new AbortController(),dog=setInterval(()=>{if(Date.now()-alive>12e3)ac.abort()},1e3);
+      try{const r=await fetch(u,{signal:ac.signal});if(!r.ok)throw new Error("model");alive=Date.now();const out=[];let got=0;const rd=r.body.getReader();
+        for(;;){const {done,value}=await rd.read();if(done)break;alive=Date.now();out.push(value);got+=value.length;seen[u]=Math.min(1,got/size);progress&&progress(Object.values(seen).reduce((a,b)=>a+b,0)/6)}
+        const a=new Uint8Array(got);let n=0;for(const x of out){a.set(x,n);n+=x.length}return a;
+      }catch(e){if(!left)throw e;clearInterval(dog);await new Promise(z=>setTimeout(z,600));alive=Date.now();return get(u,size,left-1)}finally{clearInterval(dog)}};
+    const within=(p,ms)=>{let h;return Promise.race([p,new Promise((_,no)=>{h=setTimeout(()=>no(new Error("slow")),ms)})]).finally(()=>clearTimeout(h))};
+    const js=(u8,type="text/javascript")=>URL.createObjectURL(new Blob([u8],{type})); // engine scripts come through get() too, so they are retried as well
+    return loading||(loading=(async()=>{
+      const [e1,e2,w,d,r,t]=await Promise.all([get(o.engine+"ort.wasm.min.js",49e3),get(o.engine+"ort-wasm-simd-threaded.mjs",24e3),get(o.engine+"ort-wasm-simd-threaded.wasm",11236e3),get(o.base+o.det,937e3),get(o.base+o.rec,8630e3),get(o.base+o.dict,31e3)]);if(!window.ort)await within(loadScript(js(e1)),15e3);
+      ort.env.wasm.numThreads=1;ort.env.wasm.wasmPaths={mjs:js(e2),wasm:js(w,"application/wasm")};const so={executionProviders:["wasm"],graphOptimizationLevel:"all"},c=JSON.parse(new TextDecoder().decode(t));
+      det=await within(ort.InferenceSession.create(d,so),4e4);dict=c.both+c.ja+c.zh;nBoth=c.both.length;nJa=nBoth+c.ja.length;rec=await within(ort.InferenceSession.create(r,so),4e4)})().catch(e=>{loading=null;throw e}))};
   const upright=img=>{const w=img.naturalWidth||img.width,h=img.naturalHeight||img.height,k=Math.min(1,4096/Math.max(w,h)),c=mk(w*k,h*k),x=c.getContext("2d",{willReadFrequently:true});x.imageSmoothingQuality="high";x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);return c};
   const turn=(src,q)=>{if(!q)return src;const c=q%2?mk(src.height,src.width):mk(src.width,src.height),x=c.getContext("2d",{willReadFrequently:true});x.translate(c.width/2,c.height/2);x.rotate(q*Math.PI/2);x.drawImage(src,-src.width/2,-src.height/2);return c};
   /* min-area rectangle of a point set: hull, then try each edge direction */
