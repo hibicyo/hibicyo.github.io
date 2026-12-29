@@ -220,6 +220,10 @@ nav.tabs .fab{width:64px;height:64px;border-radius:50%;background:var(--blue);co
 .err,.fmsg{color:var(--red);font-size:13px;margin-top:8px} .fmsg{margin:0 0 12px} .fmsg:empty{display:none} .fmsg .fine{color:var(--stone)}
 .bsum{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap} .bsum b{font:500 28px/1.2 var(--num)} .bsum span{color:var(--stone);font-size:13px}
 .brow{display:flex;align-items:center;gap:12px;min-height:60px;cursor:pointer;content-visibility:auto;contain-intrinsic-size:auto 60px} .brow input{width:22px;height:22px;flex:none;accent-color:var(--blue);margin:0} .brow .mid{flex:1;min-width:0;line-height:1.3} .brow .mid b,.brow .mid span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .brow .mid b{font-weight:400} .brow .mid span{font-size:13px;color:var(--stone)} .brow .amt{font:500 19px var(--num);white-space:nowrap} .brow:has(input:not(:checked)) .amt{color:var(--stone)} .bend{padding:12px 0}
+.shot .glyph{position:relative} .shot .glyph select{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);opacity:0;font-size:16px;cursor:pointer} .shot .glyph:has(select:focus-visible){outline:2px solid var(--blue);outline-offset:2px} .shot .mid,.shot .amt{cursor:pointer} .shot .mid{padding:10px 0} .shot .mid span{white-space:normal}
+.sdate{display:flex;justify-content:space-between;margin:20px 0 0;font-size:13px;font-weight:400;color:var(--stone)} .sday{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px 34px;font-size:13px;color:var(--stone)} .sday input{min-height:44px;padding:0 12px;border:0;border-radius:12px;background:var(--mist);color:var(--blue);font:400 16px var(--num)}
+.shot .glyph:has(select){color:var(--blue)}
+.conv.twin{color:var(--red)}
 /* category editor */
 .cideas{margin-top:20px} .cideas>span,.cnote{display:block;font-size:13px;color:var(--stone)} .cideas .chips{margin-top:8px} .cnote{margin:20px 0 4px}
 .crow{display:flex;align-items:center;gap:4px;background:var(--paper);border-radius:14px} #cList{margin-bottom:20px} .cmain{flex:1;min-width:0;display:flex;align-items:center;gap:14px;min-height:56px;text-align:left} .cmain b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .cmain>svg{width:16px;height:16px;color:var(--blue)}
@@ -228,14 +232,18 @@ nav.tabs .fab{width:64px;height:64px;border-radius:50%;background:var(--blue);co
 .cform{display:flex;gap:14px;align-items:flex-end} .cform .field{flex:1;min-width:0} .cform>.glyph{width:48px;height:48px;font-size:19px;margin-bottom:20px} #cDel .notice{margin:0 0 16px}
 /* family and account */
 .famsum{background:var(--mist);border-radius:16px;padding:14px 16px;margin-bottom:12px} .famsum b,.famsum span{display:block} .famsum span{font-size:13px;color:var(--stone)} .flist .kv b{font-size:16px} .flist .kv{min-height:44px} .fsend{margin-top:10px} .fsend .btn{flex:1} .fsend.ok .btn{opacity:.55} .fquit{margin:20px 0 8px} .fbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 16px} .fnote{margin-top:20px}
-.pwrow{position:relative} .pwrow .input{padding-right:84px} .pwrow .ctxt{position:absolute;right:4px;top:2px} #acForgot{min-height:44px;margin:-8px 0 8px} .acmsg{display:block;margin:4px auto 10px;min-height:44px}
+.dawn{display:block;width:calc(100% + 48px);height:92px;margin:-6px -24px 10px} .dawn .hz{stroke:var(--ink);stroke-width:1.5;fill:none} .dawn .sun{fill:var(--sun);--y:54px;transform-origin:195px 80px;transform:scale(var(--z,1)) translateY(var(--y));transition:transform .9s var(--ease)} .dawn[data-s="1"] .sun{--y:27px} .dawn[data-s="2"] .sun{--y:0px} .dawn.up .sun{--y:-6px} .dawn.go .sun{animation:bob .7s ease-in-out infinite alternate} @keyframes bob{to{translate:0 -7px}}
+.dawn{overflow:visible} .kb .sheet:has(#acForm){max-height:calc(100% - var(--kb) - 8px)} .kb .sheet:has(#acForm) .sheet-sub,.kb #acMsg{display:none} .kb .dawn{height:36px;margin-top:-22px;margin-bottom:4px;--z:.42} .kb #acForm .field{margin-bottom:12px} .kb #acForm .mhelp{margin-top:-10px;margin-bottom:6px} .kb .sheet:has(#acForm) .in3{padding-bottom:12px}
+.mhelp{display:flex;align-items:center;gap:8px;height:44px;margin:-12px -24px 14px;padding:0 24px;overflow-x:auto;scrollbar-width:none;font-size:13px;color:var(--stone)} .mhelp::-webkit-scrollbar{display:none} .mhelp button{flex:none;min-height:40px;padding:0 14px;border-radius:20px;background:var(--mist);color:var(--blue);font-size:15px;position:relative} .mhelp button::after{content:"";position:absolute;inset:-2px 0}
+.wel{text-align:center;margin:2px 0 14px;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center} .wel b{font:600 56px/1 var(--num);letter-spacing:-.01em} .wel p{margin:6px 0 0;font-size:16px} .wel+.foot-note{text-align:center;margin-bottom:16px} .stack{flex-direction:column;gap:8px}
+.acct .btn{margin-top:14px} .pwrow{position:relative} .pwrow .input{padding-right:84px} .pwrow .ctxt{position:absolute;right:4px;top:2px} #acForgot{font-size:13px;min-height:44px;margin:-14px 0 -10px} .acmsg{display:block;margin:4px auto 10px;min-height:44px}
 .input.code{font:500 19px var(--num);letter-spacing:.06em;text-transform:uppercase} .invcode{font:500 min(28px,8vw) var(--num);letter-spacing:.05em;text-align:center;background:var(--mist);border-radius:16px;padding:18px 8px;min-height:80px;display:grid;place-items:center;user-select:all;-webkit-user-select:all} #invNew{min-height:44px}
 /* messages */
 .spin{width:36px;height:36px;border-radius:50%;background:var(--sun);animation:pulse 1.4s ease-in-out infinite alternate} @keyframes pulse{from{transform:translateY(6px)}to{transform:translateY(-6px)}} .spin.sm{width:14px;height:14px;background:none;border:2px solid var(--mist2);border-top-color:var(--blue);display:inline-block;animation:sp .9s linear infinite}
 .toast{position:fixed;inset:auto 0 calc(env(safe-area-inset-bottom,0px) + 92px);z-index:30;width:max-content;max-width:calc(100% - 32px);margin:0 auto;background:var(--ink);color:var(--paper);border-radius:18px;padding:12px 20px;min-height:52px;display:flex;align-items:center;gap:8px;animation:up .35s var(--ease)} .toast button{min-height:44px;margin:-8px -12px -8px 0;padding:0 12px;color:var(--sun);font-weight:600;white-space:nowrap} html.lock .toast{bottom:calc(var(--kb) + env(safe-area-inset-bottom,0px) + 24px)}
 @media (prefers-color-scheme:dark){.toast button{color:#2438D6}}
 
-@media (max-width:350px){.snap .btn{font-size:14px;gap:6px;padding:0 6px} .sheet-head{gap:0} .sheet-head .kinds{margin-left:-10px;min-width:0} .sheet-head .kinds button{padding:0 9px;font-size:15px;letter-spacing:-.01em} .wrap{padding-inline:20px} .sky{width:calc(100% + 40px);margin-inline:-20px} .grid2{gap:8px} .sheet .in3{padding-inline:20px} .opts{margin:0 -20px;padding-inline:20px} .sheet-foot{margin-inline:-20px;padding-inline:20px} nav.tabs .in2{padding:0 4px} .adj{grid-template-columns:minmax(0,1fr) 60px 56px 56px;gap:6px} .adj label{font-size:13px;letter-spacing:-.02em}}
+@media (max-width:350px){.snap .btn{font-size:14px;gap:6px;padding:0 6px} .sheet-head{gap:0} .sheet-head .kinds{margin-left:-10px;min-width:0} .sheet-head .kinds button{padding:0 9px;font-size:15px;letter-spacing:-.01em} .wrap{padding-inline:20px} .sky{width:calc(100% + 40px);margin-inline:-20px} .grid2{gap:8px} .sheet .in3{padding-inline:20px} .dawn{width:calc(100% + 40px);margin-inline:-20px} .mhelp{margin-inline:-20px;padding-inline:20px} .opts{margin:0 -20px;padding-inline:20px} .sheet-foot{margin-inline:-20px;padding-inline:20px} nav.tabs .in2{padding:0 4px} .adj{grid-template-columns:minmax(0,1fr) 60px 56px 56px;gap:6px} .adj label{font-size:13px;letter-spacing:-.02em}}
 @media (max-height:720px){.pad button{height:48px}.cats button{min-height:66px;gap:3px;padding-top:5px}.pane{min-height:136px}.amtbox,.amtbox input{height:64px;line-height:64px}.amtbox{font-size:min(60px,calc((var(--cw) - 90px)/var(--n,1)))}}
 @media (max-height:660px){.sheet .in3{padding-top:4px}.pad{gap:6px;margin-top:6px}.pad button{height:44px}.cats button{min-height:58px;gap:2px;padding-top:3px}.cats .glyph{width:30px;height:30px}.pane{min-height:120px}.amtbox,.amtbox input{height:52px;line-height:52px}.amtbox{font-size:min(50px,calc((var(--cw) - 90px)/var(--n,1)))}.opts{padding-block:4px 8px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
@@ -271,7 +279,7 @@ nav.tabs .fab{width:64px;height:64px;border-radius:50%;background:var(--blue);co
   <button data-tab="plan"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M9 3v4M15 3v4"/></svg><span data-i="tab.plan">计划</span></button>
   <button data-tab="fx"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h14l-4-4M20 15H6l4 4"/></svg><span data-i="tab.fx">汇款</span></button>
 </div></nav>
-<input type="file" id="fileIn" accept="image/*" hidden>
+<input type="file" id="fileIn" accept="image/*" multiple hidden>
 <div id="sheetRoot"></div><div id="catRoot"></div><div id="ghost" aria-hidden="true" inert></div><div id="toastRoot"></div>
 <script>
 (function(){
@@ -565,7 +573,33 @@ const I18N = {
  "bk.later":["以后","あとで","Later"],
  "bk.none":["还没有备份过","まだバックアップがありません","Not backed up yet"],
  "bk.last":["上次备份：{0}","前回：{0}","Last backup: {0}"],
- "scan.many":["这张图里有好几笔。请填要记的那一笔；一次记很多笔，用「导入账单」更快。","複数の支払いが写っています。記録する1件を入力してください。まとめて記録するなら「明細を取り込む」が便利です。","There are several payments in this picture. Type in the one to record. For many at once, use “Import”."],
+ "scan.many":["这张图里有 {0} 笔付款","この画像には{0}件の支払いがあります","There are {0} payments in this picture"],
+ "scan.many0":["这张图里有好几笔，没能分开。请填要记的那一笔","複数の支払いが写っていて、分けられませんでした。記録する1件を入力してください","There are several payments here that could not be told apart. Type in the one to log"],
+ "shots.open":["全部核对","まとめて確認","Check them all"],
+ "shots.t":["读到 {0} 笔","{0}件を読み取りました","Found {0}"],
+ "shots.none":["没有新的付款","新しい支払いはありません","Nothing new here"],
+ "shots.read":["正在读图片","画像を読み取っています","Reading your pictures"],
+ "shots.at":["第 {0} 张，共 {1} 张","{1}枚中 {0}枚目","{0} of {1}"],
+ "shots.same":["已经记过，不重复记","記録済み（二重に記録しません）","Already in your ledger"],
+ "shots.sameSub":["同一天、同样金额的，只算一笔。真的是两笔就打勾。","同じ日の同じ金額は1件とみなします。別の支払いなら選んでください。","Same day and same amount count as one. Tick it if it really was a second payment."],
+ "shots.had":["和你记的「{0}」是同一笔","記録済みの「{0}」と同じ","Same as your “{0}”"],
+ "shots.near":["{0}有一笔同样金额，可能是同一笔","{0}に同じ金額があります。同じ支払いかもしれません","Same amount on {0}, maybe the same payment"],
+ "shots.void":["取消或退款","取消・返金","Cancelled or refunded"],
+ "shots.cut":["日期没拍到，请选一下","日付が写っていません。選んでください","The date is cut off. Pick it"],
+ "shots.half":["只拍到一半，金额请核对","半分しか写っていません。金額を確認","Only half of it is visible. Check the amount"],
+ "shots.noday":["图里没有日期","画像に日付がありません","No date in the picture"],
+ "shots.top":["最上面有一笔只拍到一半，没有算进来。","一番上の1件は途中で切れているため、含めていません。","One payment at the top was cut off and is not included."],
+ "shots.lost":["有 {0} 张图没读出来。","{0}枚は読み取れませんでした。","{0} pictures could not be read."],
+ "shots.cat":["{0}的分类","{0}のカテゴリ","Category of {0}"],
+ "shots.tap":["分类不对，点左边的圆图标改。","カテゴリは左の丸いアイコンを押すと変えられます。","Wrong category? Tap the round icon to change it."],
+ "shots.ok":["好","OK","OK"],
+ "shots.filled":["没有重复记，补上了 {0} 个店名","二重に記録せず、店名を{0}件補いました","Nothing logged twice. Filled in {0} shop names"],
+ "twin.is":["这天已经有一笔 {0}：{1}","この日に{0}の記録があります：{1}","You already have {0} on this day: {1}"],
+ "twin.scan":["这天已经有一笔 {0}：{1}，只算一笔","この日に{0}の記録があります：{1}。1件として扱います","You already have {0} on this day: {1}. It counts once"],
+ "twin.kept":["{0} 已经记过（{1}），没有重复记","{0}は記録済みです（{1}）。二重に記録していません","{0} was already there ({1}), so nothing was added"],
+ "twin.both":["是两笔，都记","別の支払い","It was a second one"],
+ "twin.two":["这天有两笔 {0}，是同一笔吗？","この日に{0}が2件あります。同じ支払いですか？","Two entries of {0} on this day. The same one?"],
+ "twin.one":["只留一笔","1件にする","Keep one"],
  "scan.nodate":["日期没读到，先填了今天","日付が読み取れず、今日にしています","No date found, so it is set to today"],
  "scan.unsure":["金额不太确定，请对照图片改一下","金額に自信がありません。画像と見比べてください","Not sure about the total. Please check it against the picture"],
  "set.baseDone":["每月预算已按现在的汇率换算成 {0}","月の予算を現在のレートで {0} に換算しました","Monthly budget converted to {0} at the current rate"],
@@ -659,14 +693,50 @@ const I18N = {
  "fam.self":["这是你自己发出去的，要贴对方发来的那条。","これは自分が送ったものです。相手から届いたものを貼ってください。","This is your own message. Paste the one they sent."],
  "fam.older":["{0}的这条是旧的，已经有更新的了。","{0}のこのメッセージは古く、新しい内容が入っています。","This one from {0} is older than what you already have."],
  "fam.full":["最多可以合 8 位家人。","家族は8人までです。","Up to 8 family members."],
+ "kp.t":["账本跟着你走","記録がいつもそばに","Your ledger goes with you"],
+ "kp.sub":["换手机、清理浏览器，账都还在。上传前先加密，只有你能看。","機種変更をしても、ブラウザを掃除しても、記録は残ります。暗号化してから保存するので、見られるのはあなただけです。","Change phones or clear the browser and your entries are still there. They are locked before upload, so only you can read them."],
+ "kp.first":["第一次用？会自动建好账号","はじめての方は自動で登録されます","First time? Your account is made for you"],
+ "kp.go":["继续","続ける","Continue"],
+ "kp.typo":["是不是 {0}？","{0} ですか？","Did you mean {0}?"],
+ "kp.wrong":["这个邮箱已经有账号，密码不对","登録済みのアドレスです。パスワードが違います","This email has an account, but the password is wrong"],
+ "kp.back":["欢迎回来","おかえりなさい","Welcome back"],
+ "kp.new":["账号建好了","アカウントができました","Your account is ready"],
+ "kp.look":["正在找回你的账","記録を探しています","Looking for your entries"],
+ "kp.got":["笔账回来了","件の記録が戻りました","entries are back"],
+ "kp.put":["笔账已加密备份","件を暗号化して保存しました","entries locked and backed up"],
+ "kp.all":["笔账都在，已是最新","件すべて最新です","entries, all up to date"],
+ "kp.empty":["从现在起，记的每一笔都会自动备份","これからの記録は自動で保存されます","From now on, every entry is backed up by itself"],
+ "kp.fail":["已经登录。备份暂时没成功，会自动再试","ログインしました。保存は自動で再試行します","You are signed in. The backup did not go through yet and will retry"],
+ "kp.see":["看账本","記録を見る","Open the ledger"],
+ "kp.notme":["邮箱写错了，重来","アドレスを間違えたのでやり直す","Wrong email, start again"],
+ "kp.done":["已备份 {0} 笔 · {1}","{0}件を保存済み・{1}","{0} entries backed up · {1}"],
+ "kp.now":["正在备份","保存しています","Backing up"],
+ "kp.off":["没有网络，连上后自动备份","オフラインです。つながると保存します","Offline. Will back up when connected"],
+ "kp.later":["暂时没备份上，会自动再试","保存できませんでした。自動で再試行します","Couldn't back up. Will retry"],
+ "kp.login":["用邮箱登录","メールでログイン","Sign in with email"],
+ "kp.nudge":["已经记了 {0} 笔，都只在这台手机里。登录后会自动备份。","{0}件の記録はこの携帯だけにあります。ログインすると自動で保存されます。","You have {0} entries, only on this phone. Sign in and they are backed up by themselves."],
+ "kp.fileSub":["账会自动备份到你的账号。也可以另外存一份文件。","記録はアカウントに自動で保存されます。ファイルにも書き出せます。","Your entries are backed up to your account. You can also keep a file."],
+ "kp.rc":["恢复码","復旧コード","Recovery code"],
+ "kp.rcRow":["忘记密码时，用它打开备份","パスワードを忘れたときに使います","Opens your backup if you forget the password"],
+ "kp.rcSub":["万一忘了密码、手机也不在身边，要靠它打开备份。请截图或抄下来，不要发给别人。","パスワードを忘れ、この携帯も手元にないときに必要です。スクリーンショットかメモで保管し、人に送らないでください。","If you forget the password and don't have this phone, this code opens your backup. Save a screenshot or write it down, and don't share it."],
+ "kp.rcNone":["恢复码还没准备好，请联网后再看","復旧コードを準備中です。通信できるときに開いてください","The code is not ready yet. Open this again when you are online"],
+ "kp.lost":["打开你的备份","バックアップを開く","Open your backup"],
+ "kp.lostSub":["密码重设过，备份还锁着。输入恢复码就能打开。","パスワードを再設定したため、バックアップはロックされています。復旧コードで開けます。","The password was reset, so your backup is still locked. The recovery code opens it."],
+ "kp.lostGo":["打开备份","開く","Open"],
+ "kp.lostNo":["没有恢复码","復旧コードがない","I don't have the code"],
+ "kp.lostWarn":["没有恢复码，谁也打不开旧的备份。重新开始会删掉旧备份，再把这台手机里的账备份上去。","復旧コードがないと、古いバックアップは誰にも開けません。やり直すと古いバックアップを消し、この携帯の記録を保存します。","Without the code nobody can open the old backup. Starting again deletes it and backs up what is on this phone."],
+ "kp.lostYes":["删掉旧备份，重新开始","古いものを消してやり直す","Delete it and start again"],
+ "kp.eCode":["恢复码不对，请再核对一下","復旧コードが違います。もう一度ご確認ください","That code is not right. Please check it"],
+ "kp.mixT":["这台手机里有别人的账","別の人の記録があります","This phone has someone else's entries"],
+ "kp.wait":["还没开始备份","まだ保存していません","Not backed up yet"],
+ "kp.mix":["这里的 {0} 笔账是用另一个账号记的。要合进你的账吗？不合的话先收好，对方登录后就会回来。","この携帯の{0}件は別のアカウントの記録です。あなたの記録に合わせますか？合わせない場合は別に保管し、その人がログインすると戻ります。","The {0} entries here belong to another account. Add them to yours? If not, they are put aside and come back when that person signs in."],
+ "kp.mixNo":["不合，只看我的","合わせない","No, only show mine"],
+ "kp.mixYes":["合在一起","合わせる","Yes, add them"],
  "ac.t":["账号","アカウント","Account"],
- "ac.setSub":["注册后，家庭账会在两边自动同步。","登録すると、家族の支出が自動で同期されます。","Sign up to sync the family book automatically."],
  "ac.linkSub":["各记各的，自动合在一起","それぞれ記録、自動で合算","Each keeps their own, combined automatically"],
  "ac.intro":["两个人各自注册、各记各的，标为「家庭」的账会自动合在一起，不用再互发消息。","それぞれ登録して記録すると、「家族」の支出が自動で合算されます。メッセージのやり取りは不要です。","Each person signs up and records on their own phone. Entries marked “family” are combined automatically."],
  "ac.invited":["家人邀请你一起记账。注册或登录后就能加入。","家族から招待が届いています。登録またはログインすると参加できます。","You're invited to a family book. Sign up or sign in to join."],
- "ac.up":["注册","新規登録","Sign up"],
  "ac.in":["登录","ログイン","Sign in"],
- "ac.upin":["注册 / 登录","登録・ログイン","Sign up / Sign in"],
  "ac.mail":["邮箱","メールアドレス","Email"],
  "ac.pw":["密码","パスワード","Password"],
  "ac.pwPh":["至少 8 位","8文字以上","At least 8 characters"],
@@ -674,7 +744,6 @@ const I18N = {
  "ac.hide":["隐藏","隠す","Hide"],
  "ac.forgot":["忘记密码","パスワードを忘れた","Forgot password"],
  "ac.sent":["如果这个邮箱注册过，会收到重设密码的邮件。没看到的话，看看垃圾邮件。","登録済みのアドレスなら、再設定メールが届きます。見つからないときは迷惑メールもご確認ください。","If this email is registered, a reset link is on its way. Check your spam folder too."],
- "ac.priv":["只上传邮箱和标为「家庭」的账。账在上传前已加密，只有家庭成员能看。其他账只留在这台手机里。","保存するのはメールアドレスと「家族」の支出だけです。支出は暗号化してから送るため、家族以外は読めません。ほかの記録はこの携帯にだけ残ります。","Only your email and entries marked “family” are uploaded. Entries are encrypted first, so only your family can read them. Everything else stays on this phone."],
  "ac.byMsg":["不想注册？也可以用消息互发","登録せずにメッセージで送り合う","Don't want an account? Exchange by message"],
  "ac.needPw":["请输入密码","パスワードを入力してください","Enter your password"],
  "ac.ePw":["密码至少 8 位","パスワードは8文字以上にしてください","Use at least 8 characters"],
@@ -730,7 +799,7 @@ const I18N = {
  "ac.leaveGo":["退出","抜ける","Leave"],
  "ac.left":["已退出家庭","家族から抜けました","You left the family"],
  "ac.del":["注销账号","アカウントを削除","Delete account"],
- "ac.delSub":["会删除账号和你上传的家庭账，不能恢复。这台手机里的账都还在。","アカウントと送信した家族の支出を削除します。元に戻せません。この携帯の記録は残ります。","This deletes your account and everything you uploaded, and can't be undone. Entries on this phone stay."],
+ "ac.delSub":["会删除账号、备份和你上传的家庭账，不能恢复。这台手机里的账都还在。","アカウント、バックアップ、送信した家族の支出を削除します。元に戻せません。この携帯の記録は残ります。","This deletes your account and everything you uploaded, and can't be undone. Entries on this phone stay."],
  "ac.delGo":["注销","削除する","Delete"],
  "ac.pwAgain":["请输入密码确认","確認のためパスワードを入力","Enter your password to confirm"],
  "ac.deled":["账号已注销","アカウントを削除しました","Account deleted"],
@@ -772,7 +841,9 @@ const VI = {
  "ed.fxRate":"Tỷ giá của bạn {0} · {1}","ed.loss":"mất khoảng {0}","ed.gain":"lợi hơn thị trường {0}",
  "ed.scanned":"Đã đọc từ ảnh. Kiểm tra số tiền rồi chạm một mục","ed.scannedLow":"Không thấy tổng tiền. Bạn nhập tay nhé",
  "saved":"Đã ghi","updated":"Đã cập nhật","deleted":"Đã xóa",
- "scan.wait":"Ảnh chỉ được đọc trên máy bạn, không tải lên mạng. Lần đầu cần tải khoảng 12 MB, chỉ một lần.","scan.stop":"Dừng","scan.kept":"Đã ghi và nhớ tên cửa hàng “{0}”","scan.old":"Bạn đã đến đây rồi, đã điền như lần trước","scan.vague":"Tên cửa hàng khó đọc. Sửa một lần, lần sau sẽ nhớ","scan.saved":"Đã ghi {0} {1}","undo":"Hoàn tác",
+ "scan.wait":"Ảnh chỉ được đọc trên máy bạn, không tải lên mạng. Lần đầu cần tải khoảng 12 MB, chỉ một lần.","scan.stop":"Dừng","scan.many0":"Có nhiều khoản nhưng không tách được. Hãy nhập khoản cần ghi","shots.open":"Xem tất cả","shots.t":"Đọc được {0} khoản","shots.none":"Không có khoản mới","shots.read":"Đang đọc ảnh","shots.at":"Ảnh {0} trên {1}","shots.same":"Đã ghi rồi, không ghi lại","shots.sameSub":"Cùng ngày và cùng số tiền được tính là một khoản. Nếu thật sự là hai khoản, hãy đánh dấu.","shots.had":"Trùng với “{0}” bạn đã ghi","shots.near":"{0} có cùng số tiền, có thể là một khoản","shots.void":"Đã huỷ hoặc hoàn tiền","shots.cut":"Ảnh không có ngày, hãy chọn","shots.half":"Chỉ thấy một nửa, hãy kiểm tra số tiền","shots.noday":"Ảnh không có ngày","shots.top":"Khoản trên cùng bị cắt nên không được tính.","shots.lost":"Không đọc được {0} ảnh.","shots.cat":"Danh mục của {0}","shots.tap":"Sai danh mục? Chạm vào biểu tượng tròn bên trái để đổi.","shots.ok":"OK","shots.filled":"Không ghi trùng. Đã bổ sung {0} tên cửa hàng","twin.is":"Ngày này đã có {0}: {1}","twin.scan":"Ngày này đã có {0}: {1}. Chỉ tính một khoản","twin.kept":"{0} đã ghi rồi ({1}), không ghi lại","twin.both":"Là hai khoản, ghi cả hai","twin.two":"Ngày này có hai khoản {0}. Có phải là một?","twin.one":"Giữ một khoản",
+ "kp.t":"Sổ luôn theo bạn","kp.sub":"Đổi máy hay xoá trình duyệt, các khoản vẫn còn. Dữ liệu được mã hoá trước khi gửi, chỉ bạn xem được.","kp.first":"Lần đầu? Tài khoản sẽ được tạo tự động","kp.go":"Tiếp tục","kp.typo":"Có phải {0}?","kp.wrong":"Email này đã có tài khoản, nhưng mật khẩu chưa đúng","kp.back":"Chào mừng bạn trở lại","kp.new":"Đã tạo tài khoản","kp.look":"Đang tìm các khoản của bạn","kp.got":"khoản đã trở lại","kp.put":"khoản đã được mã hoá và sao lưu","kp.all":"khoản, tất cả đều mới nhất","kp.empty":"Từ giờ mỗi khoản sẽ được tự động sao lưu","kp.fail":"Đã đăng nhập. Chưa sao lưu được, sẽ tự thử lại","kp.see":"Mở sổ","kp.notme":"Sai email, làm lại","kp.done":"Đã sao lưu {0} khoản · {1}","kp.now":"Đang sao lưu","kp.off":"Không có mạng. Sẽ sao lưu khi có mạng","kp.later":"Chưa sao lưu được, sẽ tự thử lại","kp.login":"Đăng nhập bằng email","kp.nudge":"Bạn đã ghi {0} khoản, chỉ có trên máy này. Đăng nhập để tự động sao lưu.","kp.fileSub":"Các khoản được tự động sao lưu vào tài khoản. Bạn cũng có thể lưu thêm một tệp.","kp.rc":"Mã khôi phục","kp.rcRow":"Dùng khi quên mật khẩu","kp.rcSub":"Nếu quên mật khẩu và không có máy này, mã này sẽ mở bản sao lưu. Hãy chụp màn hình hoặc ghi lại, đừng gửi cho ai.","kp.rcNone":"Mã chưa sẵn sàng. Hãy mở lại khi có mạng","kp.lost":"Mở bản sao lưu","kp.lostSub":"Mật khẩu đã được đặt lại nên bản sao lưu vẫn khoá. Nhập mã khôi phục để mở.","kp.lostGo":"Mở","kp.lostNo":"Tôi không có mã","kp.lostWarn":"Không có mã thì không ai mở được bản cũ. Bắt đầu lại sẽ xoá bản cũ và sao lưu các khoản trên máy này.","kp.lostYes":"Xoá bản cũ và bắt đầu lại","kp.eCode":"Mã chưa đúng, hãy kiểm tra lại","kp.wait":"Chưa sao lưu","kp.mixT":"Máy này có khoản của người khác","kp.mix":"{0} khoản ở đây thuộc tài khoản khác. Gộp vào sổ của bạn? Nếu không, chúng được cất riêng và trở lại khi người đó đăng nhập.","kp.mixNo":"Không, chỉ xem của tôi","kp.mixYes":"Gộp lại",
+ "scan.kept":"Đã ghi và nhớ tên cửa hàng “{0}”","scan.old":"Bạn đã đến đây rồi, đã điền như lần trước","scan.vague":"Tên cửa hàng khó đọc. Sửa một lần, lần sau sẽ nhớ","scan.saved":"Đã ghi {0} {1}","undo":"Hoàn tác",
  "scan.again":"Máy thiếu bộ nhớ nên trang vừa bị đóng. Hãy chọn lại ảnh",
  "scan.fail":"Không đọc được ảnh này. Hãy thử ảnh khác hoặc nhập tay",
  "st.cat":"Tiền đi đâu","st.pay":"Theo cách trả","st.paySub":"Tiền quẹt thẻ sẽ trừ vào tháng sau, nhớ để dành","st.empty":"Tháng này chưa chi gì","unset":"Chưa chọn",
@@ -825,7 +896,7 @@ const VI = {
  "fx.sumT":"Tỷ giá thật của bạn năm nay","fx.vsDay":"So với tỷ giá thị trường lúc ghi","fx.chSub2":"Mỗi kênh thực sự làm bạn mất thêm bao nhiêu phần trăm. Càng thấp càng lợi","fx.est":"Số nhận là ước tính, nhớ sửa lại","est.mkt2":"Tỷ giá thị trường {0}, chưa trừ phí","est.line":"Chi phí khoảng {0}, {1}","est.real":"Theo {0} lần gửi thật của bạn","est.ref":"Phí tham khảo","est.refWise":"Phí tham khảo, tính theo ví dụ tháng 12/2025 của Wise",
  "ios.t":"Thêm vào màn hình chính trước khi ghi","ios.d":"Trên iPhone, dữ liệu của Safari và của biểu tượng ngoài màn hình là riêng, và Safari có thể xóa dữ liệu của trang bạn không mở trong một tuần. Bấm Chia sẻ → Thêm vào MH chính, sau đó luôn mở từ biểu tượng.","ios.d2":"Trong Safari đã có {0} khoản, nhưng biểu tượng ngoài màn hình dùng dữ liệu riêng. Hãy xuất bản sao lưu trong Cài đặt, thêm vào màn hình chính, mở từ biểu tượng rồi khôi phục.",
  "bk.never":"Chưa sao lưu lần nào. Đổi máy hoặc xóa dữ liệu trình duyệt sẽ mất ghi chép.","bk.remind":"Lần sao lưu gần nhất là {0} ngày trước.","bk.do":"Sao lưu","bk.later":"Để sau","bk.none":"Chưa sao lưu lần nào","bk.last":"Sao lưu gần nhất: {0}",
- "scan.many":"Ảnh này có nhiều khoản. Hãy nhập khoản cần ghi. Muốn ghi nhiều khoản cùng lúc, dùng “Sao kê”.","scan.nodate":"Không thấy ngày, tạm ghi hôm nay","scan.unsure":"Chưa chắc về số tiền, hãy so lại với ảnh","set.baseDone":"Ngân sách tháng đã đổi sang {0} theo tỷ giá hiện tại",
+ "scan.many":"Trong ảnh có {0} khoản thanh toán","scan.nodate":"Không thấy ngày, tạm ghi hôm nay","scan.unsure":"Chưa chắc về số tiền, hãy so lại với ảnh","set.baseDone":"Ngân sách tháng đã đổi sang {0} theo tỷ giá hiện tại",
  "cal.t":"Chi mỗi ngày","cal.zero":"Không chi gì","cal.due":"Sắp trừ",
  "cat.edit":"Sửa danh mục","cat.t":"Sửa danh mục","cat.new":"Danh mục mới","cat.one":"Sửa danh mục","cat.ideas":"Bấm để thêm","cat.sub":"Bấm vào tên để sửa. Giữ dấu gạch bên phải và kéo để sắp xếp.","cat.hide":"Ẩn","cat.show":"Hiện","cat.hidden":"Đã ẩn","cat.hiddenSub":"Không hiện khi ghi, khoản cũ vẫn giữ nguyên","cat.move":"Sắp xếp: {0}","cat.name":"Tên","cat.namePh":"VD: thú cưng","cat.glyph":"Biểu tượng (một chữ hoặc emoji, có thể bỏ trống)","cat.need":"Hãy nhập tên","cat.dup":"Đã có “{0}” rồi","cat.added":"Đã thêm “{0}”","cat.reset":"Về như cũ","cat.done":"Xong","cat.gone":"Đã xóa “{0}”","cat.delAsk":"Có {0} khoản đang dùng danh mục này. Khi xóa, chúng sẽ chuyển sang “{1}”.","cat.delGo":"Xóa","cat.med":"Khấu trừ y tế tính theo danh mục này, nên chỉ ghi chi phí y tế ở đây.",
  "fam.t":"Ghi sổ cùng gia đình","fam.linkSub":"Mỗi người ghi riêng, xem chung một chỗ","fam.intro":"Mỗi người ghi trên điện thoại của mình. Gửi các khoản “Gia đình” qua LINE, Zalo…; người kia dán vào là gộp lại, thấy tổng đã chi và ai trả bao nhiêu.",
@@ -836,9 +907,9 @@ const VI = {
  "fam.msg":"[Sổ Hằng Ngày] Khoản gia đình của {0}, {1}, tổng {2} khoản.\nSao chép toàn bộ tin nhắn, rồi bấm “Dán của người kia” trong mục Gia đình.","fam.msgNew":"Lần đầu dùng: mở {0} và bấm “Ghi sổ cùng gia đình”.","fam.sendSub":"Gửi một tin nhắn, người kia dán vào là thấy. Gửi lại cũng không bị ghi trùng.","fam.count":"{0} khoản, {1}","fam.see":"Xem những khoản sẽ gửi","fam.many":"Nội dung dài nên chia thành {0} tin nhắn. Hãy gửi hết.","fam.sendVia":"Gửi bằng app khác","fam.sendN":"Gửi phần {0}","fam.copy":"Sao chép","fam.copyN":"Sao chép phần {0}",
  "fam.sendNote":"Tin nhắn không được mã hóa, chỉ gửi cho người nhà. Khoản không đánh dấu gia đình sẽ không được gửi.","fam.useCopy":"Không mở được, hãy dùng “Sao chép”","fam.copied":"Đã sao chép, hãy dán vào tin nhắn","fam.noCopy":"Chưa sao chép được, thử lại nhé","fam.pasteSub":"Sao chép toàn bộ tin nhắn nhận được và dán vào đây.","fam.clip":"Dán từ bộ nhớ tạm","fam.boxPh":"Nhấn giữ để dán","fam.byHand":"Nhấn giữ vào ô để dán","fam.add":"Gộp vào sổ gia đình","fam.added":"Đã gộp các khoản của {0}","fam.first":"Lần đầu nhận",
  "fam.cut":"Tin nhắn bị thiếu. Hãy sao chép lại toàn bộ.","fam.bad":"Không thấy khoản gia đình nào. Hãy sao chép toàn bộ tin nhắn nhận được.","fam.self":"Đây là tin nhắn của chính bạn. Hãy dán tin nhắn của người kia.","fam.older":"Tin nhắn này của {0} cũ hơn dữ liệu bạn đang có.","fam.full":"Tối đa 8 người.",
- "ac.t":"Tài khoản","ac.setSub":"Đăng ký để sổ gia đình tự đồng bộ hai bên.","ac.linkSub":"Mỗi người ghi riêng, tự gộp lại","ac.intro":"Mỗi người tự đăng ký và ghi trên máy mình. Các khoản “Gia đình” tự gộp lại, không cần gửi tin nhắn.","ac.invited":"Bạn được mời ghi sổ cùng gia đình. Đăng ký hoặc đăng nhập để tham gia.",
- "ac.up":"Đăng ký","ac.in":"Đăng nhập","ac.upin":"Đăng ký / Đăng nhập","ac.mail":"Email","ac.pw":"Mật khẩu","ac.pwPh":"Ít nhất 8 ký tự","ac.show":"Hiện","ac.hide":"Ẩn","ac.forgot":"Quên mật khẩu","ac.sent":"Nếu email này đã đăng ký, bạn sẽ nhận được thư đặt lại mật khẩu. Nhớ xem cả thư rác.",
- "ac.priv":"Chỉ tải lên email và các khoản “Gia đình”. Dữ liệu được mã hóa trước, chỉ người trong gia đình xem được. Mọi thứ khác ở lại trên máy này.","ac.byMsg":"Không muốn đăng ký? Có thể trao đổi bằng tin nhắn","ac.needPw":"Hãy nhập mật khẩu","ac.ePw":"Mật khẩu cần ít nhất 8 ký tự","ac.eMail":"Hãy kiểm tra lại email","ac.eExists":"Email này đã đăng ký. Hãy chọn Đăng nhập.","ac.eLogin":"Sai email hoặc mật khẩu","ac.eMany":"Thử quá nhiều lần. Hãy đợi một lát","ac.eNet":"Không có mạng. Thử lại sau nhé","ac.eAgain":"Hãy đăng nhập lại",
+ "ac.t":"Tài khoản","ac.linkSub":"Mỗi người ghi riêng, tự gộp lại","ac.intro":"Mỗi người tự đăng ký và ghi trên máy mình. Các khoản “Gia đình” tự gộp lại, không cần gửi tin nhắn.","ac.invited":"Bạn được mời ghi sổ cùng gia đình. Đăng ký hoặc đăng nhập để tham gia.",
+ "ac.in":"Đăng nhập","ac.mail":"Email","ac.pw":"Mật khẩu","ac.pwPh":"Ít nhất 8 ký tự","ac.show":"Hiện","ac.hide":"Ẩn","ac.forgot":"Quên mật khẩu","ac.sent":"Nếu email này đã đăng ký, bạn sẽ nhận được thư đặt lại mật khẩu. Nhớ xem cả thư rác.",
+ "ac.byMsg":"Không muốn đăng ký? Có thể trao đổi bằng tin nhắn","ac.needPw":"Hãy nhập mật khẩu","ac.ePw":"Mật khẩu cần ít nhất 8 ký tự","ac.eMail":"Hãy kiểm tra lại email","ac.eExists":"Email này đã đăng ký. Hãy chọn Đăng nhập.","ac.eLogin":"Sai email hoặc mật khẩu","ac.eMany":"Thử quá nhiều lần. Hãy đợi một lát","ac.eNet":"Không có mạng. Thử lại sau nhé","ac.eAgain":"Hãy đăng nhập lại",
  "ac.eCode":"Mã mời sai hoặc đã được dùng. Hãy xin mã mới.","ac.eCodeOld":"Mã mời đã hết hạn. Hãy xin mã mới.","ac.eJoin":"Chưa tham gia được. Hãy xin mã mới. Một gia đình tối đa 8 người.","ac.eOff":"Tài khoản này đã bị khóa","ac.eOther":"Chưa được, hãy thử lại ({0})",
  "ac.hello":"Đã đăng nhập","ac.outed":"Đã đăng xuất. Ghi chép trên máy này vẫn còn nguyên","ac.out":"Đăng xuất","ac.unver":"Email chưa xác nhận. Hãy bấm liên kết trong thư.","ac.resend":"Gửi lại","ac.sent2":"Đã gửi, hãy xem hộp thư","ac.step2":"Tạo sổ gia đình mới, hoặc tham gia bằng mã mời của người nhà.","ac.lostSub":"Sau khi đặt lại mật khẩu, máy này không mở được sổ gia đình cũ. Hãy xin người nhà mã mời mới để khôi phục.",
  "ac.new":"Tạo sổ mới","ac.have":"Tôi có mã mời","ac.code":"Mã mời","ac.needCode":"Nhập mã mời 12 ký tự","ac.next":"Xong","ac.joined":"Đã tham gia, đang gộp dữ liệu","ac.inv":"Mời người nhà","ac.invSub":"Gửi lời mời này. Khi người kia đăng ký và nhập mã, hai bên sẽ tự gộp lại.","ac.invNote":"Có hiệu lực 7 ngày, chỉ dùng một lần. Chỉ gửi cho người nhà.","ac.invNew":"Lấy mã mới",
@@ -944,7 +1015,7 @@ const S = { months:{}, settings:JSON.parse(JSON.stringify(DEFAULT_SETTINGS)), ma
 const LS_KEY="hibi-ledger-v1";
 let lsStamp=null;
 /* false = the browser refused the write; callers must say so instead of claiming the entry was saved */
-function lsSet(){try{lsStamp=JSON.stringify({months:S.months,settings:S.settings,mail:S.mail});localStorage.setItem(LS_KEY,lsStamp);cloudSoon();return true}catch(e){return false}}
+function lsSet(){try{lsStamp=JSON.stringify({months:S.months,settings:S.settings,mail:S.mail});localStorage.setItem(LS_KEY,lsStamp);cloudSoon();keepSoon();return true}catch(e){return false}}
 /* Everything read from storage or a backup file goes through here, so one bad record can't break the app. */
 const cleanX=x=>{const o={};if(x&&typeof x==="object")for(const k in CUR)if(k!=="JPY"&&typeof x[k]==="number"&&isFinite(x[k])&&x[k]>0)o[k]=x[k];return o};
 const cleanR=r=>Object.assign({CNY:24.11,USD:162},cleanX(r));
@@ -1161,7 +1232,7 @@ function runFixed(){
     for(let i=11;i>=0;i--){
       const d=new Date(now.getFullYear(),now.getMonth()-i,1),ym=ymOf(d);if(ym<r.since||r.posted.includes(ym))continue;
       const day=Math.min(r.day||1,lastDay(d.getFullYear(),d.getMonth()));if(i===0&&now.getDate()<day)continue;
-      stage(famMark({id:uidGen(),type:r.type==="inc"?"inc":"exp",date:ym+"-"+pad(day),amt:r.amt,cur:r.cur||"JPY",cat:r.cat||"other",pay:r.type==="inc"?"":(r.pay||""),shop:r.name,note:"",fixed:r.id,ts:Date.now()+n,r:snapRates()}));
+      stage(famMark({id:("f"+ym.replace("-","")+r.id).slice(0,60),type:r.type==="inc"?"inc":"exp",date:ym+"-"+pad(day),amt:r.amt,cur:r.cur||"JPY",cat:r.cat||"other",pay:r.type==="inc"?"":(r.pay||""),shop:r.name,note:"",fixed:r.id,ts:Date.now()+n,r:snapRates()}));
       r.posted=[...r.posted,ym].slice(-24);n++;
     }
   });
@@ -1278,9 +1349,10 @@ function noticesHTML(){
   const n=[],real=allEntries().filter(e=>!e.demo);const s=S.settings;
   if(allEntries().some(e=>e.demo))n.push(`<div class="notice"><span>${esc(t("sample.note"))}</span><button data-act="clearDemo">${esc(t("sample.clear"))}</button></div>`);
   if(isIOS&&!isInstalled()&&!s.iosSeen)n.push(`<div class="notice"><span><b>${esc(t("ios.t"))}</b>${esc(real.length?t("ios.d2",String(real.length)):t("ios.d"))}</span><button data-act="dismissIos">${esc(t("dismiss"))}</button></div>`);
-  else if(!s.localSeen)n.push(`<div class="notice"><span>${esc(t("mode.local"))}</span><button data-act="dismissLocal">${esc(t("dismiss"))}</button></div>`);
+  else if(!s.localSeen&&!signedIn())n.push(`<div class="notice"><span>${esc(t("mode.local"))}</span><button data-act="dismissLocal">${esc(t("dismiss"))}</button></div>`);
   const days=s.lastBackup?Math.floor((Date.now()-s.lastBackup)/864e5):null;
-  if(real.length>=15&&(days==null||days>=30)&&Date.now()-(s.bkSnooze||0)>7*864e5)n.push(`<div class="notice"><span>${esc(days==null?t("bk.never"):t("bk.remind",String(days)))}</span><span class="two"><button data-act="bkLater">${esc(t("bk.later"))}</button><button data-act="backupExport">${esc(t("bk.do"))}</button></span></div>`);
+  if(CLOUD){if(!signedIn()&&real.length>=10&&Date.now()-(s.kpAsk||0)>30*864e5)n.push(`<div class="notice"><span>${esc(t("kp.nudge",String(real.length)))}</span><span class="two"><button data-act="kpLater">${esc(t("bk.later"))}</button><button data-act="acIn">${esc(t("kp.login"))}</button></span></div>`)}
+  else if(real.length>=15&&(days==null||days>=30)&&Date.now()-(s.bkSnooze||0)>7*864e5)n.push(`<div class="notice"><span>${esc(days==null?t("bk.never"):t("bk.remind",String(days)))}</span><span class="two"><button data-act="bkLater">${esc(t("bk.later"))}</button><button data-act="backupExport">${esc(t("bk.do"))}</button></span></div>`);
   return n.join("");
 }
 function totals(list){let exp=0,inc=0,fx=0;list.forEach(e=>{const b=toBase(e.amt,e.cur,e.r);if(e.type==="exp")exp+=b;else if(e.type==="inc")inc+=b;else fx+=b});return {exp,inc,fx}}
@@ -1648,7 +1720,7 @@ const actions={
 };
 
 /* ================= boot (data lives in this browser) ================= */
-const APP_VER="3.6";
+const APP_VER="3.7";
 function loadStore(){
   const raw=localStorage.getItem(LS_KEY);if(!raw)return;
   let j=null;try{j=JSON.parse(raw);const d=cleanData(j);S.months=d.months;S.settings=d.settings;S.mail=d.mail;syncCats();lsStamp=raw}
@@ -1962,6 +2034,21 @@ function billPlan(rows){if(rows.length&&/^(paypay|card|bank)$/.test(rows[0].kind
   });
   items.sort((a,b)=>(b.date+b.tm).localeCompare(a.date+a.tm));return {items,skipped,old};
 }
+/* One payment, two records: an entry of the same day and the same amount IS that payment, whoever wrote it down and whatever it was called.
+   Each entry stands for one payment only, so two coffees on one day stay two. The day before or after is only a maybe. */
+const mins=x=>/^\d\d:\d\d$/.test(x||"")?+x.slice(0,2)*60+ +x.slice(3):null;
+const twins=(date,amt,cur,not)=>allEntries().filter(e=>e.type==="exp"&&!e.demo&&e.id!==not&&e.date===date&&e.cur===cur&&Math.abs(e.amt-amt)<.005);
+function pairUp(items){
+  const L=allEntries().filter(e=>e.type==="exp"&&!e.demo),used=new Set(),like=(a,b)=>{a=nk(a);b=nk(b);return !!a&&!!b&&(a.includes(b)||b.includes(a))};
+  const apart=(e,i)=>{const a=mins(e.tm),b=mins(i.tm);return a!=null&&b!=null&&Math.abs(a-b)>10};
+  const X=items.filter(i=>i.type==="exp"&&i.date&&(!i.why||i.why==="dup"));
+  X.forEach(i=>{const c=L.filter(e=>!used.has(e.id)&&e.date===i.date&&e.cur===i.cur&&Math.abs(e.amt-i.amt)<.005&&!(e.mid&&e.mid!==i.mid&&items.some(o=>o!==i&&o.mid===e.mid))&&!apart(e,i)).sort((a,b)=>like(b.shop,i.shop)-like(a.shop,i.shop))[0];if(c){used.add(c.id);i.why="same";i.had=c}});
+  X.forEach(i=>{if(i.why)return;const c=L.find(e=>!used.has(e.id)&&e.cur===i.cur&&Math.abs(e.amt-i.amt)<.005&&Math.abs(parse(e.date)-parse(i.date))<=864e5+36e5&&e.date!==i.date&&(!e.shop||!i.shop||like(e.shop,i.shop)));if(c){used.add(c.id);i.why="dup";i.had=c}});
+}
+/* what the entry written by hand left open is filled in from the picture or the statement */
+function fillUp(items){const was=[];let n=0;items.forEach(i=>{if(i.why!=="same"||!i.had)return;const mk=mkOf(i.had.date),e=S.months[mk]&&S.months[mk][i.had.id];if(!e)return;const x=Object.assign({},e);if(!x.shop&&i.shop){x.shop=i.shop;n++}["pay","tm","mid"].forEach(k=>{if(!x[k]&&i[k])x[k]=i[k]});if(JSON.stringify(x)!==JSON.stringify(e)){was.push([mk,i.had.id,e]);S.months[mk][i.had.id]=x}});
+  return {n,any:was.length>0,back:()=>was.forEach(([mk,id,e])=>{if(S.months[mk]&&S.months[mk][id])S.months[mk][id]=e})}}
+const dropNew=ids=>ids.forEach(([id,dt])=>{const mk=mkOf(dt);if(S.months[mk]){delete S.months[mk][id];if(!Object.keys(S.months[mk]).length)delete S.months[mk]}});
 /* yen rate for a past month (mid-month), so last spring's bill isn't converted at today's rate */
 async function monthRate(ym){
   try{const c=new AbortController(),tm=setTimeout(()=>c.abort(),6000);const r=await fetch("https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@"+ym+"-15/v1/currencies/cny.json",{signal:c.signal});clearTimeout(tm);if(!r.ok)return null;
@@ -1987,16 +2074,16 @@ function pickBill(){
   const was=$("#billIn");if(was)was.remove();document.body.appendChild(inp);inp.onchange=()=>{const f=inp.files&&inp.files[0];inp.remove();if(f)readBill(f)};inp.click();
 }
 function openBillSheet(kind,rows,bad){
-  const root=$("#sheetRoot"),{items,skipped,old}=billPlan(rows),cn=kind==="wechat"||kind==="alipay",cur=cn?"CNY":"JPY";const nowYm=ymOf(new Date());
+  const root=$("#sheetRoot"),{items,skipped,old}=billPlan(rows),cn=kind==="wechat"||kind==="alipay",cur=cn?"CNY":"JPY";items.forEach(i=>i.cur=cur);pairUp(items);const nowYm=ymOf(new Date());
   const extra=[old?t("bill.old2",String(old)):"",skipped?t("bill.skip",String(skipped)):"",bad?t("bill.badRows",String(bad)):""].filter(Boolean).map(x=>`<p class="foot-note">${esc(x)}</p>`).join("");
   const ym=[...new Set(items.map(i=>i.date.slice(0,7)))].filter(m=>m<nowYm),got={};const wait=Promise.all((cn?ym:[]).map(async m=>{got[m]=await monthRate(m)}));
-  const row=(it,i)=>`<label class="brow"><input type="checkbox" data-bi="${i}" ${it.why?"":"checked"}><span class="glyph">${stamp(catMap[it.cat])}</span><span class="mid"><b>${esc(it.shop||catName(it.cat))}</b><span>${esc([it.date.slice(it.date.slice(0,4)===nowYm.slice(0,4)?5:0).replace(/-/g,"/"),it.why?t("bill.w."+it.why):catName(it.cat),it.note].filter(Boolean).join(" · "))}</span></span><span class="amt">${it.type==="inc"?"+":""}${esc(fmt(it.amt,cur))}</span></label>`;
-  const list=f=>items.map((it,i)=>f(it)?row(it,i):"").join("");const ask=list(it=>it.why),main=list(it=>!it.why);
+  const row=(it,i)=>`<label class="brow"><input type="checkbox" data-bi="${i}" ${it.why?"":"checked"}><span class="glyph">${stamp(catMap[it.cat])}</span><span class="mid"><b>${esc(it.shop||catName(it.cat))}</b><span>${esc([it.date.slice(it.date.slice(0,4)===nowYm.slice(0,4)?5:0).replace(/-/g,"/"),it.why==="same"?t("shots.had",it.had.shop||catName(it.had.cat)):it.why?t("bill.w."+it.why):catName(it.cat),it.note].filter(Boolean).join(" · "))}</span></span><span class="amt">${it.type==="inc"?"+":""}${esc(fmt(it.amt,cur))}</span></label>`;
+  const list=f=>items.map((it,i)=>f(it)?row(it,i):"").join("");const ask=list(it=>it.why&&it.why!=="same"),main=list(it=>!it.why),had=list(it=>it.why==="same");
   const d=items.map(i=>i.date).sort();
   root.innerHTML=sheetShell(t("bill."+kind),(items.length?`<p class="sheet-sub num">${esc(d[0].replace(/-/g,"/")+" – "+d[d.length-1].replace(/-/g,"/"))}</p>
     <div class="bsum" aria-live="polite"><b id="billSum"></b><span id="billN"></span></div>${cn?`<p class="foot-note">${esc(t("bill.rate"))}</p>`:""}
     ${ask?`<h3 class="bh">${esc(t("bill.ask"))}</h3><p class="foot-note">${esc(t("bill.askSub")+(cn?(lat()?" ":"")+t("bill.askCn"):""))}</p>${ask}`:""}
-    ${main?`<h3 class="bh">${esc(t("bill.main"))}</h3>${main}`:""}`:`<p class="sheet-sub">${esc(t("bill.none"))}</p>`)+`<div class="bend">${extra}</div>
+    ${main?`<h3 class="bh">${esc(t("bill.main"))}</h3>${main}`:""}${had?`<h3 class="bh">${esc(t("shots.same"))}</h3><p class="foot-note">${esc(t("shots.sameSub"))}</p>${had}`:""}`:`<p class="sheet-sub">${esc(t("bill.none"))}</p>`)+`<div class="bend">${extra}</div>
     <div class="sheet-foot"><button class="btn primary" id="billGo">${esc(t("ed.cancel"))}</button></div>`);
   const close=()=>root.innerHTML="";root.querySelectorAll("[data-close]").forEach(x=>x.onclick=close);const go=$("#billGo");if(!items.length){go.onclick=close;return}
   const picked=()=>[...root.querySelectorAll("[data-bi]")].filter(x=>x.checked).map(x=>items[+x.dataset.bi]);
@@ -2005,11 +2092,68 @@ function openBillSheet(kind,rows,bad){
   go.onclick=async()=>{
     const p=picked();if(!p.length)return;go.disabled=true;go.textContent=t("bill.saving");await wait;if(!go.isConnected)return;
     const before=JSON.stringify(S.months),ids=[],now=snapRates(),t0=Date.now();
-    p.slice().reverse().forEach((it,k)=>{const id=uidGen();ids.push([id,it.date]);stage(famMark({id,type:it.type,date:it.date,amt:it.amt,cur,cat:it.cat,pay:it.type==="inc"?"":it.pay,shop:it.shop,note:it.note,src:"bill",mid:it.mid,tm:it.tm||"",ts:t0+k,r:got[it.date.slice(0,7)]||now}))});
+    p.slice().reverse().forEach((it,k)=>{const id=uidGen();ids.push([id,it.date]);stage(famMark({id,type:it.type,date:it.date,amt:it.amt,cur,cat:it.cat,pay:it.type==="inc"?"":it.pay,shop:it.shop,note:it.note,src:"bill",mid:it.mid,tm:it.tm||"",ts:t0+k,r:got[it.date.slice(0,7)]||now}))});const fill=fillUp(items.filter(i=>!p.includes(i)));
     if(!commit()){S.months=JSON.parse(before);go.disabled=false;sum();return}
     const last=parse(p[0].date),n=new Date();close();S.tab="list";S.f.cat=null;S.pOffset=Math.min(0,(last.getFullYear()-n.getFullYear())*12+last.getMonth()-n.getMonth());S.anim=true;render();window.scrollTo(0,0);
-    toast(t("bill.done",String(p.length)),t("undo"),()=>{ids.forEach(([id,dt])=>{const mk=mkOf(dt);if(S.months[mk]){delete S.months[mk][id];if(!Object.keys(S.months[mk]).length)delete S.months[mk]}});commit();render()});
+    toast(t("bill.done",String(p.length)),t("undo"),()=>{dropNew(ids);fill.back();commit();render()});
   };
+}
+
+/* ================= several payments in one picture, or several pictures ================= */
+/* pages overlap: a payment that shows on two of them is one payment. One that was cut off gives way to the whole one */
+function joinShots(lists){
+  const all=[],count=new Map();lists.forEach(l=>{const here=new Map();l.items.forEach(i=>{if(!i.date){all.push(i);return}const k=[i.date,i.amt,i.cur,i.tm||nk(i.shop)].join("|"),n=(here.get(k)||0)+1;here.set(k,n);if(n>(count.get(k)||0)){count.set(k,n);i.mid=("s"+k+(n>1?"#"+n:"")).slice(0,160);all.push(i)}})});
+  const alike=(a,b)=>{a=nk(a);b=nk(b);return a.startsWith(b.slice(0,4))||b.startsWith(a.slice(0,4))};
+  return all.filter(i=>i.date&&!i.half||!all.some(o=>o!==i&&!o.half&&o.cur===i.cur&&(i.half?i.date&&o.date===i.date&&(i.tm?o.tm===i.tm:alike(o.shop,i.shop)):o.date&&o.amt===i.amt&&alike(o.shop,i.shop))));
+}
+function openShots(lists,lost){
+  const root=$("#sheetRoot");if(!root.firstElementChild)backFocus=document.activeElement;
+  const today=ymd(new Date()),known=new Set(allEntries().map(e=>e.mid).filter(Boolean)),got={},now=snapRates();let old=0;
+  let items=joinShots(lists);const blind=items.length&&items.every(i=>!i.date);
+  items=items.filter(i=>{if(i.mid&&known.has(i.mid)){old++;return false}return true}).map(i=>Object.assign({},i,i.date?{}:{date:blind?today:i.guess||today,open:true},i.half?{ask:true}:{}));items.forEach(i=>{if(i.open&&!blind)i.ask=true});
+  pairUp(items);items.forEach(i=>{i.on=!i.why&&!i.ask});items.sort((a,b)=>(b.date+(b.tm||"")).localeCompare(a.date+(a.tm||"")));
+  const months=[...new Set(items.filter(i=>i.cur==="CNY"&&i.date.slice(0,7)<ymOf(new Date())).map(i=>i.date.slice(0,7)))],wait=Promise.all(months.map(async m=>{got[m]=await monthRate(m)}));
+  const curs=[...new Set(items.map(i=>i.cur))];
+  const opts=c=>{const l=catsOf("exp");return (l.some(x=>x[0]===c)?l:[catMap[c],...l].filter(Boolean)).map(x=>`<option value="${esc(x[0])}" ${x[0]===c?"selected":""}>${esc(catName(x[0]))}</option>`).join("")};
+  const say=it=>it.why==="same"?t("shots.had",it.had.shop||catName(it.had.cat)):it.why==="dup"?t("shots.near",dayLabel(parse(it.had.date),true)):it.why?t(it.why==="void"?"shots.void":"bill.w."+it.why):catName(it.cat);
+  const row=(it,i)=>`<div class="brow shot"><input type="checkbox" id="si${i}" data-si="${i}" ${it.on?"checked":""} aria-label="${esc([it.shop,fmt(it.amt,it.cur)].join(" "))}"><span class="glyph">${stamp(catMap[it.cat]||catMap.other)}${it.type==="exp"?`<select data-sc="${i}" aria-label="${esc(t("shots.cat",it.shop))}">${opts(it.cat)}</select>`:""}</span><label class="mid" for="si${i}"><b>${esc(it.shop)}</b><span>${esc(say(it))}</span></label><label class="amt" for="si${i}">${it.type==="inc"?"+":""}${esc(fmt(it.amt,it.cur))}</label></div>${it.open?`<label class="sday"><span>${esc(t(blind?"shots.noday":"shots.cut"))}</span><input type="date" data-sd="${i}" value="${esc(it.date)}" max="${today}"></label>`:""}${it.half?`<label class="sday"><span>${esc(t("shots.half"))}</span><input data-sa="${i}" inputmode="decimal" value="${esc(grp(it.amt))}" autocomplete="off"></label>`:""}`;
+  const pick=f=>items.map((it,i)=>[it,i]).filter(x=>f(x[0])),flat=l=>l.map(x=>row(...x)).join("");
+  /* day by day, the way the ledger shows them */
+  const days=l=>{let p="",h="";l.forEach(([it,i])=>{if(it.date!==p){p=it.date;const d=l.filter(x=>x[0].date===p&&x[0].type==="exp"),one=new Set(d.map(x=>x[0].cur)).size===1;h+=`<h4 class="sdate"><span>${esc(dayLabel(parse(p),true))}</span>${d.length>1&&one?`<span class="num">${esc(fmt(d.reduce((a,x)=>a+x[0].amt,0),d[0][0].cur))}</span>`:""}</h4>`}h+=row(it,i)});return h};
+  const paint=()=>{
+    const main=pick(i=>!i.why&&!i.ask),ask=pick(i=>i.why!=="same"&&(i.why||i.ask)),had=pick(i=>i.why==="same"),top=root.querySelector(".sheet")?root.querySelector(".sheet").scrollTop:0;
+    const notes=[old?t("bill.old2",String(old)):"",lists.some(l=>l.cut)?t("shots.top"):"",lost?t("shots.lost",String(lost)):""].filter(Boolean).map(x=>`<p class="foot-note">${esc(x)}</p>`).join("");
+    root.innerHTML=sheetShell(t(items.length?"shots.t":"shots.none",String(items.length)),(items.length?`<div class="bsum" aria-live="polite"><b id="billSum"></b><span id="billN"></span></div>${main.some(x=>x[0].type==="exp")?`<p class="foot-note">${esc(t("shots.tap"))}</p>`:""}
+      ${main.length?days(main):""}
+      ${ask.length?`<h3 class="bh">${esc(t("bill.ask"))}</h3><p class="foot-note">${esc(t("bill.askSub"))}</p>${flat(ask)}`:""}
+      ${had.length?`<h3 class="bh">${esc(t("shots.same"))}</h3><p class="foot-note">${esc(t("shots.sameSub"))}</p>${flat(had)}`:""}`:"")+`<div class="bend">${notes}</div>
+      <div class="sheet-foot"><button class="btn primary" id="billGo"></button></div>`);
+    root.querySelector(".sheet").classList.add("shots");root.querySelector(".sheet").scrollTop=top;
+    root.querySelectorAll("[data-close]").forEach(x=>x.onclick=()=>root.innerHTML="");
+    root.querySelectorAll("[data-si]").forEach(x=>x.onchange=()=>{items[+x.dataset.si].on=x.checked;sum()});
+    root.querySelectorAll("[data-sc]").forEach(x=>x.onchange=()=>{const it=items[+x.dataset.sc],k=nk(it.shop);items.forEach(o=>{if(o===it||o.type==="exp"&&nk(o.shop)===k){o.cat=x.value;o.hand=true}});paint()});
+    /* a corrected day or amount is compared with the ledger again */
+    const again=it=>{it.why="";delete it.had;delete it.mid;const taken=items.filter(o=>o!==it&&o.why==="same").map(o=>o.had.id);pairUp([it]);if(it.why==="same"&&taken.includes(it.had.id)){it.why="";delete it.had}it.on=!it.why;if(!it.why)it.ask=false;items.sort((a,b)=>(b.date+(b.tm||"")).localeCompare(a.date+(a.tm||"")));paint()};
+    root.querySelectorAll("[data-sd]").forEach(x=>x.onchange=()=>{const it=items[+x.dataset.sd];if(x.value){it.date=x.value;if(!it.half)it.open=false;again(it)}});
+    root.querySelectorAll("[data-sa]").forEach(x=>x.onchange=()=>{const it=items[+x.dataset.sa],v=num(x.value,it.cur);if(v>0){it.amt=v;it.half=false;again(it)}});
+    $("#billGo").onclick=go;sum();
+  };
+  const sum=()=>{const p=items.filter(i=>i.on),ex=p.filter(i=>i.type==="exp"),inc=p.length-ex.length,b=$("#billGo");
+    if($("#billSum")){$("#billSum").textContent=curs.filter(c=>ex.some(i=>i.cur===c)).map(c=>fmt(ex.filter(i=>i.cur===c).reduce((a,i)=>a+i.amt,0),c)).join(" + ")||fmt(0,curs[0]);$("#billN").textContent=t("bill.n",String(ex.length))+(inc?t("bill.nInc",String(inc)):"")}
+    b.textContent=p.length?t("bill.go",String(p.length)):t("shots.ok")};
+  const close=()=>{root.innerHTML="";S.tab="list";S.f={q:"",cat:null,on:false};S.day=null;S.anim=true};
+  async function go(){
+    const p=items.filter(i=>i.on),b=$("#billGo");b.disabled=true;if(p.length&&months.length){b.textContent=t("bill.saving");await wait;if(!b.isConnected)return}
+    const before=JSON.stringify(S.months),L=JSON.stringify(S.settings.learn||{}),t0=Date.now(),ids=[];
+    p.slice().reverse().forEach((it,k)=>{const r=Object.assign({},got[it.date.slice(0,7)]&&it.cur==="CNY"?got[it.date.slice(0,7)]:now);if(it.cur!=="JPY"&&!r[it.cur])r[it.cur]=rates()[it.cur];
+      const mid=it.mid||("s"+[it.date,it.amt,it.cur,it.tm||nk(it.shop)].join("|")).slice(0,160);if(it.hand&&it.type==="exp")learn(it.shop,it.cat);
+      const id=uidGen();ids.push([id,it.date]);stage(famMark({id,type:it.type,date:it.date,amt:it.amt,cur:it.cur,cat:it.type==="inc"?"oinc":it.cat,pay:it.type==="inc"?"":it.pay||"",shop:it.shop,note:"",src:"shot",mid,tm:it.tm||"",ts:t0+k,r}))});
+    const fill=fillUp(items.filter(i=>!p.includes(i)));if(!p.length&&!fill.any){root.innerHTML="";return}
+    if(!commit()){S.months=JSON.parse(before);b.disabled=false;sum();return}
+    close();if(p.length){const last=parse(p[0].date),n=new Date();S.pOffset=Math.min(0,(last.getFullYear()-n.getFullYear())*12+last.getMonth()-n.getMonth())}render();window.scrollTo(0,0);
+    toast(p.length?t("bill.done",String(p.length)):t("shots.filled",String(fill.n)),t("undo"),()=>{dropNew(ids);fill.back();S.settings.learn=JSON.parse(L);commit();render()});
+  }
+  paint();
 }
 
 /* ================= files: download, backup, restore ================= */
@@ -2035,8 +2179,9 @@ function backupImport(){
   inp.onchange=async()=>{const f=inp.files&&inp.files[0];if(!f)return;let d;
     try{const j=JSON.parse(await f.text());if(!j||j.app!=="hibi-ledger"||typeof j.months!=="object")throw 0;d=cleanData(j)}catch(e){toast(t("set.bBad"));return}
     if(allEntries().some(e=>!e.demo)&&!confirm(t("set.bConfirm")))return;
-    const old={months:S.months,settings:S.settings,mail:S.mail};Object.assign(S,d);S.settings.lastBackup=Date.now();syncCats();
-    if(!commit()){Object.assign(S,old);syncCats();return}
+    const old={months:S.months,settings:S.settings,mail:S.mail};Object.assign(S,d);S.settings.lastBackup=Date.now();old.settings.owner?S.settings.owner=old.settings.owner:delete S.settings.owner;syncCats();
+    if(!commit()){Object.assign(S,old);syncCats();return}if(KP){KP=null;saveKP()} // what is online is added to the file, not removed
+
     S.tab="list";S.pOffset=0;S.anim=true;runFixed();render();toast(t("set.bDone",String(allEntries().length)))};
   inp.click();
 }
@@ -2047,16 +2192,16 @@ function viewSettings(){
   const row=(act,label,val,sub)=>`<button class="srow" data-act="${act}"><span>${esc(label)}${sub?`<small>${esc(sub)}</small>`:""}</span>${val?`<em>${esc(val)}</em>`:""}${chev("r","go")}</button>`;
   const sel=(id,label,items,cur)=>`<label class="srow"><span>${esc(label)}</span><em>${esc((items.find(x=>x[0]===cur)||["",""])[1])}</em>${chev("r","go")}<select id="${id}" aria-label="${esc(label)}">${items.map(([k,n])=>`<option value="${k}" ${k===cur?"selected":""}>${esc(n)}</option>`).join("")}</select></label>`;
   const sec=(k,html)=>`<section class="card"><h3>${esc(t(k))}</h3>${html}</section>`;
-  const A=sec("set.g1",row("budget",t("set.period"),s.budget?fmt(s.budget,s.base):t("set.none"))+row("cats",t("cat.t"))+row("goPlan",t("plan.fixedRow"))+row("pasteOpen",t("imp.row")))
+  const A=acctCard()+sec("set.g1",row("budget",t("set.period"),s.budget?fmt(s.budget,s.base):t("set.none"))+row("cats",t("cat.t"))+row("goPlan",t("plan.fixedRow"))+row("pasteOpen",t("imp.row")))
     +sec("set.g2",sel("setLang",t("set.lang"),LANGS,L)+sel("setBase",t("set.base"),[...new Set([...myCurs(),s.base])].map(k=>[k,curName(k)]),s.base)+row("curs",t("cur.t"),myCurs().map(k=>FLAG_TXT[k]).join(" ")))
-    +sec("fam.t",row("famSet",t(fam()?"fam.set":"fam.start"),"",t(CLOUD?"ac.linkSub":"fam.linkSub")))+acctCard();
+    +sec("fam.t",row("famSet",t(fam()?"fam.set":"fam.start"),"",t(CLOUD?"ac.linkSub":"fam.linkSub")));
   const B=`<section class="card"><h3>${esc(t("set.rates"))}</h3><p class="sub">${esc(l?t("set.live",ago(l.ts),String(l.source||"")):t("set.manual"))}</p>
       ${mine.map(k=>`<div class="kv"><span>${flag(k)}${esc(curName(k))}</span><b>${esc(quote(k,r[k],k==="USD"?2:3))}</b></div>`).join("")}
       <div class="btnrow"><button class="btn sm" data-rf ${S.rateBusy?"disabled":""}>${S.rateBusy?`<span class="spin sm"></span>${esc(t("rate.updating"))}`:svg("refresh")+esc(t("rate.refresh"))}</button></div>
       <p class="foot-note">${esc(t("set.ratesSub"))}</p>
       <details><summary>${esc(t("set.manualRates"))}</summary><div class="grid2" style="margin-top:8px">
         ${mine.map(k=>{const v=s.rates[k]||CUR[k].r,inv=CUR[k].r<.5;return `<div class="field"><label for="r${k}">${esc(inv?"1 "+curName("JPY")+" = "+curName(k):t("set.per",curName(k))+" "+mark("JPY"))}</label><input class="input num" id="r${k}" data-mr="${k}" inputmode="decimal" value="${inv?+(1/v).toFixed(1):v}"></div>`}).join("")}</div></details></section>`
-    +sec("set.backup",`<p class="sub">${esc(t("set.backupSub"))}</p>`+row("backupExport",t("set.bExport"),"",s.lastBackup?t("bk.last",ago(s.lastBackup)):t("bk.none"))+row("backupImport",t("set.bImport"))+row("export",t("set.export")))
+    +sec("set.backup",`<p class="sub">${esc(t(signedIn()?"kp.fileSub":"set.backupSub"))}</p>`+row("backupExport",t("set.bExport"),"",s.lastBackup?t("bk.last",ago(s.lastBackup)):t("bk.none"))+row("backupImport",t("set.bImport"))+row("export",t("set.export")))
     +(isInstalled()?"":sec("set.install",`<p class="sub">${esc(t("set.installSub"))}</p>`))
     +sec("fb.t",`<p class="sub">${esc(t("fb.sub"))}</p><textarea class="input" id="fbBox" rows="4" placeholder="${esc(t("fb.ph"))}" aria-label="${esc(t("fb.t"))}">${esc(s.fbDraft||"")}</textarea>
       <div class="btnrow"><button class="btn sm" data-act="feedbackCopy">${esc(t("fb.copy"))}</button></div>`)
@@ -2400,7 +2545,103 @@ const SLIP={
     /* been here before: the name as the person keeps it */
     if(old){const br=(shop.match(/\s(\S{1,14}店)$/)||[])[1];shop=old.all||!br?old.name:old.name+" "+br}const head=R.slice(0,10).map(r=>r.k).join(" ");
     const all=R.map(r=>r.k).join(" "),kind=x=>{const h=SLIP.KIND.find(([c,re])=>re.test(x)&&!catOffs.has(c));return h?h[0]:null};
-    return {total:T.v,sure:T.sure,many:T.many,why:T.why,n:T.n,cur:SLIP.cur(R,T.v),dated:!!SLIP.date(R),date:SLIP.date(R)||ymd(new Date()),pay:SLIP.pay(R),merchant:shop,id,raw,old:!!old,vague:!plain&&!old,cat:T.many?"other":old&&catMap[old.cat]&&!catOffs.has(old.cat)&&old.cat||guessCat(shop)||(shot?null:guessCat(head))||kind(shop)||(b=>b&&catMap[b.c]&&!catOffs.has(b.c)?b.c:null)(SHOP.find(shop))||fuzzyCat(shop)||kind(shot?"":head)||(/伝票NO.*テーブル|テーブルNO|[1-9]名様?$/.test(all)?"food":null)||"other"}}
+    const L=paper>2||R.some(r=>/小計|お釣|お?預[かり]|釣[り銭]|登録番号|領収|レシート|軽減税率|[内外]税|税率/.test(r.k))?null:LIST.read(rows),list=L&&(shot?L.days>1||!T.v||L.title&&!T.why.includes("named"):L.days>2||L.title&&L.days>1)?L:null;
+    return {list,total:T.v,sure:T.sure,many:T.many||!!list,why:T.why,n:T.n,cur:SLIP.cur(R,T.v),dated:!!SLIP.date(R),date:SLIP.date(R)||ymd(new Date()),pay:SLIP.pay(R),merchant:shop,id,raw,old:!!old,vague:!plain&&!old,cat:T.many?"other":old&&catMap[old.cat]&&!catOffs.has(old.cat)&&old.cat||guessCat(shop)||(shot?null:guessCat(head))||kind(shop)||(b=>b&&catMap[b.c]&&!catOffs.has(b.c)?b.c:null)(SHOP.find(shop))||fuzzyCat(shop)||kind(shot?"":head)||(/伝票NO.*テーブル|テーブルNO|[1-9]名様?$/.test(all)?"food":null)||"other"}}
+};
+/* ---- a screen with many payments: the history of a payment app, a card or a bank ----
+   Every amount in the right-hand column is one payment. Its name stands beside it; its date stands below, above, or in the same line,
+   and which of the three is settled by looking at the whole screen, never line by line. */
+const LIST={
+  flat:s=>String(s).toUpperCase().replace(/\s/g,""),
+  title:/(?:取引|利用|決済|支払い?|購入|入出金|買い?物|カード)(?:履歴|明細|一覧)|入出金|^履歴$|^明細$|账单|交易记录|交易明细|收支明细|TRANSACTIONS|HISTORY|^最近の|ご利用$|ご?利用状況/,
+  /* figures that sum up the page, or say something about a payment, are not payments */
+  not:/^(?:合[計计]|総[計額]|小計|[税稅]|残高|余额|支出|[収收]入|ご?利用(?:可能|合計|金額|残高)|限度|今月|先月|当月|本月|\d{1,2}月|お?支払い?(?:金額|予定|合計|総額|方法)|請求|引き?落とし|獲得|付与|クーポン|割引|値引|送料|配送料|手数料|商品の?小計|TOTAL|BALANCE)|残高|ポイント(?:利用|付与|獲得|残高|数)|まで$|合[計计]$|予定$/,
+  void:/返金|取[り]?消|キャンセル|全额退款|已退款|退款成功|交易关闭|已关闭|支付失败|失敗|REFUND|CANCEL/,
+  move:/^(?:.{0,8}(?:から|へ)?チャージ|オートチャージ|(?:零钱)?(?:充值|提现)|零钱通|余额宝|信用卡还款|.{0,6}还款|出金|(?:ATM)?(?:お?引き?出し)|振替|口座振替$)/,
+  inc:/受け取|受取|来自|から送金|入金|給与|給料|工资|转入|收款|キャッシュバック/,
+  late:/期限|有効|まで|予定|引き?落|支払日|締/,
+  amt:/^([-+▲△]?)\s*(¥|\$|JPY|CNY|USD)?\s*([-+]?)\s*(\d{1,3}(?:,\d{3})+|\d+)(\.\d{2})?\s*(円|元|₫|đ|JPY|CNY|USD|VND)?\s*[>›〉]?$/i,
+  KIND:[["food",/マーラータン|麻辣|火[鍋锅]|鴨|鸭|餃子|饺子|飯店|饭店|酒家|菜館|料理|食堂|居酒屋|焼肉|ラーメン|餐|奶茶|茶飲/],["mart",/物[産产]|市場|食材|生鮮|超市|便利店/],["daily",/生活[館馆]|LIFESTYLE|雑貨|100円/]],
+  week:"日月火水木金土",
+  /* a day in a piece of text: {date,tm,rest}. ctx is the month the page is showing */
+  day(s,ctx){
+    if(LIST.late.test(s))return null;const now=new Date(),mk=(y,m,d)=>{const x=new Date(y,m-1,d,12);return m>=1&&m<=12&&x.getDate()===d&&x-now<2*864e5&&now-x<10*366*864e5?ymd(x):null},ago=n=>ymd(new Date(now-n*864e5));
+    const near=(m,d)=>ctx&&ctx.m===m&&mk(ctx.y,m,d)||mk(now.getFullYear(),m,d)||mk(now.getFullYear()-1,m,d);
+    s=s.replace(/(\d)\s*([年月\/.\-])\s*(?=\d)/g,"$1$2");let m,date=null;const hit=(re,f)=>{if(date)return;m=s.match(re);if(m){date=f(m);if(date)s=s.slice(0,m.index)+" "+s.slice(m.index+m[0].length)}};
+    hit(/(?:令和|R)\s?(\d{1,2})[年\/.\-](\d{1,2})[月\/.\-](\d{1,2})日?/,m=>mk(2018+ +m[1],+m[2],+m[3]));
+    hit(/(?<!\d)(20\d{2})[年\/.\-](\d{1,2})[月\/.\-](\d{1,2})日?/,m=>mk(+m[1],+m[2],+m[3]));
+    hit(/(?<![\d\/\-.])(2\d)[\/.](\d{1,2})[\/.](\d{1,2})(?![\d\/.])/,m=>mk(2000+ +m[1],+m[2],+m[3]));
+    hit(/(?<!\d)(\d{1,2})月(\d{1,2})[日号]/,m=>near(+m[1],+m[2]));
+    hit(/(?<![\d\/\-.:])(\d{1,2})\/(\d{1,2})(?![\d\/])/,m=>near(+m[1],+m[2]));
+    hit(/^(\d{2})-(\d{2})(?=\s*\d{1,2}:\d{2}|\s*$)/,m=>near(+m[1],+m[2]));
+    hit(/^(?:今日|本日|今天|TODAY)/i,()=>ago(0));hit(/^(?:昨日|昨天|YESTERDAY)/i,()=>ago(1));hit(/^(?:前天|一昨日|おととい)/,()=>ago(2));
+    hit(/(\d{1,2})\s*(?:日前|天前|DAYS? AGO)/i,m=>ago(+m[1]));hit(/(\d{1,2})\s*(?:時間前|小时前|HOURS? AGO)/i,m=>ymd(new Date(now-m[1]*36e5)));hit(/\d{1,2}\s*(?:分前|分钟前|MINUTES? AGO)/i,()=>ago(0));
+    hit(/^([日月火水木金土])曜日?$|^(?:星期|周)([日一二三四五六天])$/,m=>{const w=m[1]?LIST.week.indexOf(m[1]):"日一二三四五六".indexOf(m[2]==="天"?"日":m[2]);return ago((now.getDay()-w+7)%7||7)});
+    if(ctx)hit(/^(\d{1,2})日(?=\s|\(|$)/,m=>mk(ctx.y,ctx.m,+m[1]));
+    let tm="";m=s.match(/(?<![\d:])([01]?\d|2[0-3])\s*[:時]\s*([0-5]\d)(?:\s*[:分]\s*(?:[0-5]\d秒?)?)?/);if(m){tm=pad(+m[1])+":"+m[2];s=s.slice(0,m.index)+" "+s.slice(m.index+m[0].length)}
+    return date||tm?{date,tm,rest:s.replace(/[(（][日月火水木金土一二三四五六][)）]|[日月火水木金土]曜日?|^[\s,|·・]+|[\s,|·・]+$/g,"").trim()}:null;
+  },
+  month(s,ctx){let m=s.match(/^(20\d{2})[年\/.\-](\d{1,2})月?(?:分|ご?利用分)?(?=$|\D)(?!\s*[\/.\-日])/);if(m&&+m[2]>0&&+m[2]<13)return {y:+m[1],m:+m[2]};
+    m=s.match(/^(\d{1,2})月(?:分|ご?利用分)?$/);if(m&&+m[1]>0&&+m[1]<13){const n=new Date(),y=n.getFullYear();return {y:+m[1]>n.getMonth()+1?y-1:y,m:+m[1]}}return ctx},
+  /* the name as a person would write it: no shop numbers, no "paid to" */
+  name(s){s=SLIP.name(s).replace(/(?:\.{2,}|…)$/,"").replace(/^(?:扫二维码付款-?|转账-)(?:给|转给|来自)?|^微信红包-(?:来自)?/,"").replace(/\s*(?:に|へ(?:の)?)お?支払い?$/,"").replace(/([^\d\s])\s?\d{3,5}\s?(?=[^\d\s]{1,12}店$)/,"$1 ").replace(/^[\s|·・:]+|[\s|·・:>›]+$/g,"").trim();return s.slice(0,40)},
+  cat(name,sub,cn){const ok=c=>c&&catMap[c]&&!catOffs.has(c)?c:null,kind=x=>{const k=LIST.flat(x),h=LIST.KIND.concat(SLIP.KIND).find(([c,re])=>re.test(k)&&ok(c));return h?h[0]:null},shop=x=>(b=>b&&ok(b.c))(SHOP.find(x));
+    const kw=cn&&typeof BILL_KW!=="undefined"&&BILL_KW.find(r=>r[1].test(name));return ok(guessCat(name))||kw&&ok(kw[0])||shop(name)||kind(name)||sub&&(ok(guessCat(sub))||shop(sub)||kind(sub))||fuzzyCat(name)||"other"},
+  read(rows){
+    const P=rows.map(r=>({y:r.y,p:r.p.map(q=>({s:SLIP.tidy(q.s),raw:q.s,x:q.x,w:q.w,h:q.h,c:q.c})).filter(q=>q.s)})).filter(r=>r.p.length);if(P.length<4)return null;
+    if(/^\d{1,2}:\d{2}/.test(P[0].p[0].s))P.shift(); // the clock of the phone
+    const W=Math.max(...P.flatMap(r=>r.p.map(q=>q.x+q.w))),txt=r=>r.p.map(q=>q.s).join(" "),R=SLIP.rows(rows),all0=P.map(txt).join("\n"),title=P.slice(0,6).some(r=>r.p.some(q=>LIST.title.test(LIST.flat(q.s))));
+    /* 1. the amounts, and the column they stand in */
+    const C=[];P.forEach((r,i)=>{
+      const p=r.p.slice();while(p.length>1&&/^[>›〉<＞|・.…。]+$/.test(p[p.length-1].s))p.pop();
+      if(p.length>1&&/^(?:円|元)$/.test(p[p.length-1].s)){const u=p.pop(),q=p.pop();p.push({...q,s:q.s+u.s,w:u.x+u.w-q.x})}
+      if(p.length>1&&/^[-+]?\s*[¥$]$/.test(p[p.length-2].s)){const q=p.pop(),u=p.pop();p.push({...q,s:u.s+q.s,x:u.x,w:q.x+q.w-u.x})}
+      let q=p[p.length-1],m=q.s.match(LIST.amt);
+      if(!m){const z=q.s.match(/^(.*\S)(?:\s+|(?=[-+]?¥))([-+]?\s?¥?\s?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{2})?\s?(?:円|元)?\s?[>›〉]?)$/),n=z&&z[2].match(LIST.amt);if(n&&(n[1]||n[2]||n[3]||n[5]||n[6]||/,/.test(n[4]))){const k=z[2].length/q.s.length;p.pop();p.push({...q,s:z[1],raw:q.raw.slice(0,Math.max(1,q.raw.length-z[2].length)).trim(),w:q.w*(1-k)});q={...q,s:z[2],x:q.x+q.w*(1-k),w:q.w*k};p.push(q);m=n}}
+      if(!m)return;
+      /* two figures in a line, one of them signed: the other is the balance */
+      const all=p.map(o=>[o,o.s.match(LIST.amt)]).filter(o=>o[1]);if(all.length>1&&!(m[1]||m[3])){const g=all.find(o=>o[1][1]||o[1][3]);if(g){q=g[0];m=g[1]}}
+      const left=p.filter(o=>o!==q&&!all.some(z=>z[0]===o)),v=parseFloat(m[4].replace(/,/g,"")+(m[5]||""));
+      if(!(v>0)||v>=1e9||q.x+q.w<W*.55||LIST.not.test(LIST.flat(left.map(o=>o.s).join(" "))))return;
+      C.push({i,y:r.y,v,sign:(m[1]||m[3]).replace(/[▲△]/,"-"),unit:m[2]||m[6]||"",mark:!!(m[1]||m[2]||m[3]||m[5]||m[6]||/,/.test(m[4])),end:q.x+q.w,h:q.h,c:q.c,left})});
+    const M=C.filter(a=>a.mark);if(M.length<2)return null;const end=M.map(a=>[a.end,M.filter(b=>Math.abs(b.end-a.end)<W*.04).length]).sort((a,b)=>b[1]-a[1])[0][0],mh=M.map(a=>a.h).sort((a,b)=>a-b)[M.length>>1];
+    const A=C.filter(a=>Math.abs(a.end-end)<W*(a.mark?.06:.03)&&(a.mark||Math.abs(a.h-mh)<mh*.25)&&a.h<mh*1.7);if(A.length<2)return null;
+    const kana=(all0.match(/[\u3041-\u30FA]/g)||[]).length,dec=A.filter(a=>a.v%1).length>A.length*.3,page=/₫|VND|\d\s?đ/i.test(all0)?"VND":dec?(/\$|USD/.test(all0)&&!/[¥元]/.test(all0)?"USD":"CNY"):kana<3&&/账单|支付|交易|收入|餐饮|\d\s*元/.test(all0)&&!/\d\s*円|JPY/.test(all0)?"CNY":/\$\s?\d/.test(all0)&&!/[¥円]/.test(all0)?"USD":"JPY";
+    /* 2. the days */
+    let ctx=null;const D=P.map((r,i)=>{ctx=LIST.month(txt(r),ctx)||ctx;const a=A.find(a=>a.i===i);for(const q of a?a.left:[{s:txt(r)},...(r.p.length>1?r.p:[])]){const d=LIST.day(q.s,ctx);if(d&&(d.date||!a)&&(!a||/^\W*\d|^[今昨前本]/.test(q.s)))return {...d,q}}return null});
+    const at=new Map(A.map((a,n)=>[a.i,n])),split=A.map((a,n)=>{const b=A[n+1];if(!b)return P.length;let cut=b.i,most=-1e9;for(let i=a.i+1;i<=b.i;i++){const u=P[i-1],l=P[i],g=l.y-u.y-(Math.max(...l.p.map(q=>q.h))+Math.max(...u.p.map(q=>q.h)))/2;if(g>=most){most=g;cut=i}}return cut});
+    let same=0,below=0,above=0;D.forEach((d,i)=>{if(!d||!d.date)return;if(at.has(i)){same++;return}let n=-1;A.forEach((a,k)=>{if(a.i<i)n=k});if(n<0||n===A.length-1)return;i<split[n]?below++:above++});
+    const early=D.findIndex((d,i)=>d&&d.date&&i<A[0].i),lateD=D.findIndex((d,i)=>d&&d.date&&i>A[A.length-1].i),mode=same>=Math.max(below,above)&&same?"same":below>=above&&(below||lateD>=0&&early<0)?"below":"above";
+    /* 3. the left edge of the text: letters further left belong to a picture */
+    const bins=new Map();P.forEach((r,i)=>{if(i<A[0].i)return;r.p.forEach(q=>{if(q.x+q.w>end-W*.02)return;const k=Math.round(q.x/W/.025);for(const z of [k-1,k])bins.set(z,(bins.get(z)||0)+1)})});const col=[...bins].sort((a,b)=>b[1]-a[1]||a[0]-b[0])[0],tx=col?col[0]*.025*W:0;
+    const words=(l,main)=>{const t=l.filter(q=>/[A-Za-z\u3040-\u9FFF\uAC00-\uD7AF\u1EA0-\u1EF9]/.test(q.s)),k=t.filter(q=>q.x+q.w>tx);return k.length||!main?k:t};
+    /* the first or the last line is sometimes cut through the middle: its letters are lower, and its figures cannot be trusted */
+    const nh=A.flatMap(a=>a.left.length?[Math.max(...a.left.map(q=>q.h))]:[]).sort((a,b)=>a-b),nm=nh.length?nh[nh.length>>1]:1e9;
+    const items=[];let last=null,cut=0;const dayRows=new Set(); // printed days, not payments that have one
+    A.forEach((a,n)=>{
+      const from=n?split[n-1]:mode==="above"?Math.max(0,a.i-3):a.i,to=split[n],own=[];for(let i=from;i<to;i++)if(i!==a.i&&!A.some(b=>b.i===i))own.push(i);
+      let d=D[a.i];const dl=d&&d.q;let name=words(a.left.flatMap(q=>q===dl?d.rest?[{...q,s:d.rest,raw:d.rest}]:[]:[q]),true);
+      if(!(d&&d.date)){let g=null;if(mode==="below"){for(let i=a.i+1;i<(A[n+1]?A[n+1].i:P.length);i++)if(D[i]&&D[i].date){g=D[i];break}if(!A[n+1]&&g){const o=A.slice(0,-1).map(b=>{const i=D.findIndex((x,i)=>i>b.i&&x&&x.date);return P[i].y-b.y}).sort((x,y)=>x-y);if(o.length&&P[D.indexOf(g)].y-a.y>o[o.length-1]*1.6)g=null}}
+        else for(let i=a.i-1;i>=0;i--)if(D[i]&&D[i].date){g=D[i];break}
+        d=g}
+      let tm=d&&d.tm||"";if(!tm)for(const i of own)if(D[i]&&D[i].tm&&!D[i].date){tm=D[i].tm;break}
+      const lines=own.filter(i=>!(D[i]&&(D[i].date||D[i].tm)&&!D[i].rest)).map(i=>({i,p:words(P[i].p.map(q=>D[i]&&D[i].rest&&P[i].p.length===1?{...q,s:D[i].rest,raw:D[i].rest}:q))})).filter(l=>l.p.length&&!LIST.month(txt(P[l.i]),null)&&!(l.i<A[0].i&&LIST.title.test(LIST.flat(txt(P[l.i])))));
+      const all=[a.left.map(q=>q.s).join(" "),...own.map(i=>txt(P[i]))].map(s=>LIST.flat(s)),dull=s=>/^(?:クレジット|支払い?完了|完了|決済|お?支払い?|利用|交易|支付|PAYPAY|VISA|JCB|MASTER|AMEX|IC|コード|QR|タッチ|1回払い?|[一\d]+回払い?|確定|未確定|本人|家族|ショッピング|国内|海外|餐饮|日用|交通|转账|消费|红包|其他|已|对方)/.test(LIST.flat(s));
+      if(!name.length){const l=lines.filter(l=>!dull(l.p.map(q=>q.s).join(" "))).sort((x,y)=>Math.abs(P[x.i].y-a.y)-Math.abs(P[y.i].y-a.y))[0];if(!l)return;name=l.p;lines.splice(lines.indexOf(l),1)}
+      let shop=LIST.name(name.map(q=>q.raw).join(" "));if(!/[A-Za-z\u3040-\u9FFF\uAC00-\uD7AF]/.test(shop))return;
+      const subL=lines.filter(l=>l.i>a.i||mode==="above").map(l=>LIST.name(l.p.map(q=>q.raw).join(" "))).find(s=>s.length>1&&!dull(s)&&!LIST.not.test(LIST.flat(s))&&!LIST.void.test(s)&&!/\d{4,}/.test(s))||"";
+      /* a second line that is only the branch belongs to the name */
+      if(/^\S{1,8}店$/.test(subL)&&!/店$/.test(shop)&&!nk(subL).includes(nk(shop)))shop=(shop+" "+subL).slice(0,40);
+      const head=all[0]+" "+LIST.flat(shop),why=all.some(s=>LIST.void.test(s))?"void":LIST.move.test(LIST.flat(shop))?"move":a.sign==="+"||a.sign!=="-"&&LIST.inc.test(head)?"inc":"";
+      const cur=/円|JPY/i.test(a.unit)?"JPY":/元|CNY/i.test(a.unit)?"CNY":/[₫đ]|VND/i.test(a.unit)?"VND":/\$|USD/i.test(a.unit)?"USD":page,cn=cur==="CNY",br=own.map(i=>({k:RC.compact(txt(P[i]))}));if(cur==="JPY"&&a.v%1)return;
+      const day=d&&d.date||null;if(day){dayRows.add(D.indexOf(d));last=day}
+      items.push({date:day,guess:last,tm,amt:a.v,cur,type:why==="inc"?"inc":"exp",why,shop,sub:nk(subL)===nk(shop)?"":subL,pay:SLIP.pay(br),cat:why==="inc"?"oinc":LIST.cat(shop,subL,cn),half:(n===0||n===A.length-1)&&a.h<mh*.86&&Math.max(...name.map(q=>q.h))<nm*.9||a.c<.75})});
+    /* one way of paying on the whole screen: the line that was cut off has it too */
+    const ways=[...new Set(items.map(i=>i.pay).filter(Boolean))];if(ways.length===1)items.forEach(i=>i.pay=ways[0]);else if(!ways.length&&/PAYPAY/i.test(all0)&&page==="JPY")items.forEach(i=>i.pay="paypay");
+    /* a payment whose upper half is off the screen shows only its date */
+    if(mode==="below"&&early>=0)cut=1;
+    return items.length>1?{items,cut,title,days:dayRows.size}:null;
+  }
 };
 /* a screenshot is flat and noise-free, unlike a photo of paper */
 function isShot(img){
@@ -2427,7 +2668,19 @@ async function handleFile(file){
   try{img.src=url;await img.decode()}catch(e){why="scan.fail"}
   if(!why&&!off()){const th=document.createElement("canvas"),k=Math.min(1,360/Math.max(img.naturalWidth,img.naturalHeight));th.width=img.naturalWidth*k;th.height=img.naturalHeight*k;th.getContext("2d").drawImage(img,0,0,th.width,th.height);scan.thumb=th.toDataURL("image/jpeg",.6);
     try{d=await readPicture(img,off,(k,p)=>{scan.say=k;scan.share=p;scan.paint()},x=>scan.fill(x))}catch(e){why="scan.netfail";console.warn(e)}}
-  scan.busy=false;scan.why=why;if(!off())scan.fill(d);end();URL.revokeObjectURL(url);
+  scan.busy=false;scan.why=why;URL.revokeObjectURL(url);if(d&&d.list&&!off()&&scan.free()){end();openShots([d.list]);return}if(!off())scan.fill(d);end();
+}
+/* several pictures at once: read one after the other, then one list for all */
+async function handleFiles(files){
+  try{localStorage.removeItem(CAM)}catch(e){}const F=[...files||[]].slice(0,30);if(F.length<2)return handleFile(F[0]);
+  const root=$("#sheetRoot");if(!root.firstElementChild)backFocus=document.activeElement;
+  root.innerHTML=sheetShell(t("shots.read"),`<div class="wel" role="status"><span class="spin sm"></span><p id="shotsAt"></p></div>`);
+  const at=$("#shotsAt"),off=()=>!at.isConnected,lists=[];let lost=0;root.querySelectorAll("[data-close]").forEach(x=>x.onclick=()=>root.innerHTML="");
+  for(let i=0;i<F.length&&!off();i++){const url=URL.createObjectURL(F[i]),img=new Image();at.textContent=t("shots.at",String(i+1),String(F.length));let d=null;
+    try{img.src=url;await img.decode();d=await readPicture(img,off,(k,p)=>{at.textContent=k==="scan.loading"&&p<1?t("scan.loading")+" "+Math.round(p*100)+"%":t("shots.at",String(i+1),String(F.length))},()=>{})}catch(e){console.warn(e)}
+    URL.revokeObjectURL(url);img.src="";
+    if(d&&d.list)lists.push(d.list);else if(d&&d.total)lists.push({items:[{date:d.dated?d.date:null,guess:null,tm:"",amt:d.total,cur:d.cur,type:"exp",why:"",shop:d.merchant||catName(d.cat),pay:d.pay,cat:d.cat,low:!d.sure}]});else lost++}
+  if(!off())openShots(lists,lost);
 }
 function jumpTo(e){if(inPeriod(e,period(S.pOffset)))return;for(let o=-36;o<=0;o++)if(inPeriod(e,period(o))){S.pOffset=o;break}}
 
@@ -2444,7 +2697,7 @@ const layers=new MutationObserver(()=>{const top=!!$("#catRoot").firstElementChi
   if(!open&&was){S.onRates=null;if(backFocus&&backFocus.isConnected)backFocus.focus({preventScroll:true});backFocus=null}});["#sheetRoot","#catRoot"].forEach(q=>layers.observe($(q),{childList:true}));
 document.addEventListener("keydown",ev=>{if(ev.key!=="Escape")return;if(S.catClose){S.catClose();return}if($("#sheetRoot").firstElementChild)$("#sheetRoot").innerHTML=""});
 /* keep the sheet and its save button above the phone keyboard */
-if(window.visualViewport){const kb=()=>document.documentElement.style.setProperty("--kb",Math.max(0,Math.round(innerHeight-visualViewport.height-visualViewport.offsetTop))+"px");visualViewport.addEventListener("resize",kb);visualViewport.addEventListener("scroll",kb)}
+if(window.visualViewport){const kb=()=>{const h=Math.max(0,Math.round(innerHeight-visualViewport.height-visualViewport.offsetTop)),el=document.documentElement;el.style.setProperty("--kb",h+"px");el.classList.toggle("kb",h>120)};visualViewport.addEventListener("resize",kb);visualViewport.addEventListener("scroll",kb)}
 
 /* up to three currencies sit side by side; more than that opens the phone's own list */
 function curPick(attr,sel){const l=[...new Set([...myCurs(),sel])];
@@ -2493,13 +2746,14 @@ function openSheet(existing,scan,startType,opts){
   const grp=v=>typeof v==="number"?v.toLocaleString("en-US",{maximumFractionDigits:2}):v;
   const val=(id,v)=>{const x=$("#"+id);return x?x.value:v};
   const head=()=>`<div class="kinds">${["exp","inc","fx"].map(k=>`<button data-type="${k}" aria-pressed="${st.type===k}">${esc(t("kind."+k))}</button>`).join("")}</div>`;
-  const scanned=()=>scan?`<div class="scanned" id="scanBox">${scan.thumb?`<img src="${scan.thumb}" alt="">`:""}<div role="status">${scanSay()}</div>${scan.busy?`<button class="linkbtn" data-scan-stop>${esc(t("scan.stop"))}</button>`:""}</div>`:"";
+  const scanned=()=>scan?`<div class="scanned" id="scanBox">${scan.thumb?`<img src="${scan.thumb}" alt="">`:""}<div role="status">${scanSay()}</div>${scan.busy?`<button class="linkbtn" data-scan-stop>${esc(t("scan.stop"))}</button>`:d&&d.list?`<button class="linkbtn" data-shots>${esc(t("shots.open"))}</button>`:""}</div>`:"";
   const scanSay=()=>scan.busy?`<span class="spin sm" aria-hidden="true"></span> ${esc(t(scan.say))}${scan.say==="scan.loading"&&scan.share<1?` <span class="num" id="ocrPct">${Math.round(scan.share*100)}%</span><small>${esc(t("scan.wait"))}</small>`:""}`
-    :scan.why&&!d?`<b>${esc(t(scan.why))}</b>`:`${d&&d.total&&!d.sure?`<b>${esc(t("scan.unsure"))}</b>`:esc(t(d&&d.total?"ed.scanned":d&&d.many?"scan.many":"ed.scannedLow"))}${d&&d.total&&!d.dated?`<br><b>${esc(t("scan.nodate"))}</b>`:""}${d&&!mine.shop&&d.merchant&&(d.old||d.vague)?`<small>${esc(t(d.old?"scan.old":"scan.vague"))}</small>`:""}`;
+    :scan.why&&!d?`<b>${esc(t(scan.why))}</b>`:`${d&&d.total&&!d.sure?`<b>${esc(t("scan.unsure"))}</b>`:esc(d&&d.list?t("scan.many",String(d.list.items.length)):t(d&&d.total?"ed.scanned":d&&d.many?"scan.many0":"ed.scannedLow"))}${d&&d.total&&!d.dated?`<br><b>${esc(t("scan.nodate"))}</b>`:""}${d&&!mine.shop&&d.merchant&&(d.old||d.vague)?`<small>${esc(t(d.old?"scan.old":"scan.vague"))}</small>`:""}`;
   /* the slip is still being read: what is found goes into the form, except where the person has already put something */
   const mine={},own=(k,x)=>{mine[k]=true;return x};
   if(scan){
     scan.paint=()=>{const b=$("#scanBox");if(!b)return;const p=$("#ocrPct");if(p&&scan.busy&&scan.say==="scan.loading"&&scan.share<1){p.textContent=Math.round(scan.share*100)+"%";return}b.outerHTML=scanned();wireScan()};
+    scan.free=()=>root.contains(scan.at)&&!mine.amt&&!mine.shop&&!scan.held;
     scan.fill=x=>{
       if(!root.contains(scan.at))return;if(x)d=x;else if(!scan.busy)d=d&&d.sure?d:null;
       if(x&&st.type==="exp"&&$("#pad")){const i=$("#amt"),label=y=>y.previousElementSibling,set=(q,v)=>{const y=$(q);if(!y||y.value===v)return false;y.value=v;return y.value===v};let got=false;
@@ -2512,7 +2766,7 @@ function openSheet(existing,scan,startType,opts){
       scan.paint()};
   }
   const stopScan=()=>{if(scan&&scan.busy){scan.stopped=true;scan.busy=false}};
-  const wireScan=()=>{const b=root.querySelector("[data-scan-stop]");if(b)b.onclick=()=>{stopScan();scan.paint()}};
+  const wireScan=()=>{const b=root.querySelector("[data-scan-stop]");if(b)b.onclick=()=>{stopScan();scan.paint()};const l=root.querySelector("[data-shots]");if(l)l.onclick=()=>openShots([d.list])};
   function body(){
     const kind=kindOf();
     if(st.type!=="fx"&&(!catMap[st.cat]||catMap[st.cat][5]!==kind))st.cat=firstCat(kind);
@@ -2596,7 +2850,7 @@ function openSheet(existing,scan,startType,opts){
       else if("catEdit" in x)openCats(kindOf(),made=>{if(made)st.hint=made;pane()});
       else if(x.quick){const f=freq[+x.quick];if(!f||st.done)return;const ne=famMark({id:uidGen(),type:"exp",date:ymd(new Date()),amt:f.amt,cur:f.cur,cat:f.cat,pay:f.pay||"",shop:f.shop||"",note:"",ts:Date.now(),r:snapRates()});if(putEntry(ne))landed(ne)}};
     const sc=root.querySelector("[data-scan]"),im=root.querySelector("[data-import]");if(sc)sc.onclick=()=>actions.scan();if(im)im.onclick=()=>openPasteSheet();
-    const dt=$("#date");dt.onclick=()=>{try{dt.showPicker()}catch(x){}};dt.onchange=()=>{own("date");if(!dt.value)dt.value=ymd(new Date());$("#dateL").textContent=dayLabel(parse(dt.value),true)};
+    const dt=$("#date");dt.onclick=()=>{try{dt.showPicker()}catch(x){}};dt.onchange=()=>{own("date");if(!dt.value)dt.value=ymd(new Date());$("#dateL").textContent=dayLabel(parse(dt.value),true);updateConv()};
     const label=x=>x.previousElementSibling;
     const cs=$("#curSel");cs.onchange=()=>{own("cur");st.cur=cs.value;label(cs).textContent=curName(st.cur);root.querySelector("[data-k=dot]").textContent=dotKey();if(!CUR[st.cur].dec)i.value=i.value.split(".")[0];onAmt()};
     const ps=$("#paySel");if(ps)ps.onchange=()=>{own("pay");st.pay=ps.value;label(ps).textContent=payName(st.pay)||t("ed.pay")};
@@ -2640,6 +2894,7 @@ function openSheet(existing,scan,startType,opts){
       if(a>0&&g>0){const loss=a-g*ref;c.innerHTML=esc(t("ed.fxRate",quote(c2,a/g,3),loss>0?t("ed.loss",fmt(loss,"JPY")):t("ed.gain",fmt(-loss,"JPY"))))+(!st.amt2Dirty&&est?`<br>${esc(t("ed.estHint",viaName(st.via)))}`:"")}
       else c.textContent=a>0&&!est?t("ed.noEst"):"";return}
     const others=myCurs().filter(k=>k!==st.cur).slice(0,quick()?2:3),l=liveSrc(),old=!l||!l.ts||Date.now()-l.ts>24*36e5;
+    const tw=quick()&&st.type==="exp"&&a>0?twins($("#date").value||ymd(new Date()),a,st.cur)[0]:null;c.classList.toggle("twin",!!tw);if(tw){c.textContent=t(scan?"twin.scan":"twin.is",fmt(a,st.cur),tw.shop||catName(tw.cat));return}
     c.innerHTML=a>0&&others.length?`<b>${esc("≈ "+others.map(k=>fmt(a*rateOf(null,st.cur)/rateOf(null,k),k)).join(lat()?", ":"，"))}</b>${quick()&&!old?"":` <span class="freshrow">${freshHTML()}</span>`}`:"";
   }
   const press=(attr,v)=>root.querySelectorAll(`[data-${attr}]`).forEach(y=>y.setAttribute("aria-pressed",y.dataset[attr]===v));
@@ -2668,15 +2923,20 @@ function openSheet(existing,scan,startType,opts){
     if(!existing&&scan)out.rcpt=true;if(out.type==="exp"&&(fam()?st.sh:e.sh))out.sh=true;
     let msg="";if(out.type==="exp"&&out.shop&&st.catPicked&&learn(out.shop,out.cat))msg=t("learned",out.shop,catName(out.cat));
     const kept=scan&&d&&!d.many&&out.type==="exp"&&out.shop&&SHOP.remember(d.id,d.raw,out.shop,out.cat)&&nk(out.shop)!==nk(d.merchant);
+    /* a picture of a payment that is in the ledger already adds nothing, unless the person says it was a second one */
+    const twin=!existing&&scan&&out.type==="exp"?twins(out.date,out.amt,out.cur)[0]:null;
+    if(twin){const fill=fillUp([{why:"same",had:twin,shop:out.shop,pay:out.pay}]);if(!commit()){fill.back();return false}
+      close();S.day=null;render();toast(t("twin.kept",fmt(out.amt,out.cur),twin.shop||catName(twin.cat)),t("twin.both"),()=>{fill.back();if(putEntry(out))landed(out,"",true)});return true}
     if(!putEntry(out,existing&&existing.date))return false;if(kept)msg=t("scan.kept",out.shop);
     if(quick()){landed(out,kept&&msg);return true}
     if(opts.onSaved)opts.onSaved(out);
     close();toast(msg||(existing?t("updated"):t("saved")));if(S.tab==="list")jumpTo(out);render();return true;
   }
   /* back to the page: the new line drops in and the sun moves */
-  function landed(x,say){
+  function landed(x,say,sure){
     close();S.fresh=x.id;S.day=null;if(S.tab==="list"){S.f={q:"",cat:null,on:false};jumpTo(x)}render();if(S.tab==="list")window.scrollTo({top:0,behavior:calm()?"auto":"smooth"});
-    toast((say?say+" ":t("scan.saved",x.shop||catName(x.cat),fmt(x.amt,x.cur))),t("undo"),()=>{removeEntry(x);render()});
+    const tw=!sure&&x.type==="exp"&&twins(x.date,x.amt,x.cur,x.id).length;
+    toast(tw?t("twin.two",fmt(x.amt,x.cur)):(say?say+" ":t("scan.saved",x.shop||catName(x.cat),fmt(x.amt,x.cur))),t(tw?"twin.one":"undo"),()=>{removeEntry(x);render()});
   }
   function close(){stopScan();root.innerHTML=""}
   paint(true);
@@ -2870,7 +3130,7 @@ function viewFam(p){
     <div class="fkey">${ps.map((x,i)=>`<span><i style="background:${col(i)}"></i>${esc(x.name)} <b>${esc(fmt(x.v,b))}</b></span>`).join("")}</div></section>`;
   const cl=famC(),bad=cl?!signedIn()||AC.uid!==cl.uid?"LOGIN":["KEY","GONE","LOGIN"].includes(syncErr)?syncErr:"":"";
   const note=(txt,btn,act)=>`<div class="notice fnote"><span>${esc(t(txt))}</span><button data-act="${act}">${esc(t(btn))}</button></div>`;
-  const acts=cl?(bad==="LOGIN"?note("ac.nLogin","ac.in","acIn"):bad==="KEY"?note("ac.nKey","ac.have","acKey"):bad==="GONE"?note("ac.nGone","ac.again","acGone"):"")+(ids.length||bad?"":`<div class="acts"><button data-act="acInvite">${svg("send")}${esc(t("ac.inv"))}</button></div>`)
+  const acts=cl?(bad==="LOGIN"?note("ac.nLogin","ac.in","acFam"):bad==="KEY"?note("ac.nKey","ac.have","acKey"):bad==="GONE"?note("ac.nGone","ac.again","acGone"):"")+(ids.length||bad?"":`<div class="acts"><button data-act="acInvite">${svg("send")}${esc(t("ac.inv"))}</button></div>`)
     :(CLOUD?note("ac.switch","ac.switchBtn","acSwitch"):"")+`<div class="acts two"><button data-act="famSend">${svg("send")}${esc(t("fam.send"))}</button><button data-act="famPaste">${svg("card")}${esc(t("fam.paste"))}</button></div>`;
   const settle=ids.length?famSettle(ps):[];
   const who=`<h2 class="sec">${esc(t("fam.who"))}<span class="sp"></span><button class="linkbtn" data-act="famSet">${esc(t("fam.set"))}</button></h2>
@@ -2977,7 +3237,7 @@ async function http(url,opt){
   if(r.ok)return j;const e=(Array.isArray(j)?j[0]||{}:j).error||{};
   throw cErr(/^[A-Z_]{4,}/.test(e.message||"")?e.message.split(/[ :]/)[0]:e.status||"HTTP"+r.status);
 }
-const idCall=(fn,body)=>http(CLOUD.id+"/accounts:"+fn+"?key="+CLOUD.key,{method:"POST",headers:{"Content-Type":"application/json","X-Firebase-Locale":{zh:"zh-CN",ja:"ja",en:"en"}[lang()]},body:JSON.stringify(body)});
+const idCall=(fn,body)=>http(CLOUD.id+"/accounts:"+fn+"?key="+CLOUD.key,{method:"POST",headers:{"Content-Type":"application/json","X-Firebase-Locale":{zh:"zh-CN",ja:"ja",en:"en",vi:"vi"}[lang()]},body:JSON.stringify(body)});
 async function token(force){
   if(!signedIn())throw cErr("LOGIN");if(!force&&AC.tok&&AC.exp>Date.now()+3e5)return AC.tok;
   return tokBusy||(tokBusy=(async()=>{const uid=AC.uid;try{
@@ -3000,12 +3260,13 @@ async function seal(raw,data,about){const iv=rnd(12),c=new Uint8Array(await cryp
 async function unseal(raw,s,about){const u=unb64u(s);return new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:u.subarray(0,12),additionalData:utf(about)},await aes(raw),u.subarray(12)))}
 async function stretch(secret,salt,iterations,len){return new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt,iterations},await crypto.subtle.importKey("raw",utf(secret),"PBKDF2",false,["deriveBits"]),len*8))}
 const pwKey=async(pw,salt)=>b64u(await stretch(pw,unb64u(salt),600000,32));
-async function lockUser(pw){AC.salt=b64u(rnd(16));AC.key=await seal(await pwKey(pw,AC.salt),unb64u(AC.u),"user:"+AC.uid)}
-async function userWrite(fid){const k=fid&&AC.k&&AC.k[fid];return {update:{name:fsName("users/"+AC.uid),fields:{fid:sv(fid||""),salt:sv(AC.salt),key:sv(AC.key),fk:sv(k?await seal(AC.u,unb64u(k),"fam:"+fid):"")}}}}
+async function lockUser(pw,salt,key){AC.salt=salt||b64u(rnd(16));AC.key=await seal(await (key||pwKey(pw,AC.salt)),unb64u(AC.u),"user:"+AC.uid)}
+async function userWrite(fid){const k=fid&&AC.k&&AC.k[fid];return {update:{name:fsName("users/"+AC.uid),fields:{fid:sv(fid||""),salt:sv(AC.salt),key:sv(AC.key),fk:sv(k?await seal(AC.u,unb64u(k),"fam:"+fid):""),...(AC.rk?{rk:sv(AC.rk)}:{})}}}}
 /* ---- sign up / in / out ---- */
 const setAC=(j,email,old)=>{AC={uid:j.localId,email,rt:j.refreshToken,tok:j.idToken,exp:Date.now()+(+j.expiresIn||3600)*1000,ver:false,k:old&&old.uid===j.localId&&old.k||{},u:old&&old.uid===j.localId&&old.u||"",fid:""}};
 async function signUp(email,pw){
-  const j=await idCall("signUp",{email,password:pw,returnSecureToken:true});setAC(j,email,null);AC.u=b64u(rnd(32));await lockUser(pw);saveAC();
+  const salt=b64u(rnd(16)),key=pwKey(pw,salt);key.catch(()=>{}); // worked out while the account is being made
+  const j=await idCall("signUp",{email,password:pw,returnSecureToken:true});setAC(j,email,null);AC.u=b64u(rnd(32));await lockUser(pw,salt,key);saveAC();
   idCall("sendOobCode",{requestType:"VERIFY_EMAIL",idToken:j.idToken}).catch(()=>{});
   await fsCommit([await userWrite("")]);
 }
@@ -3013,14 +3274,29 @@ async function signIn(email,pw){
   const j=await idCall("signInWithPassword",{email,password:pw,returnSecureToken:true}),old=AC;setAC(j,email,old);
   try{
     const d=await fsGet("users/"+AC.uid);let opened=false;
-    if(d){AC.salt=str1(d.salt);AC.key=str1(d.key);AC.fid=FID.test(str1(d.fid))?str1(d.fid):"";
+    if(d){AC.salt=str1(d.salt);AC.key=str1(d.key);AC.rk=str1(d.rk);AC.fid=FID.test(str1(d.fid))?str1(d.fid):"";
       try{AC.u=b64u(await unseal(await pwKey(pw,AC.salt),AC.key,"user:"+AC.uid));opened=true;if(AC.fid&&str1(d.fk))AC.k[AC.fid]=b64u(await unseal(AC.u,str1(d.fk),"fam:"+AC.fid))}catch(e){}}
-    /* new account, or the password was reset: lock the key this phone still has (or a new one) with the new password */
-    if(!opened){if(!AC.u)AC.u=b64u(rnd(32));await lockUser(pw);await fsCommit([await userWrite(AC.fid)])}
+    /* the password was reset: this phone may still have the key, then it is locked again with the new password; otherwise the recovery code is needed */
+    if(!opened){if(d&&str1(d.key)&&!AC.u){AC.lost=true;AC.pwk=await pwKey(pw,AC.salt)}else{if(!AC.u)AC.u=b64u(rnd(32));await lockUser(pw);await fsCommit([await userWrite(AC.fid)])}}
   }catch(e){AC=old;throw e}
   saveAC();
 }
-function signOut(){if(AC){AC={uid:AC.uid,email:AC.email,u:AC.u,k:AC.k,rt:""};saveAC()}syncErr="";syncAt=0} // the key stays, so a forgotten password can be replaced on this phone
+/* one button for both: whoever has an account gets in, whoever has none gets one */
+async function enter(email,pw){
+  try{await signIn(email,pw);return "back"}catch(e){if(!/^(?:INVALID_LOGIN_CREDENTIALS|EMAIL_NOT_FOUND|INVALID_PASSWORD)$/.test(e.code))throw e}
+  if(pw.length<8)throw cErr("SHORT");
+  try{await signUp(email,pw);return "new"}catch(e){throw e.code==="EMAIL_EXISTS"?cErr("WRONG"):e}
+}
+/* the recovery code opens the backup when the password was forgotten and no phone has the key any more */
+const newCode=()=>{let c="";while(c.length<12){const x=rnd(1)[0];if(x<248)c+=CODE_ABC[x%31]}return c};
+const rescueKey=async code=>b64u(await stretch(code,utf("hibi-rescue:"+AC.uid),200000,32));
+async function makeRescue(){const c=newCode(),k=await seal(await rescueKey(c),unb64u(AC.u),"rescue:"+AC.uid),was=AC.rk;AC.rk=k;try{await fsCommit([await userWrite(AC.fid)])}catch(e){AC.rk=was;throw e}AC.rc=c;saveAC()}
+async function useRescue(code){let u;try{u=b64u(await unseal(await rescueKey(code),AC.rk,"rescue:"+AC.uid))}catch(e){throw cErr("RESCUE")}
+  AC.u=u;const d=await fsGet("users/"+AC.uid);if(AC.fid&&d&&str1(d.fk))try{AC.k[AC.fid]=b64u(await unseal(u,str1(d.fk),"fam:"+AC.fid))}catch(e){}
+  AC.key=await seal(AC.pwk,unb64u(u),"user:"+AC.uid);await fsCommit([await userWrite(AC.fid)]);delete AC.lost;delete AC.pwk;AC.rc=code;saveAC()}
+/* no code either: what is online can't be opened by anybody, so it goes, and this phone's entries are backed up from here on */
+async function startOver(){AC.u=b64u(rnd(32));AC.rk="";AC.key=await seal(AC.pwk,unb64u(AC.u),"user:"+AC.uid);await keepErase();await fsCommit([await userWrite(AC.fid)]);delete AC.lost;delete AC.pwk;KP=null;saveKP();saveAC()}
+function signOut(){if(AC){AC={uid:AC.uid,email:AC.email,u:AC.u,k:AC.k,rc:AC.rc,rt:""};saveAC()}syncErr="";syncAt=0;keepErr="";keepAt=0} // the key stays, so a forgotten password can be replaced on this phone
 /* ---- family ---- */
 const myCard=name=>seal(AC.k[AC.fid],utf(JSON.stringify({n:name,m:fam()?fam().me:""})),"name:"+AC.uid);
 async function cloudCreate(name){
@@ -3035,7 +3311,7 @@ const codeShow=c=>c.match(/.{4}/g).join("-");
 async function codeKeys(code){const b=await stretch(code,utf("hibi-invite"),200000,48);return {id:hex(b.subarray(0,16)),key:b64u(b.subarray(16))}}
 async function cloudInvite(again){
   const c=famC(),now=Date.now();if(AC.inv&&AC.inv.fid===c.fid&&!again&&AC.inv.exp>now+864e5)return AC.inv;
-  let code="";while(code.length<12){const x=rnd(1)[0];if(x<248)code+=CODE_ABC[x%31]}
+  const code=newCode();
   const {id,key}=await codeKeys(code),exp=now+7*864e5,w=[{update:{name:fsName("inv/"+id),fields:{fid:sv(c.fid),by:sv(AC.uid),key:sv(await seal(key,unb64u(AC.k[c.fid]),"inv:"+c.fid)),exp:{timestampValue:new Date(exp).toISOString()}}},currentDocument:{exists:false}}];
   if(AC.inv)await fsCommit([{delete:fsName("inv/"+AC.inv.id)}]).catch(()=>{});
   await fsCommit(w);AC.inv={code,id,exp,fid:c.fid};saveAC();return AC.inv;
@@ -3095,7 +3371,7 @@ async function syncOnce(){
     const old=cards[u].m;if(typeof old==="string"&&FAM_ID.test(old)&&old!==k&&f.mem[old]){delete f.mem[old];dirty=true}}); // what they sent as messages before now arrives by itself
   Object.keys(f.mem).forEach(k=>{if(f.mem[k].cl&&!ids.includes(k.slice(1))){delete f.mem[k];dirty=true}});
   /* receive */
-  const first=!f.c.cur,news={};
+  const first=!f.c.cur,news={};if(first){await keepRun();f=still()}
   for(;;){
     f=still();const cur=f.c.cur;let from=cur;if(cur&&Date.now()-Date.parse(cur[0])<9e4)from=[new Date(Date.parse(cur[0])-1e4).toISOString(),""]; // look back a little: writes at the same moment can show up late
     const page=[];let at=from;
@@ -3106,33 +3382,31 @@ async function syncOnce(){
         if(!o.x)try{o.p=JSON.parse(new TextDecoder().decode(await unseal(K,o.d,fid+"/"+id)))}catch(e){}page.push(o)}
       if(r.length<300)break;const l=page[page.length-1];at=[l.t,l.id]}
     f=still();const same=page.length&&cur&&page[page.length-1].t===cur[0]&&page[page.length-1].id===cur[1];
-    if(page.length&&!same){if(cloudApply(f,page,uid,news))dirty=true;const l=page[page.length-1];f.c.cur=[l.t,l.id];dirty=true}
+    if(page.length&&!same){if(cloudApply(f,page,uid,news,first))dirty=true;const l=page[page.length-1];f.c.cur=[l.t,l.id];dirty=true}
     break;
   }
   if(dirty){syncCats();if(!lsSet())throw cErr("FULL");softRender();const n=Object.keys(news);if(!first&&n.length)toast(n.map(k=>t("ac.news",f.mem[k]?f.mem[k].name:"?",String(news[k]))).join(" · "))}
   /* send */
-  const df=cloudDiff();const jobs=[...df.put,...df.del.map(id=>({id,gone:!allEntries().some(e=>e.id===id)}))];
+  let df=cloudDiff();if(df.put.length||df.del.length){await keepRun();f=still();df=cloudDiff()} // the backup first, so that the other phone of this person never puts an older version back
+  const jobs=[...df.put,...df.del.map(id=>({id,gone:!allEntries().some(e=>e.id===id)}))];
   for(let i=0;i<jobs.length;i+=100){const part=jobs.slice(i,i+100),w=[];
     for(const j of part)w.push({update:{name:fsName("fams/"+fid+"/e/"+docId(j.id)),fields:{u:sv(uid),x:{booleanValue:!j.p},d:sv(j.p?await seal(K,utf(JSON.stringify(j.p)),fid+"/"+docId(j.id)):j.gone?"gone":"kept")}},updateTransforms:[{fieldPath:"t",setToServerValue:"REQUEST_TIME"}]});
     await fsCommit(w);f=still();part.forEach(j=>{if(j.p)f.up[j.id]=j.h;else delete f.up[j.id]})}
   if(jobs.length){f=still();f.cs=df.cs;f.sent=Date.now();if(!lsSet())throw cErr("FULL")}
 }
 /* what arrives is checked like any pasted message */
-function cloudApply(f,docs,uid,news){
-  let ch=false;const old=new Map(allEntries().map(e=>[e.id,e]));
+function cloudApply(f,docs,uid,news,first){
+  let ch=false;const have=new Set(first?allEntries().map(e=>e.id):[]);
   docs.forEach(o=>{
     const p=o.p,ok=Array.isArray(p)&&p[0]===1,e=ok?cleanFamEntry({date:p[1],amt:p[2],cur:p[3],cat:p[4],shop:p[5],note:p[6],r:{CNY:p[7],USD:p[8],[CUR[p[3]]?p[3]:"-"]:p[3]==="CNY"?p[7]:p[3]==="USD"?p[8]:p[12]}}):null;
     const ci=ok&&Array.isArray(p[11])&&e?cleanFamCats({[e.cat]:p[11]})[e.cat]:null;
-    if(o.u===uid){ // written by this account, maybe on another phone
-      const id=o.id.slice(7),me=old.get(id);if(!EID.test(id))return;
-      const clean=me?me.sh&&f.up[id]===hash(JSON.stringify(core1(me))):!f.up[id];if(!clean)return; // changed here and not sent yet: this phone's version goes out next
-      if(o.x){if(!me)return;if(o.d==="gone")delete S.months[mkOf(me.date)][id];else delete S.months[mkOf(me.date)][id].sh;delete f.up[id];old.delete(id);ch=true;return}
-      if(!e)return;
-      if(ci&&e.cat.startsWith("c_")&&!catMap[e.cat]){const c=clone(S.settings.cats||cleanCats());c.own.push({id:e.cat,kind:"exp",glyph:ci[0],name:ci[1],color:ci[2]});S.settings.cats=cleanCats(c);syncCats();f.cs[e.cat]=hash(JSON.stringify(famCi(e.cat)||0))}
-      if(!catMap[e.cat])e.cat="other";
-      const now=Object.assign({pay:"",ts:0},me||{},e,{id,type:"exp",sh:true,pay:shortText(p[9],20),ts:+p[10]||0});
-      if(!me||JSON.stringify(core1(now))!==JSON.stringify(core1(me))){if(me)delete S.months[mkOf(me.date)][id];stage(now);old.set(id,now);ch=true}
-      f.up[id]=hash(JSON.stringify(core1(now)));return;
+    if(o.u===uid){ // written by this account, maybe on another phone: the backup brings the entry itself, here only what the family sees now is noted
+      const id=o.id.slice(7);if(!EID.test(id))return;
+      if(o.x||!ok){delete f.up[id];return}
+      if(first&&e&&!have.has(id)){ // not in the backup (begun anew without the recovery code): the family still has it
+        if(ci&&e.cat.startsWith("c_")&&!catMap[e.cat]){const c=clone(S.settings.cats||cleanCats());c.own.push({id:e.cat,kind:"exp",glyph:ci[0],name:ci[1],color:ci[2]});S.settings.cats=cleanCats(c);syncCats()}
+        if(!catMap[e.cat])e.cat="other";stage(Object.assign(e,{id,type:"exp",sh:true,pay:shortText(p[9],20),ts:+p[10]||0}));have.add(id);ch=true}
+      f.up[id]=hash(JSON.stringify(p.slice(1,11)));if(Array.isArray(p[11]))f.cs[p[4]]=hash(JSON.stringify(p[11]));return;
     }
     const k="m"+o.u,m=f.mem[k];if(!m)return;const had=m.e.findIndex(x=>x.i===o.id),was=had>=0?m.e[had]:null;
     if(o.x||!e){if(was){m.e.splice(had,1);ch=true}return}
@@ -3142,9 +3416,86 @@ function cloudApply(f,docs,uid,news){
   for(const k in f.mem)if(f.mem[k].cl)f.mem[k].e.sort((a,b)=>b.date.localeCompare(a.date)).splice(FAM_MAX);
   return ch;
 }
+/* ================= backup: the ledger follows the account =================
+   One locked page per month and one for the settings, under users/<uid>/b. Several phones can write:
+   KP remembers what was online last time, entry by entry, so a change on either side is told from a change on both.
+   Nothing here is readable without the account key. */
+const KEEP_KEY="hibi-keep-v1",ASIDE="hibi-aside-",KEEP_SET=["base","curs","home","budget","income","fixed","plans","learn","shops","cats","fxCh2","myRates"];
+let KP=null,keepBusy=null,keepAgain=false,keepT=0,keepErr="",keepAt=0,keepMute=false,keepNews=0;
+const loadKP=()=>{try{KP=JSON.parse(localStorage.getItem(KEEP_KEY))}catch(e){KP=null}if(!KP||typeof KP!=="object"||!KP.p||!AC||KP.uid!==AC.uid)KP=null};
+const saveKP=()=>{try{KP?localStorage.setItem(KEEP_KEY,JSON.stringify(KP)):localStorage.removeItem(KEEP_KEY)}catch(e){}};
+/* the entries on this phone may be somebody else's: nothing moves before that is answered */
+const mine=()=>!S.settings.owner||S.settings.owner===AC.uid;
+const keepOn=()=>signedIn()&&!!AC.u&&!AC.lost&&mine();
+const canon=v=>v&&typeof v==="object"?Array.isArray(v)?"["+v.map(canon).join()+"]":"{"+Object.keys(v).sort().filter(k=>v[k]!==undefined).map(k=>JSON.stringify(k)+":"+canon(v[k])).join()+"}":JSON.stringify(v===undefined?null:v);
+const blank=v=>v==null||v===0||v===""||typeof v==="object"&&!Object.keys(v).length;
+const keepPage=id=>{const o={};if(id==="set"){for(const k of KEEP_SET){const v=S.settings[k];if(!blank(v)&&!(k==="base"&&v==="JPY"))o[k]=v}if(AC.rc)o._rc=AC.rc;return o}const m=S.months[id]||{};for(const k in m)if(!m[k].demo)o[k]=m[k];return o};
+const marks=page=>{const h={};for(const k in page)h[k]=hash(canon(page[k]));return h};
+const sameMarks=(a,b)=>{const x=Object.keys(a),y=Object.keys(b);return x.length===y.length&&x.every(k=>a[k]===b[k])};
+const keepCount=()=>allEntries().filter(e=>!e.demo).length;
+/* both sides have it and they differ */
+function meet(k,l,r,fresh){
+  if(k==="learn"||k==="shops")return Object.assign({},r,l);
+  if(k==="fixed"||k==="plans"){const at=new Map(r.map(x=>[x.id,x]));l.forEach(x=>{const y=at.get(x.id);at.set(x.id,y&&k==="fixed"?Object.assign({},x,{posted:[...new Set([...(y.posted||[]),...(x.posted||[])])].sort().slice(-24)}):x)});return [...at.values()]}
+  if(k==="cats"){const a=cleanCats(fresh?r:l),b=cleanCats(fresh?l:r),has=new Set(a.own.map(c=>c.id));return Object.assign({},a,{own:[...a.own,...b.own.filter(c=>!has.has(c.id))]})}
+  return fresh?r:l;
+}
+function keepMerge(id,r){
+  const l=keepPage(id),lh=marks(l),rh=marks(r),b=(KP.p[id]||{}).h||{},out={},take=new Set();let ch=false;
+  for(const k of new Set([...Object.keys(l),...Object.keys(r)])){const x=lh[k],y=rh[k],z=b[k];
+    if(x===y){out[k]=l[k];continue}
+    if(x===z&&(z!==undefined||y!==undefined)){ch=true;if(y!==undefined){out[k]=r[k];take.add(k)}continue}   // changed over there
+    if(y===z){if(x!==undefined)out[k]=l[k];continue}                                                         // changed here
+    if(x===undefined){out[k]=r[k];take.add(k);ch=true;continue}if(y===undefined){out[k]=l[k];continue}        // changed on one side, removed on the other: kept
+    out[k]=id==="set"?meet(k,l[k],r[k],z===undefined):l[k];if(id==="set")ch=true}
+  if(ch){
+    if(id==="set"){for(const k of KEEP_SET){if(k in out)S.settings[k]=out[k];else if(k in l)S.settings[k]=clone(DEFAULT_SETTINGS[k]===undefined?null:DEFAULT_SETTINGS[k])}if(out._rc)AC.rc=out._rc;
+      const c=cleanData({months:{},settings:S.settings}).settings;KEEP_SET.forEach(k=>S.settings[k]=c[k]);syncCats()}
+    else{const c=cleanData({months:{[id]:out},settings:{cats:S.settings.cats}}).months[id]||{},demo=Object.fromEntries(Object.entries(S.months[id]||{}).filter(x=>x[1].demo));
+      keepNews+=Object.keys(c).filter(k=>!(k in l)).length;S.months[id]=Object.assign(demo,c);if(!Object.keys(S.months[id]).length)delete S.months[id]}
+  }
+  /* what was taken over counts as seen in the form it has here */
+  const now=marks(keepPage(id));take.forEach(k=>{if(now[k]!==undefined)rh[k]=now[k]});KP.p[id]={v:"",h:rh};return ch;
+}
+/* the same entry in two months (its date was changed on two phones): the later month keeps it */
+function keepTwins(){const at={};let ch=false;Object.keys(S.months).sort().forEach(mk=>{for(const id in S.months[mk]){if(at[id]){delete S.months[at[id]][id];ch=true}at[id]=mk}});return ch}
+async function keepPull(){
+  let ch=false,at=KP.cur;if(at&&Date.now()-Date.parse(at[0])<9e4)at=[new Date(Date.parse(at[0])-1e4).toISOString(),""];const uid=AC.uid,docs=[];
+  for(;;){const q={from:[{collectionId:"b"}],orderBy:[{field:{fieldPath:"t"}},{field:{fieldPath:"__name__"}}],limit:40};if(at)q.startAt={before:false,values:[{timestampValue:at[0]},{referenceValue:fsName("users/"+uid+"/b/"+(at[1]||"0"))}]};
+    const r=(await fsCall("POST","/users/"+uid+":runQuery",{structuredQuery:q})).filter(x=>x.document).map(x=>x.document);docs.push(...r);if(!r.length)break;const z=r[r.length-1];at=[z.fields.t.timestampValue,z.name.split("/").pop()];if(r.length<40)break}
+  const news=[];for(const d of docs){const id=d.name.split("/").pop();if(id!=="set"&&!/^m\d{4}-\d{2}$/.test(id)||KP.p[id]&&KP.p[id].v===d.updateTime)continue;
+    let page;try{page=JSON.parse(new TextDecoder().decode(await unseal(AC.u,str1(d.fields.d),"keep:"+uid+"/"+id)))}catch(e){throw cErr("LOCK")}if(!page||typeof page!=="object")continue;news.push([id,page,d.updateTime])}
+  if(!signedIn()||AC.uid!==uid)throw cErr("STOP");
+  news.sort((a,b)=>(b[0]==="set")-(a[0]==="set")).forEach(([id,page,v])=>{if(keepMerge(id,page))ch=true;KP.p[id].v=v});
+  if(ch){keepTwins();keepMute=true;const ok=lsSet();keepMute=false;if(!ok)throw cErr("FULL")}if(at&&docs.length)KP.cur=at;saveKP();return ch;
+}
+async function keepPush(){
+  const uid=AC.uid,ids=["set",...new Set([...Object.keys(S.months),...Object.keys(KP.p).filter(k=>k!=="set")])],jobs=[];
+  for(const id of ids){const page=keepPage(id),h=marks(page),b=KP.p[id];if(b?sameMarks(h,b.h):!Object.keys(h).length)continue;jobs.push({id,h,v:b&&b.v,d:await seal(AC.u,utf(JSON.stringify(page)),"keep:"+uid+"/"+id)})}
+  while(jobs.length){const part=[];let n=0;while(jobs.length&&part.length<40&&(!part.length||n+jobs[0].d.length<4e6)){n+=jobs[0].d.length;part.push(jobs.shift())}
+    let r;try{r=await fsCommit(part.map(j=>({update:{name:fsName("users/"+uid+"/b/"+j.id),fields:{d:sv(j.d)}},updateTransforms:[{fieldPath:"t",setToServerValue:"REQUEST_TIME"}],currentDocument:j.v?{updateTime:j.v}:{exists:false}})))}
+    catch(e){throw /^(?:FAILED_PRECONDITION|ALREADY_EXISTS|ABORTED|NOT_FOUND)$/.test(e.code)?cErr("RACE"):e}
+    if(!signedIn()||AC.uid!==uid)throw cErr("STOP");part.forEach((j,i)=>{KP.p[j.id]={v:(r.writeResults[i]||{}).updateTime||r.commitTime,h:j.h}});saveKP()}
+}
+async function keepOnce(){
+  S.settings.owner=AC.uid;
+  if(!KP||KP.uid!==AC.uid)KP={uid:AC.uid,cur:null,p:{}};
+  /* the browser emptied its storage, or a phone was wiped: that is not "everything was deleted" */
+  const had=Object.entries(KP.p).reduce((n,[k,x])=>n+(k==="set"?0:Object.keys(x.h).length),0);if(had>4&&!keepCount())KP={uid:AC.uid,cur:null,p:{}};
+  for(let i=0;;i++){const ch=await keepPull();if(ch){S.keepNew=true}try{await keepPush();break}catch(e){if(e.code!=="RACE"||i>4)throw e;KP.cur=null;for(const k in KP.p)KP.p[k].v=""}}
+  if(!AC.rk)await makeRescue().catch(()=>{});
+}
+function keepRun(){if(!keepOn())return Promise.resolve();if(keepBusy){keepAgain=true;return keepBusy}
+  return keepBusy=(async()=>{const was=keepErr;keepNews=0;S.keepNew=false;try{await keepOnce();keepErr="";keepAt=Date.now();S.settings.lastBackup=keepAt}catch(e){keepErr=e.code||"ERR"}
+    keepBusy=null;if(S.keepNew){S.keepNew=false;softRender()}else if(was!==keepErr)keepPaint();else keepPaint();if(keepAgain){keepAgain=false;if(!keepErr)return keepRun()}})()}
+function keepSoon(){if(keepMute||!CLOUD||!keepOn())return;clearTimeout(keepT);keepT=setTimeout(keepRun,1200)}
+const keepText=()=>keepErr==="NET"?t("kp.off"):keepErr==="FULL"?t("err.quota"):keepErr&&keepErr!=="STOP"?t("kp.later"):keepAt?t("kp.done",String(keepCount()),ago(keepAt)):t("kp.now");
+const keepPaint=()=>{const el=$("#keepLine");if(el)el.textContent=keepText()};
+async function keepErase(){for(;;){const r=(await fsCall("POST","/users/"+AC.uid+":runQuery",{structuredQuery:{select:{fields:[{fieldPath:"__name__"}]},from:[{collectionId:"b"}],limit:300}})).filter(x=>x.document);if(r.length)await fsCommit(r.map(x=>({delete:x.document.name})));if(r.length<300)return}}
 function cloudBoot(){
-  if(!CLOUD)return;loadAC();
-  window.addEventListener("storage",e=>{if(e.key===AC_KEY){loadAC();cloudPaint()}});
+  if(!CLOUD)return;loadAC();loadKP();keepRun();setInterval(()=>{if(!document.hidden&&navigator.onLine!==false)keepRun()},60000);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden||keepT){clearTimeout(keepT);keepRun()}});window.addEventListener("online",keepRun);
+  window.addEventListener("storage",e=>{if(e.key===AC_KEY){loadAC();cloudPaint()}if(e.key===KEEP_KEY)loadKP()});
   setInterval(()=>{if(!document.hidden&&navigator.onLine!==false)famSync()},30000);
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)famSync();else if(famC()&&signedIn()){const d=cloudDiff();if(d.put.length||d.del.length)famSync()}});
   window.addEventListener("online",()=>famSync());famSync();
@@ -3152,39 +3503,92 @@ function cloudBoot(){
 }
 /* ---- screens ---- */
 const syncText=()=>esc(syncErr==="NET"?t("ac.offline"):syncErr==="FULL"?t("err.quota"):syncErr&&syncErr!=="STOP"?t("ac.later"):syncAt?t("ac.synced",ago(syncAt)):t("ac.syncing"));
-function errText(e){const c=e&&e.code||"",m={EMAIL_EXISTS:"ac.eExists",INVALID_LOGIN_CREDENTIALS:"ac.eLogin",INVALID_PASSWORD:"ac.eLogin",EMAIL_NOT_FOUND:"ac.eLogin",INVALID_EMAIL:"ac.eMail",WEAK_PASSWORD:"ac.ePw",TOO_MANY_ATTEMPTS_TRY_LATER:"ac.eMany",RESOURCE_EXHAUSTED:"ac.eMany",QUOTA_EXCEEDED:"ac.eMany",NET:"ac.eNet",LOGIN:"ac.eAgain",CODE:"ac.eCode",CODE_OLD:"ac.eCodeOld",JOIN:"ac.eJoin",USER_DISABLED:"ac.eOff",FULL:"err.quota"};return m[c]?t(m[c]):t("ac.eOther",c||"?")}
+function errText(e){const c=e&&e.code||"",m={EMAIL_EXISTS:"ac.eExists",INVALID_LOGIN_CREDENTIALS:"ac.eLogin",INVALID_PASSWORD:"ac.eLogin",EMAIL_NOT_FOUND:"ac.eLogin",WRONG:"kp.wrong",SHORT:"ac.ePw",RESCUE:"kp.eCode",INVALID_EMAIL:"ac.eMail",WEAK_PASSWORD:"ac.ePw",TOO_MANY_ATTEMPTS_TRY_LATER:"ac.eMany",RESOURCE_EXHAUSTED:"ac.eMany",QUOTA_EXCEEDED:"ac.eMany",NET:"ac.eNet",LOGIN:"ac.eAgain",CODE:"ac.eCode",CODE_OLD:"ac.eCodeOld",JOIN:"ac.eJoin",USER_DISABLED:"ac.eOff",FULL:"err.quota"};return m[c]?t(m[c]):t("ac.eOther",c||"?")}
 /* runs a button's job once, shows what went wrong next to it */
 async function busy(btn,box,job){if(btn.disabled)return;const txt=btn.innerHTML;btn.disabled=true;btn.innerHTML=`<span class="spin sm"></span>`+txt;box.textContent="";try{await job()}catch(e){if(box.isConnected)box.textContent=errText(e)}finally{if(btn.isConnected){btn.disabled=false;btn.innerHTML=txt}}}
 const errBox='<p class="fmsg" id="acErr" role="alert"></p>';
-/* first screen of the family book, or the next step for whoever is already signed in */
+/* ---- signing in: one screen, one button. The sun comes up as the form fills in ---- */
+const dawn=n=>`<svg class="dawn" id="dawn" data-s="${n}" viewBox="0 0 390 92" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><clipPath id="dawnC"><path d="M0-80h390V80H0z"/></clipPath><g clip-path="url(#dawnC)"><circle class="sun" cx="195" cy="46" r="34"/></g><path class="hz" d="M0 80h390"/></svg>`;
+const MAILS={zh:["gmail.com","qq.com","163.com","icloud.com","outlook.com","126.com"],ja:["gmail.com","icloud.com","yahoo.co.jp","docomo.ne.jp","softbank.ne.jp","ezweb.ne.jp","au.com","outlook.jp"],en:["gmail.com","icloud.com","outlook.com","yahoo.com","hotmail.com"],vi:["gmail.com","icloud.com","yahoo.com.vn","outlook.com"]};
+const okMail=v=>/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(v);
+const apart=(a,b)=>{let row=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const n=[i];for(let j=1;j<=b.length;j++)n[j]=Math.min(row[j]+1,n[j-1]+1,row[j-1]+(a[i-1]===b[j-1]?0:1));row=n}return row[b.length]};
+/* the rest of the address, or the one that was probably meant */
+function mailHelp(v){
+  const at=v.indexOf("@"),me=at<0?v:v.slice(0,at),dom=at<0?"":v.slice(at+1).toLowerCase(),mine=MAILS[lang()],all=[...new Set([...mine,...Object.values(MAILS).flat()])];
+  if(me.length<2||/\s/.test(v)||all.includes(dom))return {list:[]};if(!dom)return {me,list:mine.slice(0,6)};
+  const go=all.filter(d=>d.startsWith(dom));if(go.length)return {me,list:go.slice(0,6)};
+  const near=dom.length>4?all.map(d=>[apart(d,dom),d]).sort((a,b)=>a[0]-b[0])[0]:null;return near&&near[0]<3?{me,list:[near[1]],typo:true}:{list:[]};
+}
 function openAcct(mode){
   if(!CLOUD){openFamSet();return}
-  if(signedIn()&&!mode){famStep();return}
-  let inn=mode?mode==="in":!!AC;const mail=AC&&AC.email||"";
-  const paint=keep=>{const r=famSheet(t("fam.t"),`<p class="sheet-sub">${esc(t(S.join?"ac.invited":"ac.intro"))}</p>
-    <div class="field"><div class="seg">${[[false,"ac.up"],[true,"ac.in"]].map(([k,n])=>`<button type="button" data-ain="${k}" aria-pressed="${inn===k}">${esc(t(n))}</button>`).join("")}</div></div>
-    <form id="acForm" novalidate><div class="field"><label for="acMail">${esc(t("ac.mail"))}</label><input class="input" id="acMail" type="email" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="120" value="${esc(keep||mail)}" placeholder="name@example.com"></div>
-    <div class="field"><label for="acPw">${esc(t("ac.pw"))}</label><div class="pwrow"><input class="input" id="acPw" type="password" autocomplete="${inn?"current-password":"new-password"}" maxlength="100"${inn?"":` placeholder="${esc(t("ac.pwPh"))}"`}><button type="button" class="ctxt" id="acEye" aria-pressed="false">${esc(t("ac.show"))}</button></div></div>
-    ${inn?`<button type="button" class="linkbtn" id="acForgot">${esc(t("ac.forgot"))}</button>`:`<p class="cnote" style="margin:0 0 14px">${esc(t("ac.priv"))}</p>`}
-    ${errBox}<div class="sheet-foot"><button class="btn primary" id="acGo">${esc(t(inn?"ac.in":"ac.up"))}</button></div></form>
-    ${fam()||S.join?"":`<button type="button" class="linkbtn acmsg" id="acMsg">${esc(t("ac.byMsg"))}</button>`}`);
-    const m=$("#acMail"),p=$("#acPw"),box=$("#acErr");if(!m.value)m.focus({preventScroll:true});
-    r.querySelectorAll("[data-ain]").forEach(x=>x.onclick=()=>{inn=x.dataset.ain==="true";paint(m.value)});
-    $("#acEye").onclick=ev=>{const on=p.type==="password";p.type=on?"text":"password";ev.currentTarget.setAttribute("aria-pressed",on);ev.currentTarget.textContent=t(on?"ac.hide":"ac.show")};
-    if($("#acMsg"))$("#acMsg").onclick=()=>openFamSet();
-    const okMail=()=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.value.trim());
-    if($("#acForgot"))$("#acForgot").onclick=ev=>{if(!okMail()){box.textContent=t("ac.eMail");m.focus();return}busy(ev.currentTarget,box,async()=>{try{await idCall("sendOobCode",{requestType:"PASSWORD_RESET",email:m.value.trim()})}catch(e){if(e.code!=="EMAIL_NOT_FOUND")throw e}box.innerHTML=`<span class="fine">${esc(t("ac.sent"))}</span>`})};
-    $("#acForm").onsubmit=ev=>{ev.preventDefault();const mv=m.value.trim();if(!okMail()){box.textContent=t("ac.eMail");m.focus();return}if(p.value.length<(inn?1:8)){box.textContent=t(inn?"ac.needPw":"ac.ePw");p.focus();return}
-      busy($("#acGo"),box,async()=>{await (inn?signIn:signUp)(mv,p.value);if(mode==="in"&&!S.join&&!AC.fid&&!fam()){$("#sheetRoot").innerHTML="";render();toast(t("ac.hello"))}else famStep()})};
-  };paint();
+  if(signedIn()){if(AC.lost)openRescue(mode);else acMix(()=>mode==="keep"?welcome("back"):famStep());return}
+  const keep=mode==="keep"&&!S.join,back=!!(AC&&AC.email);
+  const r=famSheet(t(keep?"kp.t":"fam.t"),`<p class="sheet-sub">${esc(t(keep?"kp.sub":S.join?"ac.invited":"ac.intro"))}</p>${dawn(0)}
+    <form id="acForm" novalidate><div class="field"><label for="acMail">${esc(t("ac.mail"))}</label><input class="input" id="acMail" type="email" inputmode="email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="120" value="${esc(back?AC.email:"")}" placeholder="name@example.com"></div>
+    <div class="mhelp" id="acHelp"></div>
+    <div class="field"><div class="labrow"><label for="acPw">${esc(t("ac.pw"))}</label><button type="button" class="linkbtn" id="acForgot">${esc(t("ac.forgot"))}</button></div><div class="pwrow"><input class="input" id="acPw" type="password" autocomplete="current-password" enterkeyhint="go" maxlength="100" placeholder="${esc(t("ac.pwPh"))}"><button type="button" class="ctxt" id="acEye" aria-pressed="false">${esc(t("ac.show"))}</button></div></div>
+    ${errBox}<button class="btn primary block" id="acGo">${esc(t("kp.go"))}</button></form>
+    ${keep||fam()||S.join?"":`<button type="button" class="linkbtn acmsg" id="acMsg">${esc(t("ac.byMsg"))}</button>`}`);
+  const m=$("#acMail"),p=$("#acPw"),box=$("#acErr"),help=$("#acHelp");let shown=null;
+  const feel=()=>{const v=m.value.trim(),h=mailHelp(v),key=h.list.join()+!!h.typo+!v;$("#dawn").dataset.s=(okMail(v)&&!h.typo?1:0)+(p.value.length>7?1:0);if(key===shown)return;shown=key;
+    help.innerHTML=h.list.length?h.list.map(d=>`<button type="button" data-dom="${esc(d)}">${esc(h.typo?t("kp.typo","@"+d):"@"+d)}</button>`).join(""):back?"":`<span>${esc(t("kp.first"))}</span>`;help.scrollLeft=0};
+  m.oninput=p.oninput=()=>{box.textContent="";feel()};feel();
+  /* a tap on a suggestion must not close the keyboard */
+  help.onpointerdown=ev=>{if(ev.target.closest("[data-dom]")&&ev.pointerType!=="touch")ev.preventDefault()};
+  help.onclick=ev=>{const x=ev.target.closest("[data-dom]");if(!x)return;m.value=m.value.trim().split("@")[0]+"@"+x.dataset.dom;feel();p.focus()};
+  (back?p:m).focus({preventScroll:true});
+  $("#acEye").onclick=ev=>{const on=p.type==="password";p.type=on?"text":"password";ev.currentTarget.setAttribute("aria-pressed",on);ev.currentTarget.textContent=t(on?"ac.hide":"ac.show")};
+  if($("#acMsg"))$("#acMsg").onclick=()=>openFamSet();
+  $("#acForgot").onclick=ev=>{if(!okMail(m.value.trim())){box.textContent=t("ac.eMail");m.focus();return}busy(ev.currentTarget,box,async()=>{try{await idCall("sendOobCode",{requestType:"PASSWORD_RESET",email:m.value.trim()})}catch(e){if(e.code!=="EMAIL_NOT_FOUND")throw e}box.innerHTML=`<span class="fine">${esc(t("ac.sent"))}</span>`})};
+  $("#acForm").onsubmit=ev=>{ev.preventDefault();const mv=m.value.trim().toLowerCase();if(!okMail(mv)){box.textContent=t("ac.eMail");m.focus();return}if(!p.value){p.focus();return}if(p.value.length<6){box.textContent=t("ac.ePw");p.focus();return}
+    $("#dawn").classList.add("go");busy($("#acGo"),box,async()=>{try{const how=await enter(mv,p.value);if(!r.contains(m))return;if(AC.lost)openRescue(mode);else acMix(()=>keep?welcome(how):famStep())}
+      catch(e){if($("#dawn"))$("#dawn").classList.remove("go");if(e.code==="WRONG"||e.code==="SHORT"){p.focus();p.select()}throw e}})};
+}
+/* a phone that holds somebody else's entries must not pour them into this account */
+function acMix(next){
+  const n=keepCount(),uid=AC.uid;
+  const own=()=>{S.settings.owner=uid;saveKP();saveSettings();next()};
+  /* what this person had left on this phone comes out again, with what was known about their backup */
+  const back=join=>{KP=null;let x=null;try{x=JSON.parse(localStorage.getItem(ASIDE+uid))}catch(e){}
+    if(x&&x.d){const d=cleanData(x.d);if(join)for(const mk in d.months)S.months[mk]=Object.assign({},d.months[mk],S.months[mk]);else{Object.assign(S,d);if(x.kp&&x.kp.uid===uid&&x.kp.p)KP=x.kp}syncCats()}
+    own();if(x)localStorage.removeItem(ASIDE+uid)};
+  if(mine()){own();return}if(!n){back(true);return}
+  const r=famSheet(t("kp.mixT"),`<p class="sheet-sub">${esc(t("kp.mix",String(n)))}</p>${errBox}<div class="sheet-foot stack"><button class="btn primary block" id="mixNo">${esc(t("kp.mixNo"))}</button><button class="btn block" id="mixYes">${esc(t("kp.mixYes"))}</button></div>`);
+  $("#mixYes").onclick=()=>back(true);
+  $("#mixNo").onclick=()=>{let kp=null;try{kp=JSON.parse(localStorage.getItem(KEEP_KEY))}catch(e){}
+    try{localStorage.setItem(ASIDE+S.settings.owner,JSON.stringify({d:{months:S.months,settings:S.settings,mail:S.mail},kp:kp&&kp.uid===S.settings.owner?kp:null}))}catch(e){$("#acErr").textContent=t("err.quota");return} // no room to put them aside: nothing is removed
+    const keep={lang:S.settings.lang,rates:S.settings.rates};S.months={};S.mail={seen:{},inbox:{}};S.settings=Object.assign(clone(DEFAULT_SETTINGS),keep,{localSeen:true,iosSeen:true});syncCats();back(false)};
+}
+async function welcome(how){
+  const before=keepCount();famAttach();const r=famSheet(t(how==="new"?"kp.new":"kp.back"),`${dawn(2)}<div class="wel" id="wel" role="status"><span class="spin sm"></span><p>${esc(t(how==="new"?"kp.now":"kp.look"))}</p></div><p class="foot-note">${esc(AC.email)}${how==="new"?` <button class="linkbtn" id="acUndo">${esc(t("kp.notme"))}</button>`:""}</p>${errBox}<button class="btn primary block" id="welGo">${esc(t(how==="new"?"ac.next":"kp.see"))}</button>`);
+  const out=()=>{r.innerHTML="";S.anim=true;if(how!=="new"){S.tab="list";S.pOffset=0}render();window.scrollTo(0,0)};r.querySelectorAll("[data-close]").forEach(x=>x.onclick=out);$("#welGo").onclick=out;
+  const un=$("#acUndo");if(un)un.onclick=()=>busy(un,$("#acErr"),async()=>{const mail=AC.email;if(keepBusy)await keepBusy;await keepErase();await fsCommit([{delete:fsName("users/"+AC.uid)}]);await idCall("delete",{idToken:await token()});AC=null;saveAC();KP=null;saveKP();delete S.settings.owner;saveSettings();openAcct("keep");$("#acMail").value=mail;$("#acMail").oninput();$("#acMail").focus()});
+  await keepRun();const el=$("#wel");if(!el)return;const now=keepCount(),got=now-before;
+  const say=keepErr?["",t("kp.fail")]:got>0?[got,t("kp.got")]:how==="new"?now?[now,t("kp.put")]:["",t("kp.empty")]:now?[now,t("kp.all")]:["",t("kp.empty")];
+  el.innerHTML=`${say[0]!==""?`<b class="num">${say[0].toLocaleString("en-US")}</b>`:""}<p>${esc(say[1])}</p>`;$("#dawn").classList.add("up");famSync();
+}
+/* the password was reset: the recovery code opens the backup */
+function openRescue(mode){
+  const next=()=>acMix(()=>{if(mode==="keep"&&!S.join)welcome("back");else famStep()});
+  const r=famSheet(t("kp.lost"),`<p class="sheet-sub">${esc(t("kp.lostSub"))}</p><form id="rcForm"><div class="field"><label for="rcIn">${esc(t("kp.rc"))}</label><input class="input code" id="rcIn" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="XXXX-XXXX-XXXX"></div>${errBox}<button class="btn primary block" id="rcGo">${esc(t("kp.lostGo"))}</button></form>
+    <button type="button" class="linkbtn acmsg" id="rcNo">${esc(t("kp.lostNo"))}</button><div id="rcSure" hidden><p class="foot-note">${esc(t("kp.lostWarn"))}</p><button type="button" class="btn danger block" id="rcYes">${esc(t("kp.lostYes"))}</button></div>`);
+  const box=$("#acErr");$("#rcForm").onsubmit=ev=>{ev.preventDefault();const c=codeOf($("#rcIn").value);if(!c||!AC.rk){box.textContent=t("kp.eCode");$("#rcIn").focus();return}busy($("#rcGo"),box,async()=>{await useRescue(c);next()})};
+  $("#rcNo").onclick=()=>{$("#rcNo").hidden=true;$("#rcSure").hidden=false};$("#rcYes").onclick=()=>busy($("#rcYes"),box,async()=>{await startOver();next()});
+}
+function openCode(){
+  const c=AC.rc?codeShow(AC.rc):"";const r=famSheet(t("kp.rc"),`<p class="sheet-sub">${esc(t(c?"kp.rcSub":"kp.rcNone"))}</p>${c?`<div class="invcode">${c}</div><div class="btnrow fsend"><button class="btn primary" id="rcCopy">${esc(t("fam.copy"))}</button></div>`:""}`);
+  if(c)$("#rcCopy").onclick=async ev=>toast(t(await copyText(c,ev.currentTarget)?"fam.copied":"fam.noCopy"));
 }
 /* signed in: continue with the family this account is in, or start / join one */
-function famStep(){
+function famAttach(){
+  const f=fam();if(!AC.fid||!AC.k[AC.fid]||f&&f.c&&f.c.fid===AC.fid&&f.c.uid===AC.uid)return false;
+  S.settings.fam=cleanFam(Object.assign({def:FAM_ON,name:"",me:FAM_ID.test(S.settings.famMe)?S.settings.famMe:newMe()},f&&(!f.c||f.c.uid===AC.uid)?f:{},{c:{fid:AC.fid,uid:AC.uid,cur:null},up:{},cs:{}}));saveSettings();myName();return true;
+}
+function famStep(){keepRun();
   const f=fam();
   if(AC.fid&&AC.k[AC.fid]&&!S.join){
-    if(!f||!f.c||f.c.fid!==AC.fid||f.c.uid!==AC.uid){S.settings.fam=cleanFam(Object.assign({def:FAM_ON,name:"",me:FAM_ID.test(S.settings.famMe)?S.settings.famMe:newMe()},f&&(!f.c||f.c.uid===AC.uid)?f:{},{c:{fid:AC.fid,uid:AC.uid,cur:null},up:{},cs:{}}));
-      saveSettings();S.fv="home";S.tab="list";S.pOffset=0}
-    $("#sheetRoot").innerHTML="";S.anim=true;render();window.scrollTo(0,0);toast(t("ac.hello"));myName();famSync();return}
+    if(famAttach()){S.fv="home";S.tab="list";S.pOffset=0}
+    $("#sheetRoot").innerHTML="";S.anim=true;render();window.scrollTo(0,0);toast(t("ac.hello"));famSync();return}
   if(f&&f.c&&f.c.uid!==AC.uid)S.settings.fam=null; // another person's family was on this phone
   openFamSet(null,{join:!!S.join||!!AC.fid,lost:!!AC.fid&&!AC.k[AC.fid],code:S.join||""});
 }
@@ -3206,16 +3610,17 @@ function openLeave(del){
   $("#acYes").onclick=()=>busy($("#acYes"),$("#acErr"),async()=>{
     if(del){const pw=$("#acPw").value;if(!pw){$("#acErr").textContent=t("ac.needPw");return}const j=await idCall("signInWithPassword",{email:AC.email,password:pw,returnSecureToken:true});Object.assign(AC,{tok:j.idToken,rt:j.refreshToken,exp:Date.now()+(+j.expiresIn||3600)*1000})}
     await cloudLeave();
-    if(del){await fsCommit([{delete:fsName("users/"+AC.uid)}]);await idCall("delete",{idToken:await token()});AC=null;saveAC()}
+    if(del){await keepErase();await fsCommit([{delete:fsName("users/"+AC.uid)}]);await idCall("delete",{idToken:await token()});AC=null;saveAC();KP=null;saveKP();delete S.settings.owner;saveSettings()}
     if(fam()&&fam().c){S.settings.famMe=fam().me;S.settings.fam=null}S.fv="me";saveSettings();r.innerHTML="";render();toast(t(del?"ac.deled":"ac.left"))});
 }
 function acctCard(){
-  if(!CLOUD)return "";const on=signedIn();
-  return `<section class="card"><h3>${esc(t("ac.t"))}</h3><p class="sub">${esc(on?AC.email:t("ac.setSub"))}</p>${on&&!AC.ver?`<p class="sub" id="acVer">${esc(t("ac.unver"))} <button class="linkbtn" data-act="acVerify">${esc(t("ac.resend"))}</button></p>`:""}
-    <div class="btnrow">${on?`<button class="btn sm" data-act="acOut">${esc(t("ac.out"))}</button><button class="btn sm" data-act="acDel">${esc(t("ac.del"))}</button>`:`<button class="btn sm" data-act="acIn">${esc(t("ac.upin"))}</button>`}</div></section>`;
+  if(!CLOUD)return "";if(!signedIn())return `<section class="card acct"><h3>${esc(t("kp.t"))}</h3><p class="sub">${esc(t("kp.sub"))}</p><button class="btn primary block" data-act="acIn">${esc(t("kp.login"))}</button></section>`;
+  const row=(act,k,sub)=>`<button class="srow" data-act="${act}"><span>${esc(t(k))}${sub?`<small>${esc(t(sub))}</small>`:""}</span>${chev("r","go")}</button>`;
+  return `<section class="card acct"><h3>${esc(t("ac.t"))}</h3><p class="sub">${esc(AC.email)}<br><span id="keepLine">${esc(AC.lost?t("kp.lostSub"):mine()?keepText():t("kp.wait"))}</span></p>${!AC.ver?`<p class="sub" id="acVer">${esc(t("ac.unver"))} <button class="linkbtn" data-act="acVerify">${esc(t("ac.resend"))}</button></p>`:""}
+    ${AC.lost?row("acLost","kp.lost"):!mine()?row("acIn","kp.mixT"):row("acCode","kp.rc","kp.rcRow")}${row("acOut","ac.out")}${row("acDel","ac.del")}</section>`;
 }
 const acActs={
-  acIn(){openAcct(AC?"in":undefined)},acOut(){signOut();render();toast(t("ac.outed"))},acDel(){openLeave(true)},acInvite(){openInvite()},acLeave(){openLeave(false)},
+  acIn(){openAcct("keep")},acFam(){openAcct()},acLost(){openRescue("keep")},acCode(){openCode()},kpLater(){S.settings.kpAsk=Date.now();saveSettings();render()},acOut(){signOut();render();toast(t("ac.outed"))},acDel(){openLeave(true)},acInvite(){openInvite()},acLeave(){openLeave(false)},
   acKey(){openFamSet(null,{join:true,lost:true,code:""})},acSwitch(){openAcct()},
   acGone(){AC.fid="";saveAC();S.settings.famMe=fam().me;S.settings.fam=null;syncErr="";saveSettings();render();openFamSet(null,{join:true,code:""})},
   acSync(){syncErr="";famSync();cloudPaint()},
@@ -3322,7 +3727,7 @@ function toast(msg,actLabel,act){
 document.querySelectorAll("nav.tabs [data-tab]").forEach(b=>b.onclick=()=>{const k=b.dataset.tab;S.f={q:"",cat:null,on:false};if(k==="list"&&S.tab==="list"){S.pOffset=0;S.day=null}goTab(k)});
 $("#gearBtn").onclick=()=>goTab("settings");
 $("#navAdd").onclick=()=>openSheet(null,null);
-$("#fileIn").onchange=ev=>handleFile(ev.target.files&&ev.target.files[0]);
+$("#fileIn").onchange=ev=>handleFiles(ev.target.files);
 /* backed out of the camera, or simply tapping on: the page is alive, so it was not thrown out */
 {const alive=()=>{try{localStorage.removeItem(CAM)}catch(e){}};$("#fileIn").addEventListener("cancel",alive);document.addEventListener("pointerdown",alive,true)}
 boot();
