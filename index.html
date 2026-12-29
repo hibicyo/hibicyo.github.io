@@ -108,7 +108,7 @@ button.row:active{background:var(--mist)} .row.new{animation:drop .6s var(--ease
 .row .amt{text-align:right;flex:none;line-height:1.25} .row .amt b{display:block;font:500 19px/1.25 var(--num);font-variant-numeric:tabular-nums} .row .amt span{display:block;font:500 13px/1.3 var(--num);color:var(--stone)}
 .glyph{flex:none;width:36px;height:36px;border-radius:50%;background:var(--mist);display:grid;place-items:center;font-weight:600;line-height:1} .glyph svg{width:20px;height:20px}
 .src{display:inline-block;vertical-align:-2px;margin-right:4px} .src svg{width:13px;height:13px;stroke-width:2}
-.links{margin-top:28px}
+.snap{display:flex;gap:8px;margin:14px 0 4px} .snap .btn{flex:1 1 auto;padding:0 10px;min-height:52px;white-space:nowrap} .links{margin-top:28px}
 .srow{position:relative;display:flex;align-items:center;gap:12px;width:calc(100% + 24px);margin:0 -12px;padding:10px 12px;min-height:56px;border-radius:14px;text-align:left} button.srow:active,label.srow:active{background:var(--mist)}
 .srow>.i{color:var(--blue)} .srow>span{flex:1;min-width:0} .srow small{display:block;font-size:13px;color:var(--stone);line-height:1.4} .srow em{color:var(--stone);text-align:right;max-width:58%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .srow .go{width:18px;height:18px;margin-left:-6px}
 .srow select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer} .srow:focus-within{outline:3px solid var(--blue)} .srow:focus-within:not(:has(:focus-visible)){outline:0}
@@ -235,7 +235,7 @@ nav.tabs .fab{width:64px;height:64px;border-radius:50%;background:var(--blue);co
 .toast{position:fixed;inset:auto 0 calc(env(safe-area-inset-bottom,0px) + 92px);z-index:30;width:max-content;max-width:calc(100% - 32px);margin:0 auto;background:var(--ink);color:var(--paper);border-radius:18px;padding:12px 20px;min-height:52px;display:flex;align-items:center;gap:8px;animation:up .35s var(--ease)} .toast button{min-height:44px;margin:-8px -12px -8px 0;padding:0 12px;color:var(--sun);font-weight:600;white-space:nowrap} html.lock .toast{bottom:calc(var(--kb) + env(safe-area-inset-bottom,0px) + 24px)}
 @media (prefers-color-scheme:dark){.toast button{color:#2438D6}}
 
-@media (max-width:350px){.sheet-head{gap:0} .sheet-head .kinds{margin-left:-10px;min-width:0} .sheet-head .kinds button{padding:0 9px;font-size:15px;letter-spacing:-.01em} .wrap{padding-inline:20px} .sky{width:calc(100% + 40px);margin-inline:-20px} .grid2{gap:8px} .sheet .in3{padding-inline:20px} .opts{margin:0 -20px;padding-inline:20px} .sheet-foot{margin-inline:-20px;padding-inline:20px} nav.tabs .in2{padding:0 4px} .adj{grid-template-columns:minmax(0,1fr) 60px 56px 56px;gap:6px} .adj label{font-size:13px;letter-spacing:-.02em}}
+@media (max-width:350px){.snap .btn{font-size:14px;gap:6px;padding:0 6px} .sheet-head{gap:0} .sheet-head .kinds{margin-left:-10px;min-width:0} .sheet-head .kinds button{padding:0 9px;font-size:15px;letter-spacing:-.01em} .wrap{padding-inline:20px} .sky{width:calc(100% + 40px);margin-inline:-20px} .grid2{gap:8px} .sheet .in3{padding-inline:20px} .opts{margin:0 -20px;padding-inline:20px} .sheet-foot{margin-inline:-20px;padding-inline:20px} nav.tabs .in2{padding:0 4px} .adj{grid-template-columns:minmax(0,1fr) 60px 56px 56px;gap:6px} .adj label{font-size:13px;letter-spacing:-.02em}}
 @media (max-height:720px){.pad button{height:48px}.cats button{min-height:66px;gap:3px;padding-top:5px}.pane{min-height:136px}.amtbox,.amtbox input{height:64px;line-height:64px}.amtbox{font-size:min(60px,calc((var(--cw) - 90px)/var(--n,1)))}}
 @media (max-height:660px){.sheet .in3{padding-top:4px}.pad{gap:6px;margin-top:6px}.pad button{height:44px}.cats button{min-height:58px;gap:2px;padding-top:3px}.cats .glyph{width:30px;height:30px}.pane{min-height:120px}.amtbox,.amtbox input{height:52px;line-height:52px}.amtbox{font-size:min(50px,calc((var(--cw) - 90px)/var(--n,1)))}.opts{padding-block:4px 8px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
@@ -282,7 +282,7 @@ const I18N = {
  "tab.list":["账本","帳簿","Ledger"],
  "tab.stats":["分析","分析","Insights"],
  "tab.fx":["汇款","送金","Remit"],
- "act.scan":["拍小票","撮影","Scan"],
+ "act.scan":["小票或截屏","画像から記録","From a photo"],
  "act.add":["记一笔","手入力","Add"],
  "prev":["上个月","前の月","Previous month"],
  "next":["下个月","次の月","Next month"],
@@ -326,17 +326,17 @@ const I18N = {
  "ed.fxRate":["你的汇率 {0} · {1}","実勢 {0}・{1}","Your rate {0} · {1}"],
  "ed.loss":["损耗约 {0}","コスト約 {0}","about {0} lost"],
  "ed.gain":["比参考多换 {0}","参考より {0} お得","{0} better than market"],
- "ed.scanned":["已从小票读取，核对金额后点分类","読み取りました。金額を確認してカテゴリを押してください","Read from the receipt. Check the amount, then tap a category"],
+ "ed.scanned":["已从图片读取，核对金额后点分类","読み取りました。金額を確認してカテゴリを押してください","Read from your picture. Check the amount, then tap a category"],
  "ed.scannedLow":["没读到合计金额，请手动填写","合計金額を読み取れませんでした","Couldn't find the total. Please type it in."],
  "saved":["已记下","記録しました","Saved"],
  "updated":["已更新","更新しました","Updated"],
  "deleted":["已删除","削除しました","Deleted"],
- "scan.reading":["正在读取小票","レシートを読み取り中","Reading your receipt"],
+ "scan.reading":["正在读取图片","画像を読み取り中","Reading your picture"],
  "scan.wait":["照片只在手机上识别，不会上传。第一次要下载约 5MB 的识别数据。","写真は端末内で読み取り、アップロードしません。初回のみ約5MBをダウンロードします。","Read on your device, never uploaded. The first time downloads about 5 MB."],
  "scan.stop":["停止","中止","Stop"],
  "scan.saved":["已记下 {0} {1}","記録しました {0} {1}","Saved {0} {1}"],
  "undo":["撤销","取り消す","Undo"],
- "scan.fail":["没能识别这张小票，请重拍或手动记录","読み取れませんでした。撮り直すか手入力してください","Couldn't read that receipt. Try again or add it by hand."],
+ "scan.fail":["没能识别这张图，请换一张或手动记录","読み取れませんでした。別の画像にするか、手入力してください","Couldn't read that picture. Try another or add it by hand."],
  "st.cat":["支出构成","支出の内訳","Where it went"],
  "st.pay":["支付方式","支払い方法","By payment method"],
  "st.paySub":["信用卡下个月才扣款，记得留够余额","クレカは翌月引き落とし。残高に注意","Card charges hit next month — keep money aside"],
@@ -379,7 +379,7 @@ const I18N = {
  "h.over":["本月已超支","今月の予算オーバー","Over budget this month"],
  "h.balance":["结余","収支","Balance"],
  "intro.t":["这样用","使い方","How it works"],
- "intro.s1":["拍小票，自动识别","レシートを撮って読み取り","Snap a receipt"],
+ "intro.s1":["拍小票或选付款截屏，自动识别","レシートや支払い画面を読み取り","Snap a receipt or pick a payment screenshot"],
  "intro.d1":["金额、日期、店名、分类自动填好，你核对一下就行。","金額・日付・店名・カテゴリを自動入力。確認するだけ。","Total, date, shop and category are filled in for you to check."],
  "intro.s2":["{0} 混着记","{0} をそのまま記録","Mix {0}"],
  "intro.d2":["按记账时的汇率自动换算，之后汇率变了，旧账也不变。","記録したときのレートで換算します。あとでレートが変わっても過去の記録は変わりません。","Converted at the rate when you log it. Old entries never shift."],
@@ -562,7 +562,8 @@ const I18N = {
  "bk.later":["以后","あとで","Later"],
  "bk.none":["还没有备份过","まだバックアップがありません","Not backed up yet"],
  "bk.last":["上次备份：{0}","前回：{0}","Last backup: {0}"],
- "scan.unsure":["金额不太确定，请对照小票改一下","金額に自信がありません。レシートと見比べてください","Not sure about the total. Please check it against the receipt"],
+ "scan.many":["这张图里有好几笔。请填要记的那一笔；一次记很多笔，用「导入账单」更快。","複数の支払いが写っています。記録する1件を入力してください。まとめて記録するなら「明細を取り込む」が便利です。","There are several payments in this picture. Type in the one to record. For many at once, use “Import”."],
+ "scan.unsure":["金额不太确定，请对照图片改一下","金額に自信がありません。画像と見比べてください","Not sure about the total. Please check it against the picture"],
  "set.baseDone":["每月预算已按现在的汇率换算成 {0}","月の予算を現在のレートで {0} に換算しました","Monthly budget converted to {0} at the current rate"],
  "est.refWise":["参考费率，按 Wise 官网 2025年12月的例子估算","参考値（Wise公式サイト2025年12月の例から概算）","Reference, estimated from Wise's Dec 2025 example"],
  "cal.t":["每天花了多少","毎日の支出","What you spent each day"],
@@ -752,7 +753,7 @@ const I18N = {
 const VI = {
  "app.name":"Sổ Hằng Ngày",
  "tab.list":"Sổ","tab.stats":"Phân tích","tab.fx":"Gửi tiền","tab.plan":"Kế hoạch",
- "act.scan":"Hóa đơn","act.add":"Ghi",
+ "act.scan":"Từ ảnh chụp","act.add":"Ghi",
  "prev":"Tháng trước","next":"Tháng sau",
  "spent":"Đã chi tháng này","budget":"Ngân sách {0} · đã dùng {1}%",
  "byCur":"Chi tiêu theo loại tiền","byCurSub":"số tiền gốc",
@@ -765,10 +766,10 @@ const VI = {
  "ed.note":"Ghi chú","ed.notePh":"VD: bữa trưa","ed.shop":"Cửa hàng","ed.shopPh":"VD: Matsuya","ed.del":"Xóa","ed.needAmt":"Nhập số tiền lớn hơn 0",
  "ed.out":"Bạn gửi","ed.in":"Người nhận được","ed.needIn":"Nhập số tiền người nhận được","ed.via":"Kênh gửi","ed.fxNotePh":"VD: gửi bố mẹ",
  "ed.fxRate":"Tỷ giá của bạn {0} · {1}","ed.loss":"mất khoảng {0}","ed.gain":"lợi hơn thị trường {0}",
- "ed.scanned":"Đã đọc từ hóa đơn. Kiểm tra số tiền rồi chạm một mục","ed.scannedLow":"Không thấy tổng tiền. Bạn nhập tay nhé",
+ "ed.scanned":"Đã đọc từ ảnh. Kiểm tra số tiền rồi chạm một mục","ed.scannedLow":"Không thấy tổng tiền. Bạn nhập tay nhé",
  "saved":"Đã ghi","updated":"Đã cập nhật","deleted":"Đã xóa",
- "scan.reading":"Đang đọc hóa đơn","scan.wait":"Ảnh chỉ được đọc trên máy bạn, không tải lên mạng. Lần đầu cần tải khoảng 5 MB.","scan.stop":"Dừng","scan.saved":"Đã ghi {0} {1}","undo":"Hoàn tác",
- "scan.fail":"Không đọc được hóa đơn này. Chụp lại hoặc nhập tay nhé",
+ "scan.reading":"Đang đọc ảnh","scan.wait":"Ảnh chỉ được đọc trên máy bạn, không tải lên mạng. Lần đầu cần tải khoảng 5 MB.","scan.stop":"Dừng","scan.saved":"Đã ghi {0} {1}","undo":"Hoàn tác",
+ "scan.fail":"Không đọc được ảnh này. Hãy thử ảnh khác hoặc nhập tay",
  "st.cat":"Tiền đi đâu","st.pay":"Theo cách trả","st.paySub":"Tiền quẹt thẻ sẽ trừ vào tháng sau, nhớ để dành","st.empty":"Tháng này chưa chi gì","unset":"Chưa chọn",
  "fx.sub":"Ghi số yên bạn gửi và số tiền người nhà nhận, app sẽ tính tỷ giá thật và chi phí. Tiền gửi không tính vào chi tiêu.",
  "fx.new":"Ghi một lần gửi","fx.empty":"Chưa có lần gửi nào","fx.year":"Đã gửi trong {0}","fx.got":"Tổng nhận được","fx.avg":"Tỷ giá thật trung bình (gồm phí)","fx.cost":"mất thêm {0}","fx.save":"lợi {0}",
@@ -780,7 +781,7 @@ const VI = {
  "set.period":"Ngân sách mỗi tháng","set.none":"Chưa đặt","set.saved":"Đã lưu","set.badRate":"Tỷ giá phải là số lớn hơn 0","set.export":"Xuất CSV",
  "err.quota":"Chưa lưu được: bộ nhớ trình duyệt đã đầy hoặc bị chặn. Hãy xuất bản sao lưu trước.",
  "h.today":"Hôm nay còn được chi","h.over":"Tháng này đã vượt ngân sách","h.balance":"Còn lại",
- "intro.t":"Cách dùng","intro.s1":"Chụp hóa đơn, tự nhận diện","intro.d1":"Số tiền, ngày, cửa hàng và danh mục được điền sẵn, bạn chỉ cần kiểm tra.",
+ "intro.t":"Cách dùng","intro.s1":"Chụp hóa đơn hoặc chọn ảnh màn hình thanh toán","intro.d1":"Số tiền, ngày, cửa hàng và danh mục được điền sẵn, bạn chỉ cần kiểm tra.",
  "intro.s2":"Ghi lẫn {0}","intro.d2":"Quy đổi theo tỷ giá lúc ghi. Sau này tỷ giá đổi, khoản cũ vẫn giữ nguyên.",
  "intro.s3":"Khoản cố định tự ghi","intro.d3":"Tiền nhà, điện thoại, thuê bao: đặt một lần ở Kế hoạch là xong.",
  "est.sub":"Kênh nào bạn đã ghi số tiền thật thì tính theo kết quả của bạn. Còn lại là phí tham khảo, có thể thay đổi nên không xếp hạng. Trước khi gửi hãy xem số tiền thật trong app.",
@@ -819,7 +820,7 @@ const VI = {
  "fx.sumT":"Tỷ giá thật của bạn năm nay","fx.vsDay":"So với tỷ giá thị trường lúc ghi","fx.chSub2":"Mỗi kênh thực sự làm bạn mất thêm bao nhiêu phần trăm. Càng thấp càng lợi","fx.est":"Số nhận là ước tính, nhớ sửa lại","est.mkt2":"Tỷ giá thị trường {0}, chưa trừ phí","est.line":"Chi phí khoảng {0}, {1}","est.real":"Theo {0} lần gửi thật của bạn","est.ref":"Phí tham khảo","est.refWise":"Phí tham khảo, tính theo ví dụ tháng 12/2025 của Wise",
  "ios.t":"Thêm vào màn hình chính trước khi ghi","ios.d":"Trên iPhone, dữ liệu của Safari và của biểu tượng ngoài màn hình là riêng, và Safari có thể xóa dữ liệu của trang bạn không mở trong một tuần. Bấm Chia sẻ → Thêm vào MH chính, sau đó luôn mở từ biểu tượng.","ios.d2":"Trong Safari đã có {0} khoản, nhưng biểu tượng ngoài màn hình dùng dữ liệu riêng. Hãy xuất bản sao lưu trong Cài đặt, thêm vào màn hình chính, mở từ biểu tượng rồi khôi phục.",
  "bk.never":"Chưa sao lưu lần nào. Đổi máy hoặc xóa dữ liệu trình duyệt sẽ mất ghi chép.","bk.remind":"Lần sao lưu gần nhất là {0} ngày trước.","bk.do":"Sao lưu","bk.later":"Để sau","bk.none":"Chưa sao lưu lần nào","bk.last":"Sao lưu gần nhất: {0}",
- "scan.unsure":"Chưa chắc về tổng tiền, hãy so lại với hóa đơn","set.baseDone":"Ngân sách tháng đã đổi sang {0} theo tỷ giá hiện tại",
+ "scan.many":"Ảnh này có nhiều khoản. Hãy nhập khoản cần ghi. Muốn ghi nhiều khoản cùng lúc, dùng “Sao kê”.","scan.unsure":"Chưa chắc về số tiền, hãy so lại với ảnh","set.baseDone":"Ngân sách tháng đã đổi sang {0} theo tỷ giá hiện tại",
  "cal.t":"Chi mỗi ngày","cal.zero":"Không chi gì","cal.due":"Sắp trừ",
  "cat.edit":"Sửa danh mục","cat.t":"Sửa danh mục","cat.new":"Danh mục mới","cat.one":"Sửa danh mục","cat.ideas":"Bấm để thêm","cat.sub":"Bấm vào tên để sửa. Giữ dấu gạch bên phải và kéo để sắp xếp.","cat.hide":"Ẩn","cat.show":"Hiện","cat.hidden":"Đã ẩn","cat.hiddenSub":"Không hiện khi ghi, khoản cũ vẫn giữ nguyên","cat.move":"Sắp xếp: {0}","cat.name":"Tên","cat.namePh":"VD: thú cưng","cat.glyph":"Biểu tượng (một chữ hoặc emoji, có thể bỏ trống)","cat.need":"Hãy nhập tên","cat.dup":"Đã có “{0}” rồi","cat.added":"Đã thêm “{0}”","cat.reset":"Về như cũ","cat.done":"Xong","cat.gone":"Đã xóa “{0}”","cat.delAsk":"Có {0} khoản đang dùng danh mục này. Khi xóa, chúng sẽ chuyển sang “{1}”.","cat.delGo":"Xóa","cat.med":"Khấu trừ y tế tính theo danh mục này, nên chỉ ghi chi phí y tế ở đây.",
  "fam.t":"Ghi sổ cùng gia đình","fam.linkSub":"Mỗi người ghi riêng, xem chung một chỗ","fam.intro":"Mỗi người ghi trên điện thoại của mình. Gửi các khoản “Gia đình” qua LINE, Zalo…; người kia dán vào là gộp lại, thấy tổng đã chi và ai trả bao nhiêu.",
@@ -1321,8 +1322,9 @@ function viewList(p){
   const b=S.settings.base,bud=S.settings.budget||0,cur=S.pOffset===0,list=allEntries().filter(e=>inPeriod(e,p)),tt=totals(list),bal=tt.inc-tt.exp,pend=cur?pendingFixed():[],D=daySums(p,list,pend);
   const sums=`<div class="sums">${cur&&bud?kv(t("set.period"),fmt(bud,b),"budget"):""}${pend.length?kv(t("watch.fixed"),fmt(sumBase(pend),b),"goPlan"):""}${kv(t("kind.inc"),fmt(tt.inc,b))}${kv(t("h.balance"),fmt(bal,b))}</div>`;
   const A=famSeg()+nowHTML(p,list,tt,D)+skyHTML()+monthHTML(p,D,cur?`${esc(t("home.spent",plainMonth(p)))} <b>${esc(fmt(tt.exp,b))}</b>`:esc(t("cal.t")),sums);S.sky=D.sky;
-  const more=`<div class="links">${linkRow("card","pasteOpen",t("imp.row"))}${fam()?"":linkRow("home","famSet",t("fam.t"),t(CLOUD?"ac.linkSub":"fam.linkSub"))}</div>`;
-  let B=`<div id="notices">${noticesHTML()}</div>${cur?inboxCard():""}`;
+  const acts=cur?`<div class="snap"><button class="btn" data-act="scan">${svg("camera")}${esc(t("act.scan"))}</button><button class="btn" data-act="pasteOpen">${svg("card")}${esc(t("imp.t"))}</button></div>`:"";
+  const more=`<div class="links">${cur?"":linkRow("card","pasteOpen",t("imp.row"))}${fam()?"":linkRow("home","famSet",t("fam.t"),t(CLOUD?"ac.linkSub":"fam.linkSub"))}</div>`;
+  let B=`${acts}<div id="notices">${noticesHTML()}</div>${cur?inboxCard():""}`;
   if(!allEntries().length)B+=`<h2 class="sec">${esc(t("intro.t"))}</h2><ol class="steps">${[1,2,3].map(i=>`<li><span class="n">${i}</span><div>${esc(t("intro.s"+i,myCurs().map(c=>FLAG_TXT[c]).join(lat()?" · ":"・")))}<small>${esc(t("intro.d"+i))}</small></div></li>`).join("")}</ol><div class="btnrow"><button class="btn" data-act="loadDemo">${esc(t("sample.load"))}</button></div>`;
   else B+=`<div id="txList">${S.day?pickedDay(list,D):list.length?txHTML(p):`<div class="empty"><p class="t">${esc(t("empty.t"))}</p><p>${esc(t("empty.b"))}</p></div>`}</div>`;
   return cols(A,B+more);
@@ -1582,7 +1584,7 @@ const actions={
 };
 
 /* ================= boot (data lives in this browser) ================= */
-const APP_VER="3.2";
+const APP_VER="3.3";
 function loadStore(){
   const raw=localStorage.getItem(LS_KEY);if(!raw)return;
   let j=null;try{j=JSON.parse(raw);const d=cleanData(j);S.months=d.months;S.settings=d.settings;S.mail=d.mail;syncCats();lsStamp=raw}
@@ -2024,9 +2026,9 @@ const RC={
   compact:s=>String(s).toUpperCase().replace(/[\s\-ー・\u3000\t]/g,""),
   noise:[/(令和|R)?\s*\d{1,4}\s*[\/\-.年]\s*\d{1,2}\s*[\/\-.月]\s*\d{1,2}\s*日?/g,/\d{1,2}\s*[:時]\s*\d{2}(\s*[:分]\s*\d{2})?/g,/\d{2,4}-\d{2,4}-\d{3,4}/g,/T\d{13}/g,
     /\d+\s*(点|個|品|件|コ)/g,/[xX×]\s*\d+/g,/\d+(\.\d+)?\s*%/g,/(NO\.?|No\.?|#|レジ|責|担当)\s*\d+/g],
-  amounts(line){let s=line;RC.noise.forEach(re=>s=s.replace(re," "));const out=[];const re=/(?<![\d.,])([¥$])?\s*(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d{1,2}))?(?![\d,])\s*(円|元)?/g;let m;
+  amounts(line){let s=line.replace(/(?<![\d.,])(\d{1,3})\.(\d{3})(?![\d.])/g,"$1,$2");RC.noise.forEach(re=>s=s.replace(re," "));const out=[];const re=/(?<![\d.,])([¥$])?\s*(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d{1,2}))?(?![\d,])\s*(円|元)?/g;let m;
     while((m=re.exec(s))){const v=parseFloat(m[2].replace(/,/g,"")+(m[3]?"."+m[3]:""));if(v>0)out.push({v,marked:!!(m[1]||m[4])})}return out},
-  strong:["税込合計","お買上合計","お買上げ合計","お買い上げ合計","お買上計","お買上げ計","お買い上げ計","ご請求額","ご請求金額","お支払金額","お支払い金額","お支払合計","合計金額","総合計","合計","総計","お会計","GRANDTOTAL","AMOUNTDUE","TOTAL","合计","总计","应付","实付","实收金额"],
+  strong:["税込合計","お買上合計","お買上げ合計","お買い上げ合計","お買上計","お買上げ計","お買い上げ計","請求額","請求金額","利用金額","決済金額","支払い金額","支払金額","お支払金額","お支払い金額","お支払合計","合計金額","総合計","合計","総計","お会計","GRANDTOTAL","AMOUNTDUE","TOTAL","合计","总计","应付","实付","实收金额"],
   weak:["小計","小计","SUBTOTAL"],
   not:["お預り","お預かり","預り","預かり","お釣","釣銭","おつり","現金","CHANGE","CASH","TENDER","対象","ポイント","点数","値引","割引","クーポン","找零","现金","收款","TIP"],
   tax:["内消費税","消費税","税額","TAX"],
@@ -2058,7 +2060,7 @@ const RC={
   parse(text){
     const lines=String(text||"").split(/\n/).map(RC.normalize).map(l=>l.replace(/([\u3040-\u30FF\u3400-\u9FFF々])\s+(?=[\u3040-\u30FF\u3400-\u9FFF々])/g,"$1").replace(/\s{2,}/g," ").trim()).filter(Boolean);
     const tot=RC.findTotal(lines),head=lines.slice(0,8).join(" "),merchant=RC.merchant(lines);
-    return {total:tot?tot.v:null,sure:!!tot&&totalBacked(lines,tot.v),cur:RC.currency(lines),date:RC.date(lines)||ymd(new Date()),cat:guessCat(merchant)||guessCat(head)||fuzzyCat(lines.slice(0,3).join(""))||guessCat(lines.join(" "))||"other",merchant};
+    return {total:tot?tot.v:null,named:!!tot&&tot.conf>.8,sure:!!tot&&totalBacked(lines,tot.v),cur:RC.currency(lines),date:RC.date(lines)||ymd(new Date()),cat:guessCat(merchant)||guessCat(head)||fuzzyCat(lines.slice(0,3).join(""))||guessCat(lines.join(" "))||"other",merchant};
   }
 };
 /* A misread digit often still looks like a price. Trust a total only when another line backs it up. */
@@ -2084,6 +2086,63 @@ async function readReceipt(img,stopped){
   if(a.total&&a.total===b.total)return Object.assign(a,{sure:true});
   return a.total?a:Object.assign(b,{merchant:a.merchant||b.merchant});
 }
+/* ---- payment screenshots. A screenshot is flat and noise-free, unlike a photo of paper; its amount is often one very large number,
+   which the reader skips at full size, so a smaller copy is read a second time for scattered text ---- */
+function isShot(img){
+  const w=Math.min(1000,img.naturalWidth),h=Math.min(1600,img.naturalHeight),c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d",{willReadFrequently:true});
+  x.drawImage(img,(w-img.naturalWidth)/2,(h-img.naturalHeight)/2);const d=x.getImageData(0,0,w,h).data;let n=0,same=0;
+  for(let yy=0;yy<h;yy+=3)for(let xx=0;xx<w-1;xx+=5){const i=(yy*w+xx)*4;n++;if(d[i+1]===d[i+5]&&d[i]===d[i+4])same++}return same/n>.93;
+}
+const shrink=(img,width)=>{const k=Math.min(1,width/img.naturalWidth),c=document.createElement("canvas");c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);const x=c.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(img,0,0,c.width,c.height);return c};
+const joinCJK=l=>RC.normalize(l).replace(/\\(?=\s?\d)/g,"¥").replace(/([\u3040-\u30FF\u3400-\u9FFF々])\s+(?=[\u3040-\u30FF\u3400-\u9FFF々])/g,"$1").replace(/\s{2,}/g," ").trim();
+/* the one very large number on the screen */
+function bigNumber(lines){
+  const hs=lines.map(l=>l.h).sort((a,b)=>a-b),mid=hs[hs.length>>1]||0;let best=null;
+  for(const l of lines){const s=l.s.replace(/(\d)\s+(?=[\d,.])/g,"$1");const m=s.match(/^[-+]?\s*[¥$]?\s*(\d{1,3}(?:[,.]\d{3})+|\d+)(?:\.(\d{1,2}))?(?!\d)\s*([^\d:%\/]{0,4})$/);if(!m||l.h<mid*1.35)continue;
+    const v=parseFloat(m[1].replace(/[,.]/g,"")+(m[2]?"."+m[2]:""));if(v>0&&v<1e10&&(!best||l.h>best.h))best={v,h:l.h,conf:l.c}}
+  return best;
+}
+const SHOT_TITLE=/^(?:お?支払い?(?:が|を)?完了.*|取引(?:詳細|履歴)|ご?利用明細|決済完了|注文内容|支付成功|交易成功|付款成功|账单(?:详情)?|完了|詳細)$/;
+const SHOT_SHOP=/^(?:[ごこ]?利用先|お?支払い?先|加盟店名?|店舗名?|店名|利用店名?)[\s:_.。、]*([^\d\s_].{1,38})$/,SHOT_GOODS=/^(?:商户全称|收款方|商品(?:说明)?)[\s:_.。、]*(?!の|[小合]計|代金|金額)([^\d\s_¥]{2,38})$/;
+const SHOT_LABEL=/^(?:当前|支付|付款|交易|创建|订单|商品|商户|收款|账单|转账|取引|注文|配送|ご?利用(?:日|金額|明)|お?支払|ポイント|チャージ|クレジット|残高|日時)/;
+function shotDate(lines){
+  const d=RC.date(lines);if(d)return d;const now=new Date(),ok=(y,m,x)=>{const k=new Date(y,m-1,x,12);return m>=1&&m<=12&&k.getDate()===x&&k-now<864e5&&now-k<11e10?ymd(k):null};
+  for(const l of lines){let m=l.match(/(?<!\d)(20\d{2})[\/7](\d{2})[\/7](\d{2})(?!\d)/);if(m){const r=ok(+m[1],+m[2],+m[3]);if(r)return r} // a slash read as 7
+    m=l.match(/(?<![\d年]\s?)(\d{1,2})\s*月\s*(\d{1,2})\s*日/);if(m){const y=now.getFullYear(),r=ok(y,+m[1],+m[2])||ok(y-1,+m[1],+m[2]);if(r)return r}}
+  return null;
+}
+/* pieces that stand at the same height belong to one row, whatever order the reader found them in */
+function rowsOf(ps){
+  const rows=[];ps.slice().sort((a,b)=>a.y-b.y).forEach(p=>{const r=rows.find(r=>Math.min(r.y1,p.y1)-Math.max(r.y,p.y)>.55*Math.min(r.y1-r.y,p.h));
+    if(r)r.p.push(p);else rows.push({y:p.y,y1:p.y1,p:[p]})});
+  return rows.map(r=>r.p.sort((a,b)=>a.x-b.x).map(p=>p.s).join(" "));
+}
+async function readShot(img,stopped){
+  const w=await getWorker(),read=async(src,mode)=>{if(stopped())return null;await w.setParameters({tessedit_pageseg_mode:mode});const r=await w.recognize(src),bar=src.height>src.width*1.6?src.height*.045:0;
+    return ((r.data||{}).lines||[]).map(l=>({s:joinCJK(l.text),x:l.bbox.x0,y:l.bbox.y0,y1:l.bbox.y1,h:l.bbox.y1-l.bbox.y0,c:l.confidence})).filter(l=>l.s&&l.y1>bar)}; // without the clock and battery at the top
+  const full=shrink(img,1290);
+  try{
+    const A=await read(full,"3"),B=A&&await read(shrink(img,470),"11");if(!B)return null;
+    let L=rowsOf(A);const L2=rowsOf(B),all=L.concat(L2),tx=all.join("\n"),big=bigNumber(B),named=x=>{const r=RC.findTotal(x);return r&&r.conf>.8?r.v:null};
+    const same=(a,b)=>a!=null&&b!=null&&Math.abs(a-b)<.005,n1=named(L),n2=named(L2),n=n1||n2;
+    /* no named total and no large number: only a single price on the screen is safe to take, a list of payments is not */
+    const prices=x=>[...new Set(x.filter(l=>!RC.excluded(RC.compact(l))).flatMap(l=>RC.amounts(l)).filter(a=>a.marked).map(a=>a.v))],p1=prices(L);
+    const total=n||(big?big.v:p1.length===1?p1[0]:null);let sure=same(n1,n2)||!!n&&!!big&&same(n,big.v)||!!total&&totalBacked(L,total)||p1.length>2&&same(p1.filter(v=>!same(v,total)).reduce((a,v)=>a+v,0),total);
+    if(!sure&&big&&same(total,big.v)){if(big.conf>=85)sure=true;else{const C=await read(shrink(img,300),"11"),b2=C&&bigNumber(C);sure=!!b2&&same(b2.v,big.v)}}
+    let cur=/₫|VND|\d\s?đ/i.test(tx)?"VND":/支付|交易|付款|人民币/.test(tx)&&!/[円¥]\s*\d|\d\s*円|JPY/.test(tx)?"CNY":RC.currency(all);
+    if(cur==="JPY"&&total&&total%1)cur=/\$/.test(tx)?"USD":"CNY";
+    const date=shotDate(all)||ymd(new Date());
+    if(cur==="CNY"&&!stopped())try{ // Chinese screens: read the words again with the Chinese set, so the shop and the category come out right
+      await w.reinitialize(["chi_sim","eng"]);const Z=await read(full,"3");if(Z&&Z.length)L=rowsOf(Z)}catch(e){}finally{await w.reinitialize(["jpn","eng"]).catch(()=>{tessWorker=tessLoading=null})}
+    const pick=re=>{const m=L.map(l=>l.match(re)).find(Boolean);return m?m[1].trim():""},goods=pick(SHOT_GOODS),many=!total&&p1.length>1,head=L.filter(l=>!SHOT_TITLE.test(l.replace(/\s/g,""))&&!SHOT_LABEL.test(l)).slice(0,3),merchant=many?"":(pick(SHOT_SHOP)||RC.merchant(head)||goods).trim();
+    return {total,sure,many,cur,date,cat:many?"other":guessCat(merchant)||guessCat(goods)||fuzzyCat(merchant)||guessCat(L.join(" "))||"other",merchant};
+  }finally{await w.setParameters({tessedit_pageseg_mode:"6"}).catch(()=>{})}
+}
+async function readPicture(img,stopped){
+  if(!isShot(img))return readReceipt(img,stopped);
+  const a=await readShot(img,stopped);if(!a||a.total)return a;
+  const b=await readReceipt(img,stopped);return b&&b.sure&&b.named?Object.assign(a,{total:b.total,sure:true,many:false}):a;
+}
 async function handleFile(file){
   if(!file)return;
   const url=URL.createObjectURL(file),img=new Image();
@@ -2093,7 +2152,7 @@ async function handleFile(file){
   const ctl=scanCtl={abort(){this.stopped=true;showBusy(false)}};showBusy(true);
   ocrProgress=(status,p)=>{const el=$("#ocrPct");if(el)el.textContent=(/recogniz/.test(status)?t("scan.reading2"):t("scan.loading"))+" "+Math.round(p*100)+"%"};
   let d=null,failed=false;
-  try{d=await readReceipt(img,()=>ctl.stopped)}catch(e){failed=true}
+  try{d=await readPicture(img,()=>ctl.stopped)}catch(e){failed=true}
   ocrProgress=null;URL.revokeObjectURL(url);if(ctl.stopped)return;showBusy(false);
   if(failed)toast(t("scan.netfail"));
   openSheet(null,{thumb,draft:d});
@@ -2162,7 +2221,7 @@ function openSheet(existing,scan,startType,opts){
   const grp=v=>typeof v==="number"?v.toLocaleString("en-US",{maximumFractionDigits:2}):v;
   const val=(id,v)=>{const x=$("#"+id);return x?x.value:v};
   const head=()=>`<div class="kinds">${["exp","inc","fx"].map(k=>`<button data-type="${k}" aria-pressed="${st.type===k}">${esc(t("kind."+k))}</button>`).join("")}</div>`;
-  const scanned=()=>scan?`<div class="scanned">${scan.thumb?`<img src="${scan.thumb}" alt="">`:""}<div>${d&&d.total&&!d.sure?`<b>${esc(t("scan.unsure"))}</b>`:esc(d&&d.total?t("ed.scanned"):t("ed.scannedLow"))}</div></div>`:"";
+  const scanned=()=>scan?`<div class="scanned">${scan.thumb?`<img src="${scan.thumb}" alt="">`:""}<div>${d&&d.total&&!d.sure?`<b>${esc(t("scan.unsure"))}</b>`:esc(t(d&&d.total?"ed.scanned":d&&d.many?"scan.many":"ed.scannedLow"))}</div></div>`:"";
   function body(){
     const kind=kindOf();
     if(st.type!=="fx"&&(!catMap[st.cat]||catMap[st.cat][5]!==kind))st.cat=firstCat(kind);
