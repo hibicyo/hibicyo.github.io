@@ -1,7 +1,7 @@
 /* Offline support. The page itself is always asked from the network first, so a new version shows up on the next open;
    the cache is only a fallback. Bump C when the file list changes. */
-const C = "hibi-v2", X = "hibi-ext-v2";
-const SHELL = ["./", "manifest.webmanifest", "icon-192.png", "apple-touch-icon.png", "fonts/barlow-sc-600.woff2", "fonts/barlow-sc-700.woff2"];
+const C = "hibi-v3", X = "hibi-ext-v2";
+const SHELL = ["./", "manifest.webmanifest", "icon-192.png", "apple-touch-icon.png", "fonts/barlow-semi-500.woff2", "fonts/barlow-semi-600.woff2"];
 const keep = (name, req, res) => { if (res.ok) { const copy = res.clone(); caches.open(name).then(c => c.put(req, copy)); } return res; };
 self.addEventListener("install", e => e.waitUntil(caches.open(C).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C && k !== X).map(k => caches.delete(k)))).then(() => self.clients.claim())));
