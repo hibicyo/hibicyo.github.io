@@ -8,13 +8,13 @@
 <meta name="theme-color" content="#0C0F22" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="日々账本">
+<meta name="apple-mobile-web-app-title" content="日日账本">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/barlow-semi-500.woff2" as="font" type="font/woff2" crossorigin>
-<title>日々账本</title>
+<title>日日账本</title>
 <style>
 /* 日 is the sun: its height is the money left today. Five type sizes: 80 / 28 / 19 / 16 / 13.
    Blue = can be tapped, yellow = today, red = overspent or destructive, everything else is ink. */
@@ -23,12 +23,14 @@
 :root{
   --paper:#FFFFFF; --ink:#12163A; --stone:#5F6687; --mist:#F0F2F8; --mist2:#E2E6F1; --blue:#2438D6; --on:#FFFFFF; --sun:#FFD21F; --sun-ink:#12163A; --red:#C4281C;
   --f2:#7F87A8; --f3:#B3B9D0; --f4:#D5D9E8; --bar:#C3C8DB;
+  /* one soft colour per category, and its shade */
+  --c-food:#FFD9D4;--s-food:#F0A79F; --c-mart:#FFEDB8;--s-mart:#EBC45C; --c-rent:#D6E0FF;--s-rent:#A3B9F5; --c-util:#CDEFF1;--s-util:#8ECFD6; --c-trans:#CDE9FF;--s-trans:#92C7F0; --c-phone:#E4DCFF;--s-phone:#B7A5F0; --c-daily:#CFF1DD;--s-daily:#8FD0AC; --c-cloth:#FFDBEA;--s-cloth:#EFA2C4; --c-med:#CDF1E8;--s-med:#8CD0C0; --c-tax:#E6F2CB;--s-tax:#B7D27F; --c-social:#FFE1CB;--s-social:#F0B083; --c-fun:#EFDCFF;--s-fun:#C89FEE; --c-study:#DBDDFF;--s-study:#A9ADF0; --c-home:#FFDCE0;--s-home:#EDA2AC; --c-family:#F9DDF4;--s-family:#DB9FD0; --c-other:#F6F8FC;--s-other:#C3C9DB;
   --cjk:"PingFang SC","Hiragino Sans","Noto Sans CJK SC","Noto Sans SC","Microsoft YaHei";
   --num:"Barlow SC",var(--cjk),system-ui,sans-serif; --sans:-apple-system,BlinkMacSystemFont,var(--cjk),"Segoe UI",system-ui,sans-serif;
   --ease:cubic-bezier(.22,.8,.24,1); --kb:0px; --cw:min(100vw,480px);
 }
 :root:lang(ja){--cjk:"Hiragino Sans","Noto Sans CJK JP","Noto Sans JP","Yu Gothic UI"}
-@media (prefers-color-scheme:dark){:root{--paper:#0C0F22;--ink:#EEF0FB;--stone:#9AA1C4;--mist:#181C36;--mist2:#262B4D;--blue:#8C9BFF;--on:#0C0F22;--red:#FF8A7D;--f2:#9AA1C4;--f3:#626A90;--f4:#3A4067;--bar:#3A4067;color-scheme:dark}}
+@media (prefers-color-scheme:dark){:root{--paper:#0C0F22;--ink:#EEF0FB;--stone:#9AA1C4;--mist:#181C36;--mist2:#262B4D;--blue:#8C9BFF;--on:#0C0F22;--red:#FF8A7D;--f2:#9AA1C4;--f3:#626A90;--f4:#3A4067;--bar:#3A4067;--c-food:#6C3833;--s-food:#B0594F;--c-mart:#6C5C33;--s-mart:#B0964F;--c-rent:#33426C;--s-rent:#4F69B0;--c-util:#33666C;--s-util:#4FA7B0;--c-trans:#33536C;--s-trans:#4F86B0;--c-phone:#40336C;--s-phone:#664FB0;--c-daily:#336C4C;--s-daily:#4FB07A;--c-cloth:#6C334C;--s-cloth:#B04F7A;--c-med:#336C5E;--s-med:#4FB099;--c-tax:#596C33;--s-tax:#90B04F;--c-social:#6C4A33;--s-social:#B0774F;--c-fun:#50336C;--s-fun:#814FB0;--c-study:#33366C;--s-study:#4F55B0;--c-home:#6C333A;--s-home:#B04F5C;--c-family:#6C3361;--s-family:#B04F9E;--c-other:#474D62;--s-other:#6B7594;color-scheme:dark}}
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:var(--paper);-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -86,6 +88,17 @@ header.top{display:flex;align-items:center;height:48px;margin-right:-12px}
 .cal-g em{position:absolute;bottom:13px;width:5px;height:5px;border-radius:50%;background:var(--stone)} .cal-g b:not(:empty)+em{bottom:auto;top:6px;right:8px} .cal-g .now em{background:var(--sun-ink)}
 .sums{padding:8px 0 4px}
 
+/* the lunch box: the budget and who ate it */
+.box{position:relative;margin:14px -8px 0;border-radius:36px;background:var(--mist2);padding:8px} .box .in{position:absolute;inset:8px;border-radius:28px;overflow:hidden}
+.cell{position:absolute;border-radius:14px;background:var(--c);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;overflow:hidden;line-height:1.3;font-size:13px;transition:transform .15s;animation:serve .4s var(--ease) both;animation-delay:calc(var(--i)*35ms)} @keyframes serve{from{opacity:0;transform:scale(.92)}}
+.cell:active{transform:scale(.97)} .cell span{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;max-width:100%;position:relative;text-wrap:balance;overflow-wrap:anywhere} .cell b,.rem b{font:500 16px/1.15 var(--num);font-variant-numeric:tabular-nums;white-space:nowrap;position:relative} .cell.L{font-size:16px} .cell em{display:inline-block}
+.cell .pic{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:var(--ic);height:var(--ic);color:var(--s);stroke-width:1.2;font:600 calc(var(--ic)*.8)/var(--ic) var(--sans);text-align:right}
+.cell.rest{background:var(--c-other)} .cell.due{background:repeating-linear-gradient(135deg,var(--c-rent) 0 7px,var(--c-other) 7px 14px)} .cell.due .pic{color:var(--s-rent)}
+.rem{position:absolute;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px;border-radius:14px;color:var(--sun-ink);text-align:left;font-size:16px;line-height:1.4} .rem i{position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--sun);border-radius:14px} .rem span{position:relative} .rem b{font-size:19px} .rem.tall{align-items:flex-end;padding:12px 18px} .rem.tall b{font-size:28px;line-height:1}
+.rem.low{justify-content:flex-start;padding-left:calc(var(--w) + 12px);color:var(--ink)} .rem.over{color:var(--red);padding:0 14px}
+.nook{position:absolute;left:0;top:0;background:var(--mist2);border-radius:0 0 20px 0}
+.boxcap{font-size:13px;color:var(--stone);margin:10px 0 0}
+
 /* ---------- lists ---------- */
 .day{display:flex;justify-content:space-between;align-items:baseline;color:var(--stone);font-size:13px;padding:28px 0 4px} .day b{font:500 16px var(--num);white-space:nowrap}
 #view .day.sel{color:var(--ink)}
@@ -99,7 +112,7 @@ button.row:active{background:var(--mist)} .row.new{animation:drop .6s var(--ease
 .srow{position:relative;display:flex;align-items:center;gap:12px;width:calc(100% + 24px);margin:0 -12px;padding:10px 12px;min-height:56px;border-radius:14px;text-align:left} button.srow:active,label.srow:active{background:var(--mist)}
 .srow>.i{color:var(--blue)} .srow>span{flex:1;min-width:0} .srow small{display:block;font-size:13px;color:var(--stone);line-height:1.4} .srow em{color:var(--stone);text-align:right;max-width:58%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .srow .go{width:18px;height:18px;margin-left:-6px}
 .srow select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer} .srow:focus-within{outline:3px solid var(--blue)} .srow:focus-within:not(:has(:focus-visible)){outline:0}
-.notice{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--mist);border-radius:18px;padding:12px 6px 12px 18px;margin-top:12px;font-size:13px;color:var(--stone)} .notice b{display:block;color:var(--ink)} .notice>span{min-width:0}
+.notice{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--mist);border-radius:18px;padding:12px 6px 12px 18px;margin-top:12px;font-size:13px;color:var(--stone)} .notice b{display:block;color:var(--ink)} .notice{flex-wrap:wrap} .notice>span{min-width:0} .notice>span:first-child{flex:1 1 180px} .notice .two{margin-left:auto}
 .notice button{flex:none;color:var(--blue);font-weight:600;font-size:16px;min-height:44px;padding:0 12px;white-space:nowrap} .notice .two{display:flex}
 .empty{padding:32px 0;color:var(--stone);max-width:34em} .empty .t{color:var(--ink);font-size:19px;margin-bottom:4px}
 .steps li{display:grid;grid-template-columns:36px 1fr;padding:12px 0} .steps .n{font:500 28px/1 var(--num)} .steps small{display:block;color:var(--stone);font-size:13px;margin-top:2px}
@@ -118,7 +131,7 @@ h2.sec{display:flex;align-items:center;gap:10px;min-height:44px;margin:32px 0 4p
 .tag{font-size:13px;font-weight:600;line-height:1.5;padding:0 8px;border-radius:10px;background:var(--ink);color:var(--paper);margin-left:8px;white-space:nowrap}
 .cbar{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:4px 14px;align-items:center;width:calc(100% + 24px);margin:0 -12px;padding:10px 12px;text-align:left;border-radius:14px} button.cbar:active{background:var(--mist)}
 .cbar .glyph{grid-row:1/3} .cbar .n{line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .cbar .v{font:500 19px/1.3 var(--num);text-align:right;white-space:nowrap} .cbar .v small{font-size:13px;color:var(--stone);display:inline-block;min-width:32px}
-.cbar .track{grid-column:2/4;height:4px;border-radius:2px;background:var(--mist)} .cbar .track i{display:block;height:100%;min-width:4px;border-radius:2px;background:var(--ink)}
+.cbar .track{grid-column:2/4;height:4px;border-radius:2px;background:var(--mist)} .cbar .track i{display:block;height:100%;min-width:4px;border-radius:2px;background:var(--s,var(--ink))} .cbar .glyph{background:var(--c,var(--mist))}
 .trend{display:grid;grid-template-columns:repeat(6,1fr);height:172px;margin:4px -6px 0} .trend button{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0;border-radius:14px;padding-bottom:6px} .trend i{display:block;width:calc(100% - 16px);background:var(--bar);border-radius:6px;min-height:3px} .trend b{font:500 13px var(--num);color:var(--stone);margin-bottom:4px;white-space:nowrap} .trend span{font:500 13px var(--num);color:var(--stone);margin-top:6px}
 .trend .now i{background:var(--ink)} .trend .now b,.trend .now span{color:var(--ink);font-weight:600}
 .meter{height:4px;border-radius:2px;background:var(--mist2);margin:4px 0 10px} .meter i{display:block;height:100%;border-radius:2px;background:var(--ink)}
@@ -225,7 +238,7 @@ nav.tabs .fab{width:64px;height:64px;border-radius:50%;background:var(--blue);co
 @media (max-width:350px){.sheet-head{gap:0} .sheet-head .kinds{margin-left:-10px;min-width:0} .sheet-head .kinds button{padding:0 9px;font-size:15px;letter-spacing:-.01em} .wrap{padding-inline:20px} .sky{width:calc(100% + 40px);margin-inline:-20px} .grid2{gap:8px} .sheet .in3{padding-inline:20px} .opts{margin:0 -20px;padding-inline:20px} .sheet-foot{margin-inline:-20px;padding-inline:20px} nav.tabs .in2{padding:0 4px} .adj{grid-template-columns:minmax(0,1fr) 60px 56px 56px;gap:6px} .adj label{font-size:13px;letter-spacing:-.02em}}
 @media (max-height:720px){.pad button{height:48px}.cats button{min-height:66px;gap:3px;padding-top:5px}.pane{min-height:136px}.amtbox,.amtbox input{height:64px;line-height:64px}.amtbox{font-size:min(60px,calc((var(--cw) - 90px)/var(--n,1)))}}
 @media (max-height:660px){.sheet .in3{padding-top:4px}.pad{gap:6px;margin-top:6px}.pad button{height:44px}.cats button{min-height:58px;gap:2px;padding-top:3px}.cats .glyph{width:30px;height:30px}.pane{min-height:120px}.amtbox,.amtbox input{height:52px;line-height:52px}.amtbox{font-size:min(50px,calc((var(--cw) - 90px)/var(--n,1)))}.opts{padding-block:4px 8px}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation-duration:.01s!important;animation-iteration-count:1!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
 
 /* ---------- desktop: the month stays open on the left, the list on the right ---------- */
 @media (min-width:960px){
@@ -265,7 +278,7 @@ nav.tabs .fab{width:64px;height:64px;border-radius:50%;background:var(--blue);co
 "use strict";
 /* ================= strings: [中文, 日本語, English] ================= */
 const I18N = {
- "app.name":["日々账本","日々帳簿","Hibi Ledger"],
+ "app.name":["日日账本","日々帳簿","Daily Ledger"],
  "tab.list":["账本","帳簿","Ledger"],
  "tab.stats":["分析","分析","Insights"],
  "tab.fx":["汇款","送金","Remit"],
@@ -454,7 +467,7 @@ const I18N = {
  "set.bExport":["导出备份","バックアップを書き出す","Export backup"],
  "set.bImport":["从备份恢复","バックアップから復元","Restore backup"],
  "set.bDone":["已恢复，共 {0} 笔记录","復元しました（{0}件）","Restored {0} entries"],
- "set.bBad":["这个文件不是日々账本的备份","日々帳簿のバックアップではありません","That file isn't a Hibi Ledger backup"],
+ "set.bBad":["这个文件不是日日账本的备份","日々帳簿のバックアップではありません","That file isn't a Daily Ledger backup"],
  "set.bConfirm":["恢复会覆盖现在的数据，确定吗？","現在のデータを上書きします。よろしいですか？","Restoring replaces your current data. Continue?"],
  "set.install":["添加到主屏幕，像 App 一样用","ホーム画面に追加してアプリのように","Add to Home Screen"],
  "set.installSub":["iPhone：用 Safari 打开，点「分享」→「添加到主屏幕」。安卓：Chrome 右上角菜单 →「安装应用」。","iPhone：Safari で開き「共有」→「ホーム画面に追加」。Android：Chrome のメニュー →「アプリをインストール」。","iPhone: open in Safari, then Share → Add to Home Screen. Android: Chrome menu → Install app."],
@@ -615,7 +628,7 @@ const I18N = {
  "fam.off":["已停用，自己的账都还在","停止しました。自分の記録は残っています","Stopped. Your own entries are all still here"],
  "fam.tog":["家庭账","家族の支出","Family"],
  "fam.togSub":["打开后，下次发给家人时会带上","オンにすると、次に送るとき含まれます","Included the next time you send"],
- "fam.msg":["【日々账本】{0}的家庭账 {1}，共 {2} 笔。\n整条复制，在日々账本「家庭」里点「粘贴对方的账」。","【日々账本】{0}の家族の支出 {1}、{2}件。\n全文コピーして、日々账本の「家族」で「相手の分を貼る」をタップ。","[日々账本] {0}'s family entries {1}, {2} in total.\nCopy this whole message, then tap “Paste theirs” under Family."],
+ "fam.msg":["【日日账本】{0}的家庭账 {1}，共 {2} 笔。\n整条复制，在日日账本「家庭」里点「粘贴对方的账」。","【日々帳簿】{0}の家族の支出 {1}、{2}件。\n全文コピーして、日々帳簿の「家族」で「相手の分を貼る」をタップ。","[Daily Ledger] {0}'s family entries {1}, {2} in total.\nCopy this whole message, then tap “Paste theirs” under Family."],
  "fam.msgNew":["第一次用：打开 {0} ，点「和家人一起记账」。","はじめての方：{0} を開いて「家族と一緒につける」をタップ。","First time? Open {0} and tap “Share with family”."],
  "fam.sendSub":["发一条消息过去，对方粘贴后就能看到。重复发也不会重复记。","メッセージを送り、相手が貼り付けると反映されます。何度送っても重複しません。","Send one message; they paste it. Sending again never creates duplicates."],
  "fam.count":["{0} 笔，{1}","{0}件、{1}","{0} entries, {1}"],
@@ -720,6 +733,8 @@ const I18N = {
  "home.today0":["今天花了","今日の支出","Spent today"],
  "home.sub":["今天花了 {0}，本月还剩 {1} 天","今日の支出 {0}、今月はあと{1}日","{0} spent today, {1} days left this month"],
  "logo.left":["本月还能花 {0}，剩 {1}%","今月使える残り {0}（{1}%）","{0} left to spend this month ({1}%)"],"logo.none":["本月能花的钱已经用完","今月使えるお金はもうありません","Nothing left to spend this month"],
+ "box.left":["还剩","残り","Left"],"box.over":["超出预算","予算オーバー","Over budget"],"box.used":["已经花了","使った分","Spent so far"],"box.rest":["其余 {0} 类","ほか{0}件","{0} more"],"box.mix":["已花和待扣","使った分と予定","Spent and due"],"box.due":["待扣的固定支出","これから引き落とし","Bills to come"],
+ "box.cap":["整个盒子是一个月的预算，黄色是还剩的钱。","箱全体が1か月の予算、黄色が残りのお金です。","The whole box is one month's budget. Yellow is what's left."],"box.cap0":["格子越大，花得越多。","マスが大きいほど、多く使っています。","The bigger the box, the more you spent."],
  "home.back":["回到今天","今日に戻る","Back to today"],
  "imp.row":["导入银行和 PayPay 明细","銀行・PayPayの明細を取り込む","Import bank and PayPay statements"],
  "ed.shopMemo":["店名或备注","店名やメモ","Shop or note"],
@@ -735,7 +750,7 @@ const I18N = {
 };
 /* ================= Tiếng Việt ================= */
 const VI = {
- "app.name":"Hibi Ledger",
+ "app.name":"Sổ Hằng Ngày",
  "tab.list":"Sổ","tab.stats":"Phân tích","tab.fx":"Gửi tiền","tab.plan":"Kế hoạch",
  "act.scan":"Hóa đơn","act.add":"Ghi",
  "prev":"Tháng trước","next":"Tháng sau",
@@ -785,7 +800,7 @@ const VI = {
  "ed.mkt":"Thị trường {0} · khoảng {1}","ed.estHint":"Số tiền nhận là ước tính theo {0}. Khi tiền đến, hãy sửa lại số thật","ed.noEst":"Kênh này chưa có dữ liệu phí, hãy nhập số tiền thật người nhận được",
  "dismiss":"Đã hiểu","scan.loading":"Đang chuẩn bị","scan.reading2":"Đang đọc","scan.netfail":"Không đọc được (có thể do mạng). Bạn nhập tay nhé",
  "paste.t":"Thông báo quẹt thẻ","paste.sub":"Sao chép nội dung email 「ご利用のお知らせ」 của thẻ rồi dán vào đây. Dán nhiều email một lần cũng được. Nhận dạng được 三井住友, 楽天, JCB.","paste.go":"Đọc và ghi","paste.clip":"Dán từ bộ nhớ tạm","paste.none":"Không thấy khoản quẹt thẻ nào trong nội dung này","paste.known":"Các khoản này đã ghi rồi",
- "set.backup":"Sao lưu và khôi phục","set.backupSub":"Dữ liệu chỉ nằm trong trình duyệt này. Trước khi đổi máy hoặc xóa dữ liệu trình duyệt, hãy xuất bản sao lưu rồi khôi phục trên máy mới.","set.bExport":"Xuất bản sao lưu","set.bImport":"Khôi phục","set.bDone":"Đã khôi phục {0} khoản","set.bBad":"Tệp này không phải bản sao lưu của Hibi Ledger","set.bConfirm":"Khôi phục sẽ thay thế dữ liệu hiện tại. Tiếp tục?",
+ "set.backup":"Sao lưu và khôi phục","set.backupSub":"Dữ liệu chỉ nằm trong trình duyệt này. Trước khi đổi máy hoặc xóa dữ liệu trình duyệt, hãy xuất bản sao lưu rồi khôi phục trên máy mới.","set.bExport":"Xuất bản sao lưu","set.bImport":"Khôi phục","set.bDone":"Đã khôi phục {0} khoản","set.bBad":"Tệp này không phải bản sao lưu của Sổ Hằng Ngày","set.bConfirm":"Khôi phục sẽ thay thế dữ liệu hiện tại. Tiếp tục?",
  "set.install":"Thêm vào màn hình chính, dùng như app","set.installSub":"iPhone: mở bằng Safari, bấm Chia sẻ → Thêm vào MH chính. Android: menu Chrome góc trên bên phải → Cài đặt ứng dụng.",
  "fb.t":"Góp ý","fb.sub":"Chỗ nào khó dùng, muốn thêm gì, hãy viết ra, sao chép rồi gửi cho người giới thiệu app cho bạn.","fb.ph":"VD: quá nhiều danh mục / muốn báo cáo tháng / đọc hóa đơn chưa đúng…","fb.copy":"Sao chép góp ý","fb.copied":"Đã sao chép, hãy dán vào tin nhắn","fb.copiedSel":"Đã chọn chữ, nhấn giữ để sao chép",
  "h.todayOver":"Hôm nay chi quá","h.willOver":"Trừ khoản cố định, tháng này sẽ vượt","h.lineOver":"Từ mai, mỗi ngày được chi {0}","h.lineOver0":"Hôm nay là ngày cuối tháng","h.overSub":"Ngân sách {0}, đã chi {1}","h.setBudget":"Đặt ngân sách tháng để biết hôm nay còn được chi bao nhiêu.","h.setBudgetBtn":"Đặt ngân sách tháng",
@@ -812,7 +827,7 @@ const VI = {
  "fam.s1":"Khi ghi, bật “Gia đình”","fam.s2":"Bấm “Gửi cho gia đình” và gửi qua LINE, Zalo…","fam.s3":"Khi nhận tin nhắn, sao chép toàn bộ rồi bấm “Dán của người kia”","fam.list":"Các khoản gia đình","fam.none":"Tháng này chưa có khoản gia đình","fam.noneSub":"Bật “Gia đình” khi ghi thì khoản đó sẽ hiện ở đây",
  "fam.name":"Tên của bạn mà gia đình nhìn thấy","fam.namePh":"VD: Linh","fam.def":"Danh mục tự tính là gia đình","fam.defSub":"Vẫn có thể đổi cho từng khoản.","fam.now":"Tính luôn {0} khoản đã ghi trong tháng này","fam.nowSub":"Chỉ gồm các danh mục đã chọn ở trên","fam.start":"Bắt đầu","fam.ready":"Sổ gia đình đã sẵn sàng","fam.needName":"Hãy nhập tên",
  "fam.remove":"Xóa","fam.removed":"Đã xóa các khoản của {0}","fam.quit":"Ngừng dùng sổ gia đình","fam.off":"Đã ngừng. Các khoản của bạn vẫn còn nguyên","fam.tog":"Gia đình","fam.togSub":"Bật thì lần gửi tới sẽ kèm khoản này",
- "fam.msg":"[Hibi Ledger] Khoản gia đình của {0}, {1}, tổng {2} khoản.\nSao chép toàn bộ tin nhắn, rồi bấm “Dán của người kia” trong mục Gia đình.","fam.msgNew":"Lần đầu dùng: mở {0} và bấm “Ghi sổ cùng gia đình”.","fam.sendSub":"Gửi một tin nhắn, người kia dán vào là thấy. Gửi lại cũng không bị ghi trùng.","fam.count":"{0} khoản, {1}","fam.see":"Xem những khoản sẽ gửi","fam.many":"Nội dung dài nên chia thành {0} tin nhắn. Hãy gửi hết.","fam.sendVia":"Gửi bằng app khác","fam.sendN":"Gửi phần {0}","fam.copy":"Sao chép","fam.copyN":"Sao chép phần {0}",
+ "fam.msg":"[Sổ Hằng Ngày] Khoản gia đình của {0}, {1}, tổng {2} khoản.\nSao chép toàn bộ tin nhắn, rồi bấm “Dán của người kia” trong mục Gia đình.","fam.msgNew":"Lần đầu dùng: mở {0} và bấm “Ghi sổ cùng gia đình”.","fam.sendSub":"Gửi một tin nhắn, người kia dán vào là thấy. Gửi lại cũng không bị ghi trùng.","fam.count":"{0} khoản, {1}","fam.see":"Xem những khoản sẽ gửi","fam.many":"Nội dung dài nên chia thành {0} tin nhắn. Hãy gửi hết.","fam.sendVia":"Gửi bằng app khác","fam.sendN":"Gửi phần {0}","fam.copy":"Sao chép","fam.copyN":"Sao chép phần {0}",
  "fam.sendNote":"Tin nhắn không được mã hóa, chỉ gửi cho người nhà. Khoản không đánh dấu gia đình sẽ không được gửi.","fam.useCopy":"Không mở được, hãy dùng “Sao chép”","fam.copied":"Đã sao chép, hãy dán vào tin nhắn","fam.noCopy":"Chưa sao chép được, thử lại nhé","fam.pasteSub":"Sao chép toàn bộ tin nhắn nhận được và dán vào đây.","fam.clip":"Dán từ bộ nhớ tạm","fam.boxPh":"Nhấn giữ để dán","fam.byHand":"Nhấn giữ vào ô để dán","fam.add":"Gộp vào sổ gia đình","fam.added":"Đã gộp các khoản của {0}","fam.first":"Lần đầu nhận",
  "fam.cut":"Tin nhắn bị thiếu. Hãy sao chép lại toàn bộ.","fam.bad":"Không thấy khoản gia đình nào. Hãy sao chép toàn bộ tin nhắn nhận được.","fam.self":"Đây là tin nhắn của chính bạn. Hãy dán tin nhắn của người kia.","fam.older":"Tin nhắn này của {0} cũ hơn dữ liệu bạn đang có.","fam.full":"Tối đa 8 người.",
  "ac.t":"Tài khoản","ac.setSub":"Đăng ký để sổ gia đình tự đồng bộ hai bên.","ac.linkSub":"Mỗi người ghi riêng, tự gộp lại","ac.intro":"Mỗi người tự đăng ký và ghi trên máy mình. Các khoản “Gia đình” tự gộp lại, không cần gửi tin nhắn.","ac.invited":"Bạn được mời ghi sổ cùng gia đình. Đăng ký hoặc đăng nhập để tham gia.",
@@ -824,7 +839,7 @@ const VI = {
  "ac.invMsg":"{0} mời bạn cùng ghi sổ gia đình.\n1. Mở {1}\n2. Đăng ký bằng email\n3. Nhập mã mời {2} (hiệu lực 7 ngày)",
  "ac.s1":"Gửi lời mời cho người nhà","ac.s2":"Người kia đăng ký bằng email của mình và nhập mã mời","ac.s3":"Khi ghi, bật “Gia đình”, hai máy tự cập nhật","ac.synced":"Đã đồng bộ: {0}","ac.syncing":"Đang đồng bộ","ac.offline":"Mất mạng, có mạng sẽ tự đồng bộ","ac.later":"Chưa đồng bộ được, sẽ tự thử lại","ac.paused":"Đã tạm dừng đồng bộ","ac.last":"Cập nhật gần nhất: {0}","ac.nothing":"Chưa có khoản gia đình","ac.news":"{0} vừa ghi {1} khoản","ac.nLogin":"Đăng nhập để tiếp tục đồng bộ","ac.nKey":"Cần mã mời mới từ người nhà","ac.nGone":"Bạn không còn trong gia đình này","ac.again":"Tham gia lại","ac.switch":"Đăng ký để tự đồng bộ, không cần gửi tin nhắn","ac.switchBtn":"Chuyển sang tự đồng bộ",
  "ac.leave":"Rời gia đình","ac.leaveSub":"Khoản của bạn sẽ biến mất ở máy người nhà và ngược lại. Những gì bạn tự ghi vẫn còn.","ac.leaveGo":"Rời","ac.left":"Đã rời gia đình","ac.del":"Xóa tài khoản","ac.delSub":"Tài khoản và mọi thứ bạn đã tải lên sẽ bị xóa, không khôi phục được. Ghi chép trên máy này vẫn còn.","ac.delGo":"Xóa","ac.pwAgain":"Nhập mật khẩu để xác nhận","ac.deled":"Đã xóa tài khoản",
- "home.spent":"{0} đã chi","home.today0":"Hôm nay đã chi","home.sub":"Hôm nay đã chi {0}, tháng này còn {1} ngày","logo.left":"Tháng này còn được chi {0} ({1}%)","logo.none":"Tháng này đã hết tiền để chi","home.back":"Về hôm nay","imp.row":"Nhập sao kê ngân hàng, PayPay","ed.shopMemo":"Cửa hàng hoặc ghi chú","ed.more":"Thêm","ed.tapCat":"Chạm một mục để ghi","ed.back":"Xóa một số","fam.auto":"Gia đình: theo mục","fam.yes":"Ghi vào gia đình","fam.no":"Chỉ mình tôi","set.g1":"Ghi sổ","set.g2":"Hiển thị","plan.fixedRow":"Thu chi cố định"
+ "home.spent":"{0} đã chi","home.today0":"Hôm nay đã chi","home.sub":"Hôm nay đã chi {0}, tháng này còn {1} ngày","logo.left":"Tháng này còn được chi {0} ({1}%)","logo.none":"Tháng này đã hết tiền để chi","box.left":"Còn lại","box.over":"Vượt ngân sách","box.used":"Đã chi","box.rest":"{0} mục khác","box.mix":"Đã chi và sắp trừ","box.due":"Khoản cố định sắp trừ","box.cap":"Cả hộp là ngân sách một tháng, màu vàng là tiền còn lại.","box.cap0":"Ô càng to, chi càng nhiều.","home.back":"Về hôm nay","imp.row":"Nhập sao kê ngân hàng, PayPay","ed.shopMemo":"Cửa hàng hoặc ghi chú","ed.more":"Thêm","ed.tapCat":"Chạm một mục để ghi","ed.back":"Xóa một số","fam.auto":"Gia đình: theo mục","fam.yes":"Ghi vào gia đình","fam.no":"Chỉ mình tôi","set.g1":"Ghi sổ","set.g2":"Hiển thị","plan.fixedRow":"Thu chi cố định"
 };
 for(const k in VI)if(I18N[k])I18N[k][3]=VI[k];
 const CATS = [ // id, glyph, zh, ja, en, kind
@@ -840,6 +855,8 @@ const CATS = [ // id, glyph, zh, ja, en, kind
 const CAT_ICON={food:"M7 3v7a2 2 0 0 0 4 0V3M9 12v9M17 3c-2 1-3 4-3 7h3zm0 0v18",mart:"M4 5h2l2 10h10l2-7H7M9 20h.01M17 20h.01",rent:"M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6",util:"M13 3L6 13h5l-1 8 8-11h-6z",trans:"M6 4h12v12H6zM6 11h12M9 16l-2 4M15 16l2 4M9 13.5h.01M15 13.5h.01",phone:"M8 3h8v18H8zM11 18h2",daily:"M9 3h6v4H9zM7 7h10l1 14H6zM9 13h6",cloth:"M8 4l-5 4 2 4 2-1v9h10v-9l2 1 2-4-5-4c-1 2-7 2-8 0z",med:"M9 4h6v5h5v6h-5v5H9v-5H4V9h5z",tax:"M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6",social:"M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6M3 20c0-4 2-6 5-6s5 2 5 6M16 14c3 0 5 2 5 6",fun:"M4 6h16v12H4zM10 9.5v5l4-2.5z",study:"M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zM12 6v14",home:"M3 13l18-8-5 15-4-6z",family:"M12 20s-8-5-8-11a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z",other:"M5 12h.01M12 12h.01M19 12h.01",salary:"M4 7h16v11H4zM4 11h16M8 15h2",bonus:"M12 4l2.4 5 5.6.7-4 3.9 1 5.4-5-2.7L7 19l1-5.4-4-3.9 5.6-.7z",side:"M4 8h16v11H4zM9 8V5h6v3M4 13h16",refund:"M4 9h11a5 5 0 0 1 0 10H8M4 9l4-4M4 9l4 4",oinc:"M12 5v14M5 12h14"};
 /* a category's stamp: its character, or a drawing where the built-in kanji can't be read */
 const catIcon=(id,g)=>lat()&&CAT_ICON[id]&&CATS.some(b=>b[0]===id&&b[1]===g)?`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${CAT_ICON[id]}"/></svg>`:"";
+/* the category's colour: --c soft, --s its shade */
+const tint=c=>{const k=CAT_COL.includes(c[6])?c[6]:"other";return `--c:var(--c-${k});--s:var(--s-${k})`};
 const stamp=c=>catIcon(c[0],c[1])||esc(c[1]);
 const CAT_VI={"food":"Ăn uống","mart":"Siêu thị, combini","rent":"Tiền nhà","util":"Điện nước, gas","trans":"Đi lại","phone":"Điện thoại, mạng","daily":"Đồ dùng","cloth":"Quần áo, làm đẹp","med":"Y tế","tax":"Thuế, bảo hiểm","social":"Bạn bè, tiệc tùng","fun":"Giải trí, thuê bao","study":"Học tập","home":"Về nước","family":"Gửi gia đình","other":"Khác","salary":"Lương","bonus":"Thưởng","side":"Làm thêm","refund":"Hoàn tiền","oinc":"Thu nhập khác"};CATS.forEach(c=>{c.vi=CAT_VI[c[0]]});
 const PAYS = [["cash","现金","現金","Cash","Tiền mặt"],["credit","信用卡","クレカ","Credit card","Thẻ tín dụng"],["ic","交通IC卡","交通系IC","IC card","Thẻ IC tàu xe"],["paypay","PayPay","PayPay","PayPay"],
@@ -1142,8 +1159,8 @@ const cols=(A,B)=>`<div class="cols"><div class="colA">${A}</div><div class="col
 /* the logo is the month's money: yellow drains from the top as it is spent. 1 = nothing spent yet (or no budget set), 0 = gone */
 function monthLeft(){
   if(!(S.settings.budget>0))return null;
-  const list=allEntries().filter(e=>inPeriod(e,period(0))),a=allowance(list),used=sumBase(list.filter(isDaily)); // rent and bills were never free to spend, so they don't drain it
-  return {remain:a.remain,f:a.remain<=0?0:Math.min(1,a.remain/(a.remain+used))};
+  const a=allowance(allEntries().filter(e=>inPeriod(e,period(0))));
+  return {remain:a.remain,f:a.remain<=0?0:Math.min(1,a.remain/S.settings.budget)}; // the same share as the yellow in the lunch box
 }
 const LOGO="M67.4 74.8C67.7 74.4 69.6 72.7 71.6 70.9C74.6 68.1 76.5 66.5 79.2 64.5L79.8 64.1L76.9 62.9C75.4 62.1 72.9 61.1 71.5 60.5C70 59.8 68.8 59.3 68.8 59.3C68.7 59.2 69.3 58.5 70 57.8C74.9 52.6 78.1 46.2 79.8 37.6C80.3 35 81.1 29.7 80.9 29.4C80.9 29.4 74.4 29.3 66.4 29.3L52 29.3L52.3 27.6C52.4 26.6 52.5 25.6 52.5 25.2L52.5 24.6L43.9 24.6L35.4 24.6L35.4 26.5C35.3 36.3 30 44.2 20.9 47.8C19.4 48.4 19.1 48.6 19.2 48.9C19.3 49.1 19.7 50.6 20.3 52.2C21.1 54.6 22.4 59 24 65.5L24.2 66.2L25.9 65.3C34 61 41.1 54.1 46.2 45.5L47.4 43.6L54.2 43.6C58.9 43.6 60.9 43.6 60.9 43.8C60.9 45.3 56.3 51.2 53.5 53.4L52.8 53.9L48.6 52.7L44.5 51.5L38.4 57.6C34.5 61.5 32.3 63.8 32.5 63.9C32.6 64 34 64.3 35.5 64.6C44.5 66.6 60.1 72 65.8 75.0C66.7 75.5 66.5 75.5 67.4 74.8Z";
 function drawLogo(){
@@ -1157,9 +1174,12 @@ function drawLogo(){
     x.fillStyle="#E2E6F1";x.fillRect(0,0,100,100);x.fillStyle="#FFD21F";x.fillRect(0,100-lv,100,lv);x.fillStyle=lv?"#171B3C":"#C4281C";x.translate(-12.5,-12.5);x.scale(1.25,1.25);x.fill(new Path2D(LOGO));
     document.querySelector("link[rel=icon]").href=c.toDataURL("image/png")}catch(e){}
 }
+/* the site carries its name in the reader's language: browser tab, and the label under the icon on the phone's home screen */
+function appName(){const n=t("app.name"),l=lang(),m=$('meta[name="apple-mobile-web-app-title"]'),k=$('link[rel="manifest"]'),h=l==="zh"?"manifest.webmanifest":"manifest."+l+".webmanifest";
+  document.title=n;if(m)m.content=n;if(k&&k.getAttribute("href")!==h)k.setAttribute("href",h)}
 function render(){
   document.documentElement.lang=lang()==="zh"?"zh-Hans":lang();
-  document.title=t("app.name");document.querySelectorAll("[data-i]").forEach(el=>el.textContent=t(el.dataset.i));
+  appName();document.querySelectorAll("[data-i]").forEach(el=>el.textContent=t(el.dataset.i));
   $("#gearBtn").setAttribute("aria-label",t("set.title"));$("#navAdd").setAttribute("aria-label",t("ed.new"));$("#findBtn").setAttribute("aria-label",t("find.btn"));
   const p=period(S.pOffset),list=S.tab==="list",f=S.f,now=S.pOffset===0;
   $("#ttl").textContent=list?(f.on?t("find.btn"):f.cat?catName(f.cat):now?dayLabel(new Date()):plainMonth(p)):S.tab==="stats"?plainMonth(p):t(S.tab==="settings"?"set.title":"tab."+S.tab);
@@ -1168,10 +1188,10 @@ function render(){
   $("#findBtn").hidden=!list||f.on||!!f.cat;
   document.querySelectorAll("nav.tabs [data-tab]").forEach(b=>b.setAttribute("aria-current",b.dataset.tab===S.tab?"page":"false"));
   $("#gearBtn").setAttribute("aria-current",S.tab==="settings"?"page":"false");
-  const y=window.scrollY;S.sky=null;
+  const y=window.scrollY;S.sky=S.box=null;
   $("#view").innerHTML=list?viewList(p):S.tab==="stats"?viewStats(p):S.tab==="fx"?viewFx():S.tab==="plan"?viewPlan():viewSettings();
   if(!S.anim)window.scrollTo(0,y);S.anim=false;S.dirty=false;
-  drawLogo();bindView();drawSky();countUp();S.fresh=null;
+  drawLogo();drawBox();bindView();drawSky();countUp();S.fresh=null;
   if(had&&document.activeElement===document.body){const b=document.getElementById(had);if(b&&!b.disabled)b.focus({preventScroll:true})}
 }
 /* the headline number runs from the old value to the new one */
@@ -1223,7 +1243,7 @@ function drawSky(){
   if(calm()||from===y){c.style.transform=`translateY(${y}px)`;return}
   c.style.transform=`translateY(${from}px)`;c.getBoundingClientRect();c.style.transform=`translateY(${y}px)`;
 }
-addEventListener("resize",()=>drawSky());
+addEventListener("resize",()=>{drawSky();drawBox()});
 /* spending per day, all categories included; bars are scaled to everyday spending so rent doesn't flatten the rest */
 function daySums(p,list,pend){
   const sum={},due={},n=p.e.getDate(),key=i=>p.start.slice(0,8)+pad(i+1);let ref=0;const ev={};
@@ -1334,23 +1354,76 @@ function medCard(year){
     <div class="meter"><i style="width:${Math.min(100,sum/1000).toFixed(1)}%"></i></div>
     <p class="foot-note" style="margin-top:0">${esc(sum>=100000?t("med.over",fmt(sum-100000,"JPY")):t("med.left",fmt(100000-sum,"JPY")))}</p></section>`;
 }
+/* ---- the lunch box ----
+   The whole box is the month's budget. Every compartment is a category, its area what it cost; the yellow at the bottom
+   is what is left, the same share as in the logo. Areas are true, so a few pixels are never "rounded up" to look nicer. */
+function boxCells(items,W,H,k){ // squarified treemap; k: pixels per unit of money
+  const out=[];let q=items.map(x=>Object.assign({},x)),R={x:0,y:0,w:W,h:H};
+  const worst=(r,side)=>{const s=r.reduce((a,x)=>a+x.v*k,0);return Math.max(...r.map(x=>{const a=x.v*k;return Math.max(side*side*a/(s*s),s*s/(side*side*a))}))};
+  while(q.length){
+    const wide=R.w>=R.h,side=wide?R.h:R.w;let i=1;while(i<q.length&&worst(q.slice(0,i+1),side)<=worst(q.slice(0,i),side))i++;
+    const row=q.slice(0,i),t=row.reduce((a,x)=>a+x.v*k,0)/side;let o=0;
+    row.forEach(x=>{const l=x.v*k/t;out.push(Object.assign(x,wide?{x:R.x,y:R.y+o,w:t,h:l}:{x:R.x+o,y:R.y,w:l,h:t}));o+=l});
+    R=wide?{x:R.x+t,y:R.y,w:R.w-t,h:R.h}:{x:R.x,y:R.y+t,w:R.w,h:R.h-t};q=q.slice(i);
+  }
+  return out;
+}
+const inkW=(()=>{let x;return (s,px)=>{x=x||document.createElement("canvas").getContext("2d");x.font=`400 ${px}px ${getComputedStyle(document.body).fontFamily}`;return x.measureText(s).width}})();
+/* how a compartment is written: sizes, lines, and whether the name and the amount fit without being cut */
+function boxText(c,b){
+  const w=c.w-6,h=c.h-6,L=w>=128&&h>=92,M=!L&&w>=78&&h>=68,pad=L?14:M?11:8,room=w-2*pad,fs=L?16:13,lh=L?21:17,x=plain(c.v,b);
+  let s=L?28:M?19:16;while(s>13&&digitW(x)*s>room)s=s>19?19:s>16?16:13;const amt=digitW(x)*s>room?shortMoney(c.v,b):x;
+  const lines=Math.max(1,Math.min(3,Math.floor((h-2*pad-s*1.15-2)/lh))),full=inkW(c.n,fs)+1,word=lat()?Math.max(...c.n.split(/\s/).map(k=>inkW(k,fs)))+1:Math.min(full,3*fs+1);
+  const nw=Math.min(room,full),ic=Math.min(76,h*.42,w*.42),pic=w>=104&&h>=88&&!c.rest&&(h>=150||room-Math.max(nw,digitW(amt)*s)>=ic+6);
+  return {w,h,L,M,pad,s,amt,lines,ic:pic?ic:0,ok:room>=36&&h>=46&&word<=room&&(full<=room||full*(lat()?1.25:1.08)<=room*lines)};
+}
+function drawBox(){
+  const el=$("#box"),o=S.box;if(!el||!o)return;
+  const W=el.clientWidth,H=Math.round(Math.max(290,Math.min(400,W*1.03))),G=6,P=8,iw=W-2*P+G,ih=H-2*P+G,b=S.settings.base;
+  const items=o.cats.filter(x=>x[1]>0).map(([id,v])=>({id,v,n:catName(id),c:catMap[id]||catMap.other}));if(o.res>0)items.push({v:o.res,n:t("box.due"),due:true});items.sort((x,y)=>y.v-x.v);
+  const used=items.reduce((s,x)=>s+x.v,0),left=o.bud?o.bud-used:0,all=left>0?o.bud:used,a=iw*ih/all,ROW=46; // px² per unit of money
+  /* where the compartments go: normally the top part, full width; early in the month a small corner */
+  let rw=iw,rh=used*a/iw,yh=ih-rh,yw=iw,corner=false;
+  if(left>0&&used&&rh<66){rh=66;rw=Math.min(iw,Math.max(92,used*a/rh));corner=true}
+  else if(left>0&&yh<ROW){yh=ROW;yw=Math.max(14,left*a/yh);rh=ih-yh}
+  else if(o.bud&&left<0){yh=ROW;rh=ih-yh}
+  const k=used?rw*rh/used:0;let cells=[],spare=null;
+  if(used)for(let n=Math.min(9,items.length);n>=0;n--){
+    const rest=items.slice(n);if(rest.length===1)continue;
+    const l=boxCells(items.slice(0,n).concat(rest.length?[{v:rest.reduce((s,x)=>s+x.v,0),n:t(n?"box.rest":o.res>0?"box.mix":"box.used",String(rest.length)),rest:true}]:[]),rw,rh,k);
+    l.forEach(c=>c.t=boxText(c,b));
+    if(!n&&spare){cells=spare;break}
+    if(!n||l.every(c=>c.t.ok)){cells=l;break}
+    /* second best: everything named fits, only the small change is too thin to write on */
+    if(l.every(c=>c.t.ok||c.rest)){l.forEach(c=>c.mute=c.rest&&!c.t.ok);spare=l}
+  }
+  const html=cells.map((c,i)=>{const {w,h,L,pad,s,lines,ic,amt}=c.t,d=c.c;
+    const pic=!ic?"":c.due?svg("repeat","pic"):CAT_ICON[d[0]]&&CATS.some(x=>x[0]===d[0]&&x[1]===d[1])?`<svg class="i pic" viewBox="0 0 24 24" aria-hidden="true"><path d="${CAT_ICON[d[0]]}"/></svg>`:`<i class="pic" aria-hidden="true">${esc(d[1])}</i>`;
+    return `<button class="cell${L?" L":""}${c.rest?" rest":c.due?" due":""}" ${c.rest?'data-act="boxList"':c.due?'data-act="goPlan"':`data-cat-go="${esc(c.id)}"`} style="left:${Math.min(c.x,rw-12).toFixed(1)}px;top:${Math.min(c.y,rh-12).toFixed(1)}px;width:${Math.max(6,w).toFixed(1)}px;height:${Math.max(6,h).toFixed(1)}px;padding:${c.mute?"0":`${pad-1}px ${pad}px`};--ic:${ic.toFixed(0)}px;--i:${i};${c.c?tint(c.c):""}" aria-label="${esc(c.n+" "+fmt(c.v,b)+(o.bud?" "+Math.round(c.v/o.bud*100)+"%":""))}">${c.mute?"":`<span style="-webkit-line-clamp:${lines}">${/[·・]/.test(c.n)?c.n.replace(/[^·・]+[·・]*/g,m=>`<em>${esc(m)}</em>`):esc(c.n)}</span>${pic}<b style="font-size:${s}px">${esc(amt)}</b>`}</button>`}).join("");
+  const word=t(left<0?"box.over":"box.left"),big=yh>=62,num=`<b>${esc(plain(left,b))}</b>`;
+  const y=!o.bud?"":left>0?`<button class="rem${big?" tall":""}${yw<iw?" low":""}" data-act="budget" aria-label="${esc(word+" "+fmt(left,b))}" style="${corner?"inset:0":`left:0;right:0;bottom:0;height:${(yh-G).toFixed(1)}px`};--w:${(yw<iw?yw-G:iw-G).toFixed(1)}px"><i></i><span>${esc(word)}</span>${num}</button>`
+    :left<0?`<button class="rem over" data-act="budget" style="left:0;right:0;bottom:0;height:${ROW-G}px"><span>${esc(word)}</span>${num}</button>`:"";
+  el.style.height=H+"px";el.innerHTML=`<div class="in">${y}${corner?`<div class="nook" style="width:${rw.toFixed(1)}px;height:${rh}px"></div>`:""}${html}</div>`;
+}
 function viewStats(p){
   const b=S.settings.base,all=allEntries().filter(e=>e.type==="exp");const exp=all.filter(e=>inPeriod(e,p));const total=sumBase(exp);
   const q=period(S.pOffset-1),cur=S.pOffset===0,dom=new Date().getDate();
   const prev=sumBase(all.filter(e=>inPeriod(e,q)&&(!cur||+e.date.slice(8)<=dom)));const diff=total-prev;
   const cmp=prev?(Math.abs(diff)<prev*.01?t("st.same"):t(diff>0?"st.more":"st.less",fmt(Math.abs(diff),b))):"";
   const inc=sumBase(allEntries().filter(e=>e.type==="inc"&&inPeriod(e,p)));
-  const hero=`<section class="hero" id="hero"><div class="eyebrow">${esc(t("home.spent",plainMonth(p)))}</div>${bigHTML(total,b,"s"+b)}<p class="meta">${esc(cmp)}</p><div class="sums">${kv(t("kind.inc"),fmt(inc,b))}${kv(t("h.balance"),fmt(inc-total,b))}</div></section>`;
+  const hero=`<section class="hero" id="hero"><div class="eyebrow">${esc(t("home.spent",plainMonth(p)))}</div>${bigHTML(total,b,"s"+b)}<p class="meta">${esc(cmp)}</p></section>`,sums=`<div class="sums">${kv(t("kind.inc"),fmt(inc,b))}${kv(t("h.balance"),fmt(inc-total,b))}</div>`;
+  const by={};exp.forEach(e=>by[e.cat]=(by[e.cat]||0)+toBase(e.amt,e.cur,e.r));const cats=Object.entries(by).sort((a,c)=>c[1]-a[1]);
+  const bud=S.settings.budget||0;S.box=exp.length||bud&&cur?{cats,bud,res:cur&&bud?sumBase(pendingFixed()):0}:null;
+  const box=S.box?`<div class="box" id="box"></div><p class="boxcap">${esc(t(bud?"box.cap":"box.cap0"))}</p>`:"";
   const months=Array.from({length:6},(_,i)=>{const pp=period(S.pOffset-5+i);return {pp,o:S.pOffset-5+i,v:sumBase(all.filter(e=>inPeriod(e,pp)))}});const mm=Math.max(1,...months.map(x=>x.v));
   const trend=months.some((x,i)=>i<5&&x.v)?`<section class="card"><h3>${esc(t("st.trend"))}</h3><p class="sub">${esc(t("st.trendSub"))}</p><div class="trend">${months.map((x,i)=>`<button data-mo="${x.o}" class="${i===5?"now":""}" aria-label="${esc(plainMonth(x.pp)+" "+fmt(x.v,b))}"><b>${x.v?esc(shortMoney(x.v,b)):""}</b><i style="height:${(x.v/mm*100).toFixed(1)}px"></i><span>${esc(monthName(x.pp.s.getMonth()+1))}</span></button>`).join("")}</div></section>`:"";
-  if(!exp.length)return cols(`${hero}<div class="empty"><p class="t">${esc(t("st.empty"))}</p></div>`,trend+medCard(p.s.getFullYear()));
-  const by={};exp.forEach(e=>by[e.cat]=(by[e.cat]||0)+toBase(e.amt,e.cur,e.r));const cats=Object.entries(by).sort((a,c)=>c[1]-a[1]);
-  const catCard=`<section class="card"><h3>${esc(t("st.cat"))}</h3><p class="sub">${esc(t("st.tapCat"))}</p>${cats.map(([k,v])=>`<button class="cbar" data-cat-go="${k}"><span class="glyph">${stamp(catMap[k]||catMap.other)}</span><span class="n">${esc(catName(k))}</span><span class="v">${esc(fmt(v,b))} <small>${Math.round(v/total*100)}%</small></span><span class="track"><i style="width:${(v/cats[0][1]*100).toFixed(1)}%"></i></span></button>`).join("")}</section>`;
+  if(!exp.length)return cols(`${hero}${box}<div class="empty"><p class="t">${esc(t("st.empty"))}</p></div>`,trend+medCard(p.s.getFullYear()));
+  const catCard=`<section class="card" id="catCard"><h3>${esc(t("st.cat"))}</h3><p class="sub">${esc(t("st.tapCat"))}</p>${cats.map(([k,v])=>`<button class="cbar" data-cat-go="${k}" style="${tint(catMap[k]||catMap.other)}"><span class="glyph">${stamp(catMap[k]||catMap.other)}</span><span class="n">${esc(catName(k))}</span><span class="v">${esc(fmt(v,b))} <small>${Math.round(v/total*100)}%</small></span><span class="track"><i style="width:${(v/cats[0][1]*100).toFixed(1)}%"></i></span></button>`).join("")}</section>`;
   const byPay={};exp.forEach(e=>{const k=e.pay?payName(e.pay):t("unset");byPay[k]=(byPay[k]||0)+toBase(e.amt,e.cur,e.r)});
   const pay=`<section class="card"><h3>${esc(t("st.pay"))}</h3><p class="sub">${esc(t("st.paySub"))}</p>${Object.entries(byPay).sort((a,c)=>c[1]-a[1]).map(([k,v])=>`<div class="kv"><span>${esc(k)}</span><b>${esc(fmt(v,b))}</b></div>`).join("")}</section>`;
   const curs=[...new Set(exp.map(e=>e.cur))].map(c=>[c,exp.filter(e=>e.cur===c).reduce((s,e)=>s+e.amt,0)]).filter(x=>x[1]);
   const curCard=curs.length>1?`<section class="card"><h3>${esc(t("byCur"))}</h3><p class="sub">${esc(t("byCurSub"))}</p>${curs.map(([c,v])=>`<div class="kv"><span>${flag(c)}${esc(curName(c))}</span><b>${esc(fmt(v,c))}</b></div>`).join("")}</section>`:"";
-  return cols(hero+catCard,trend+pay+curCard+medCard(p.s.getFullYear()));
+  return cols(hero+box+sums+catCard,trend+pay+curCard+medCard(p.s.getFullYear()));
 }
 
 const FXCH=[ // fixed fee ¥, percentage fee %, rate margin % — typical ongoing (not first-time promo) figures
@@ -1477,6 +1550,7 @@ function bindView(){
 }
 function goTab(tab){S.tab=tab;S.anim=true;render();window.scrollTo(0,0);if(tab==="fx")maybeRefresh()}
 const actions={
+  boxList(){const y=$("#catCard");if(y)y.scrollIntoView({behavior:calm()?"auto":"smooth"})},
   logo(){const m=monthLeft();if(!m)openBudgetSheet();else toast($("#logo").getAttribute("aria-label"))},
   scan(){$("#fileIn").value="";$("#fileIn").click()},
   addFx(){openSheet(null,null,"fx")}, pasteOpen(){openPasteSheet()},
@@ -1490,7 +1564,7 @@ const actions={
   addRule(){openRuleSheet(null)}, addPlan(){openPlanSheet(null)},
   taxAdd(){const tax=estResTax(+S.settings.income||0);if(tax)openPlanSheet(null,{name:t("tax.name"),amt:tax,cur:"JPY",rep:"y",m:6})},
   backupExport(){backupExport()}, backupImport(){backupImport()}, bkLater(){S.settings.bkSnooze=Date.now();saveSettings();render()},
-  feedbackCopy(){const v=($("#fbBox").value||"").trim();if(!v){$("#fbBox").focus();return}S.settings.fbDraft=v;saveSettings();const txt=v+"\n— 日々账本 v"+APP_VER+" · "+ymd(new Date());
+  feedbackCopy(){const v=($("#fbBox").value||"").trim();if(!v){$("#fbBox").focus();return}S.settings.fbDraft=v;saveSettings();const txt=v+"\n— "+t("app.name")+" v"+APP_VER+" · "+ymd(new Date());
     if(navigator.share&&matchMedia("(pointer:coarse)").matches){navigator.share({text:txt}).catch(()=>{});return}
     (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast(t("fb.copied"))).catch(()=>{$("#fbBox").select();toast(t("fb.copiedSel"))})},
   dismissLocal(){S.settings.localSeen=true;saveSettings();render()}, dismissIos(){S.settings.iosSeen=true;S.settings.localSeen=true;saveSettings();render()},
@@ -1508,7 +1582,7 @@ const actions={
 };
 
 /* ================= boot (data lives in this browser) ================= */
-const APP_VER="3.1";
+const APP_VER="3.2";
 function loadStore(){
   const raw=localStorage.getItem(LS_KEY);if(!raw)return;
   let j=null;try{j=JSON.parse(raw);const d=cleanData(j);S.months=d.months;S.settings=d.settings;S.mail=d.mail;syncCats();lsStamp=raw}
