@@ -1,0 +1,36 @@
+{
+  "name": "日々帳簿",
+  "short_name": "日々帳簿",
+  "description": "日本で暮らす人の家計簿。いろいろな通貨をまとめて記録し、今日あといくら使えるかがわかります。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "./",
+  "shortcuts": [
+    {
+      "name": "記録する",
+      "url": "./?a=add"
+    }
+  ]
+}
