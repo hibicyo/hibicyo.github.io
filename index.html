@@ -599,6 +599,7 @@ const I18N = {
  "shots.guess":["带「？」的分类是猜的，不对就点一下改。","「？」は推測です。違うときは押して変えられます。","A “?” marks a guess. Tap to change it."],
  "shots.payall":["{0} 笔没写支付方式，一起选：","{0}件は支払い方法がありません。まとめて選ぶ：","{0} do not say how they were paid. Set them all:"],
  "shots.fix":["补全 {0} 笔","{0}件を補う","Complete {0}"],
+ "shots.repay":["，付款方式改成 {0}","。支払い方法を{0}に直します",". Payment method becomes {0}"],
  "shots.adds":["，会补上：{0}","。追加：{0}",". Adds: {0}"],
  "shots.ok":["好","OK","OK"],
  "shots.filled":["没有重复记，补全了 {0} 笔","二重に記録せず、{0}件の情報を補いました","Nothing logged twice. Completed {0}"],
@@ -854,7 +855,7 @@ const VI = {
  "ed.fxRate":"Tỷ giá của bạn {0} · {1}","ed.loss":"mất khoảng {0}","ed.gain":"lợi hơn thị trường {0}",
  "ed.scannedLow":"Không thấy tổng tiền. Bạn nhập tay nhé",
  "saved":"Đã ghi","updated":"Đã cập nhật","deleted":"Đã xóa",
- "scan.wait":"Ảnh chỉ được đọc trên máy bạn, không tải lên mạng. Lần đầu cần tải khoảng 12 MB, chỉ một lần.","scan.stop":"Dừng","scan.many0":"Có nhiều khoản nhưng không tách được. Hãy nhập khoản cần ghi","shots.open":"Xem tất cả","shots.t":"Đọc được {0} khoản","shots.none":"Không có khoản mới","shots.read":"Đang đọc ảnh","shots.at":"Ảnh {0} trên {1}","shots.same":"Đã ghi rồi, không ghi lại","shots.sameSub":"Cùng ngày và cùng số tiền được tính là một khoản. Nếu thật sự là hai khoản, hãy đánh dấu.","shots.had":"Trùng với “{0}” bạn đã ghi","shots.near":"{0} có cùng số tiền, có thể là một khoản","shots.void":"Đã huỷ hoặc hoàn tiền","shots.cut":"Ảnh không có ngày, hãy chọn","shots.half":"Chỉ thấy một nửa, hãy kiểm tra số tiền","shots.noday":"Ảnh không có ngày","shots.top":"Khoản trên cùng bị cắt nên không được tính.","shots.lost":"Không đọc được {0} ảnh.","shots.cat":"Danh mục của {0}","scan.got":"Đọc được: {0}","scan.tap":"Nếu số tiền đúng, chạm danh mục có khung để lưu.","scan.nocat":"Không rõ khoản này là gì. Chạm một danh mục để lưu, lần sau sẽ nhớ.","scan.nopay":" Ảnh không ghi cách trả.","shots.fix":"Bổ sung {0} khoản","scan.which":"Ảnh có vài số tiền. Chạm số bạn đã trả:","shots.low":"Không chắc số tiền, hãy kiểm tra","shots.pick":"Chọn danh mục","shots.q":"?","shots.no":"Có {0} khoản không rõ loại. Chạm “Chọn danh mục”. Chọn một lần, lần sau sẽ nhớ.","shots.guess":"Dấu “?” là phỏng đoán. Chạm để đổi.","shots.payall":"{0} khoản không ghi cách trả. Chọn chung:","shots.adds":". Bổ sung: {0}","shots.ok":"OK","shots.filled":"Không ghi trùng. Đã bổ sung {0} khoản","twin.is":"Ngày này đã có {0}: {1}","twin.scan":"Ngày này đã có {0}: {1}. Chỉ tính một khoản","twin.kept":"{0} đã ghi rồi ({1}), không ghi lại","twin.both":"Là hai khoản, ghi cả hai","twin.two":"Ngày này có hai khoản {0}. Có phải là một?","twin.one":"Giữ một khoản",
+ "scan.wait":"Ảnh chỉ được đọc trên máy bạn, không tải lên mạng. Lần đầu cần tải khoảng 12 MB, chỉ một lần.","scan.stop":"Dừng","scan.many0":"Có nhiều khoản nhưng không tách được. Hãy nhập khoản cần ghi","shots.open":"Xem tất cả","shots.t":"Đọc được {0} khoản","shots.none":"Không có khoản mới","shots.read":"Đang đọc ảnh","shots.at":"Ảnh {0} trên {1}","shots.same":"Đã ghi rồi, không ghi lại","shots.sameSub":"Cùng ngày và cùng số tiền được tính là một khoản. Nếu thật sự là hai khoản, hãy đánh dấu.","shots.had":"Trùng với “{0}” bạn đã ghi","shots.near":"{0} có cùng số tiền, có thể là một khoản","shots.void":"Đã huỷ hoặc hoàn tiền","shots.cut":"Ảnh không có ngày, hãy chọn","shots.half":"Chỉ thấy một nửa, hãy kiểm tra số tiền","shots.noday":"Ảnh không có ngày","shots.top":"Khoản trên cùng bị cắt nên không được tính.","shots.lost":"Không đọc được {0} ảnh.","shots.cat":"Danh mục của {0}","scan.got":"Đọc được: {0}","scan.tap":"Nếu số tiền đúng, chạm danh mục có khung để lưu.","scan.nocat":"Không rõ khoản này là gì. Chạm một danh mục để lưu, lần sau sẽ nhớ.","scan.nopay":" Ảnh không ghi cách trả.","shots.fix":"Bổ sung {0} khoản","scan.which":"Ảnh có vài số tiền. Chạm số bạn đã trả:","shots.low":"Không chắc số tiền, hãy kiểm tra","shots.repay":". Đổi cách trả thành {0}","shots.pick":"Chọn danh mục","shots.q":"?","shots.no":"Có {0} khoản không rõ loại. Chạm “Chọn danh mục”. Chọn một lần, lần sau sẽ nhớ.","shots.guess":"Dấu “?” là phỏng đoán. Chạm để đổi.","shots.payall":"{0} khoản không ghi cách trả. Chọn chung:","shots.adds":". Bổ sung: {0}","shots.ok":"OK","shots.filled":"Không ghi trùng. Đã bổ sung {0} khoản","twin.is":"Ngày này đã có {0}: {1}","twin.scan":"Ngày này đã có {0}: {1}. Chỉ tính một khoản","twin.kept":"{0} đã ghi rồi ({1}), không ghi lại","twin.both":"Là hai khoản, ghi cả hai","twin.two":"Ngày này có hai khoản {0}. Có phải là một?","twin.one":"Giữ một khoản",
  "kp.t":"Sổ luôn theo bạn","kp.sub":"Đổi máy hay xoá trình duyệt, các khoản vẫn còn. Dữ liệu được mã hoá trước khi gửi, chỉ bạn xem được.","kp.first":"Lần đầu? Tài khoản sẽ được tạo tự động","kp.go":"Tiếp tục","kp.typo":"Có phải {0}?","kp.wrong":"Email này đã có tài khoản, nhưng mật khẩu chưa đúng","kp.back":"Chào mừng bạn trở lại","kp.new":"Đã tạo tài khoản","kp.look":"Đang tìm các khoản của bạn","kp.got":"khoản đã trở lại","kp.put":"khoản đã được mã hoá và sao lưu","kp.all":"khoản, tất cả đều mới nhất","kp.empty":"Từ giờ mỗi khoản sẽ được tự động sao lưu","kp.fail":"Đã đăng nhập. Chưa sao lưu được, sẽ tự thử lại","kp.see":"Mở sổ","kp.notme":"Sai email, làm lại","kp.done":"Đã sao lưu {0} khoản · {1}","kp.now":"Đang sao lưu","kp.off":"Không có mạng. Sẽ sao lưu khi có mạng","kp.later":"Chưa sao lưu được, sẽ tự thử lại","kp.login":"Đăng nhập bằng email","kp.nudge":"Bạn đã ghi {0} khoản, chỉ có trên máy này. Đăng nhập để tự động sao lưu.","kp.fileSub":"Các khoản được tự động sao lưu vào tài khoản. Bạn cũng có thể lưu thêm một tệp.","kp.rc":"Mã khôi phục","kp.rcRow":"Dùng khi quên mật khẩu","kp.rcSub":"Nếu quên mật khẩu và không có máy này, mã này sẽ mở bản sao lưu. Hãy chụp màn hình hoặc ghi lại, đừng gửi cho ai.","kp.rcNone":"Mã chưa sẵn sàng. Hãy mở lại khi có mạng","kp.lost":"Mở bản sao lưu","kp.lostSub":"Mật khẩu đã được đặt lại nên bản sao lưu vẫn khoá. Nhập mã khôi phục để mở.","kp.lostGo":"Mở","kp.lostNo":"Tôi không có mã","kp.lostWarn":"Không có mã thì không ai mở được bản cũ. Bắt đầu lại sẽ xoá bản cũ và sao lưu các khoản trên máy này.","kp.lostYes":"Xoá bản cũ và bắt đầu lại","kp.eCode":"Mã chưa đúng, hãy kiểm tra lại","kp.wait":"Chưa sao lưu","kp.mixT":"Máy này có khoản của người khác","kp.mix":"{0} khoản ở đây thuộc tài khoản khác. Gộp vào sổ của bạn? Nếu không, chúng được cất riêng và trở lại khi người đó đăng nhập.","kp.mixNo":"Không, chỉ xem của tôi","kp.mixYes":"Gộp lại",
  "scan.kept":"Đã ghi và nhớ tên cửa hàng “{0}”","scan.old":"Bạn đã đến đây rồi, đã điền như lần trước","scan.vague":"Tên cửa hàng khó đọc. Sửa một lần, lần sau sẽ nhớ","scan.saved":"Đã ghi {0} {1}","undo":"Hoàn tác",
  "scan.again":"Máy thiếu bộ nhớ nên trang vừa bị đóng. Hãy chọn lại ảnh",
@@ -1772,7 +1773,7 @@ const actions={
 };
 
 /* ================= boot (data lives in this browser) ================= */
-const APP_VER="3.9";
+const APP_VER="3.9.1";
 function loadStore(){
   const raw=localStorage.getItem(LS_KEY);if(!raw)return;
   let j=null;try{j=JSON.parse(raw);const d=cleanData(j);S.months=d.months;S.settings=d.settings;S.mail=d.mail;syncCats();lsStamp=raw}
@@ -2100,7 +2101,9 @@ function pairUp(items){
 /* what the entry written by hand left open is filled in from the picture or the statement */
 /* logged as "other" back then, and now we know better; a person's own "other" stays */
 const lacks=(e,i)=>e.cat==="other"&&!!i.cat&&i.cat!=="other"&&i.sure!==false&&!catOffs.has(i.cat)&&(S.settings.learn||{})[nk(e.shop||i.shop)]!=="other";
-function fillUp(items){const was=[];let n=0;items.forEach(i=>{if(i.why!=="same"||!i.had)return;const mk=mkOf(i.had.date),e=S.months[mk]&&S.months[mk][i.had.id];if(!e)return;const x=Object.assign({},e);let more=false;if(!x.shop&&i.shop){x.shop=i.shop;more=true}if(lacks(x,i)){x.cat=i.cat;more=true}if(!x.pay&&i.pay)more=true;if(more)n++;["pay","tm","mid"].forEach(k=>{if(!x[k]&&i[k])x[k]=i[k]});if(JSON.stringify(x)!==JSON.stringify(e)){was.push([mk,i.had.id,e]);S.months[mk][i.had.id]=x}});
+/* older versions noted the card behind a payment app; the same screenshot sent again puts the app itself */
+const APPS=["paypay","epay","alipay","wechat","momo"],repay=(e,i)=>e.src==="shot"&&!!e.mid&&e.mid===i.mid&&e.pay==="credit"&&APPS.includes(i.pay);
+function fillUp(items){const was=[];let n=0;items.forEach(i=>{if(i.why!=="same"||!i.had)return;const mk=mkOf(i.had.date),e=S.months[mk]&&S.months[mk][i.had.id];if(!e)return;const x=Object.assign({},e);let more=false;if(!x.shop&&i.shop){x.shop=i.shop;more=true}if(lacks(x,i)){x.cat=i.cat;more=true}if(!x.pay&&i.pay)more=true;if(repay(x,i)){x.pay=i.pay;more=true}if(more)n++;["pay","tm","mid"].forEach(k=>{if(!x[k]&&i[k])x[k]=i[k]});if(JSON.stringify(x)!==JSON.stringify(e)){was.push([mk,i.had.id,e]);S.months[mk][i.had.id]=x}});
   return {n,any:was.length>0,back:()=>was.forEach(([mk,id,e])=>{if(S.months[mk]&&S.months[mk][id])S.months[mk][id]=e})}}
 const dropNew=ids=>ids.forEach(([id,dt])=>{const mk=mkOf(dt);if(S.months[mk]){delete S.months[mk][id];if(!Object.keys(S.months[mk]).length)delete S.months[mk]}});
 /* yen rate for a past month (mid-month), so last spring's bill isn't converted at today's rate */
@@ -2165,7 +2168,7 @@ function openShots(lists,lost){
   const root=$("#sheetRoot");if(!root.firstElementChild)backFocus=document.activeElement;
   const today=ymd(new Date()),known=new Set(allEntries().map(e=>e.mid).filter(Boolean)),got={},now=snapRates();let old=0;
   let items=joinShots(lists);const blind=items.length&&items.every(i=>!i.date);
-  items=items.filter(i=>{const e=i.mid&&known.has(i.mid)&&allEntries().find(e=>e.mid===i.mid);if(e){if(i.type==="exp"&&!i.why&&(lacks(e,i)||!e.pay&&i.pay)){i.why="same";i.had=e;return true}old++;return false}return true}).map(i=>Object.assign({},i,i.date?{}:{date:blind?today:i.guess||today,open:true},i.half||i.low?{ask:true}:{}));items.forEach(i=>{if(i.open&&!blind)i.ask=true});
+  items=items.filter(i=>{const e=i.mid&&known.has(i.mid)&&allEntries().find(e=>e.mid===i.mid);if(e){if(i.type==="exp"&&!i.why&&(lacks(e,i)||!e.pay&&i.pay||repay(e,i))){i.why="same";i.had=e;return true}old++;return false}return true}).map(i=>Object.assign({},i,i.date?{}:{date:blind?today:i.guess||today,open:true},i.half||i.low?{ask:true}:{}));items.forEach(i=>{if(i.open&&!blind)i.ask=true});
   pairUp(items);items.forEach(i=>{i.on=!i.why&&!i.ask});items.sort((a,b)=>(b.date+(b.tm||"")).localeCompare(a.date+(a.tm||"")));
   const months=[...new Set(items.filter(i=>i.cur==="CNY"&&i.date.slice(0,7)<ymOf(new Date())).map(i=>i.date.slice(0,7)))],wait=Promise.all(months.map(async m=>{got[m]=await monthRate(m)}));
   const curs=[...new Set(items.map(i=>i.cur))];
@@ -2175,7 +2178,8 @@ function openShots(lists,lost){
   const kindText=it=>it.cat==="other"&&!it.hand?t("shots.pick"):catName(it.cat)+(it.sure===false&&!it.hand?t("shots.q"):"");
   const drop=(cls,label,attr,al,o)=>`<label class="pickr${cls}"><span>${esc(label)}</span>${svg("down")}<select ${attr} aria-label="${esc(al)}">${o}</select></label>`;
   const adds=it=>it.why==="same"&&it.had?[!it.had.shop&&it.shop?it.shop:"",lacks(it.had,it)?catName(it.cat):"",!it.had.pay&&it.pay?payName(it.pay):""].filter(Boolean):[];
-  const say=it=>{if(it.why==="same"){const add=adds(it);return t("shots.had",it.had.shop||catName(it.had.cat))+(add.length?t("shots.adds",add.join(lat()?", ":"、")):"")}return it.why==="dup"?t("shots.near",dayLabel(parse(it.had.date),true)):it.why?t(it.why==="void"?"shots.void":"bill.w."+it.why):""};
+  const fixes=it=>it.why==="same"&&!!it.had&&repay(it.had,it);
+  const say=it=>{if(it.why==="same"){const add=adds(it);return t("shots.had",it.had.shop||catName(it.had.cat))+(add.length?t("shots.adds",add.join(lat()?", ":"、")):"")+(fixes(it)?t("shots.repay",payName(it.pay)):"")}return it.why==="dup"?t("shots.near",dayLabel(parse(it.had.date),true)):it.why?t(it.why==="void"?"shots.void":"bill.w."+it.why):""};
   /* each payment says what it was for and how it was paid, and both can be changed on the spot */
   const row=(it,i)=>{const s=say(it),set=it.type==="exp"&&(!it.why||it.on);return `<div class="brow shot"><input type="checkbox" id="si${i}" data-si="${i}" ${it.on?"checked":""} aria-label="${esc([it.shop,fmt(it.amt,it.cur)].join(" "))}"><span class="glyph" aria-hidden="true">${stamp(catMap[it.cat]||catMap.other)}</span><div class="mid"><label for="si${i}"><b>${esc(it.shop)}</b>${s?`<span>${esc(s)}</span>`:""}</label>${set?`<div class="picks">${drop(it.cat==="other"&&!it.hand?" need":"",kindText(it),`data-sc="${i}"`,t("shots.cat",it.shop),catOpts(it))}${drop("",it.pay?payName(it.pay):t("ed.pay"),`data-sp="${i}"`,t("ed.pay")+" "+it.shop,payOpts(it.pay||""))}</div>`:""}</div><label class="amt" for="si${i}">${it.type==="inc"?"+":""}${esc(fmt(it.amt,it.cur))}</label></div>${it.open?`<label class="sday"><span>${esc(t(blind?"shots.noday":"shots.cut"))}</span><input type="date" data-sd="${i}" value="${esc(it.date)}" max="${today}"></label>`:""}${it.half||it.low?`<label class="sday"><span>${esc(t(it.half?"shots.half":"shots.low"))}</span><input data-sa="${i}" inputmode="decimal" value="${esc(grp(it.amt))}" autocomplete="off"></label>${it.alts&&it.alts.length>1?`<div class="alts">${it.alts.map(v=>`<button data-sv="${i}" data-v="${v}">${esc(fmt(v,it.cur))}</button>`).join("")}</div>`:""}`:""}`};
   const pick=f=>items.map((it,i)=>[it,i]).filter(x=>f(x[0])),flat=l=>l.map(x=>row(...x)).join("");
@@ -2206,7 +2210,7 @@ function openShots(lists,lost){
   };
   const sum=()=>{const p=items.filter(i=>i.on),ex=p.filter(i=>i.type==="exp"),inc=p.length-ex.length,b=$("#billGo");
     if($("#billSum")){$("#billSum").textContent=curs.filter(c=>ex.some(i=>i.cur===c)).map(c=>fmt(ex.filter(i=>i.cur===c).reduce((a,i)=>a+i.amt,0),c)).join(" + ")||fmt(0,curs[0]);$("#billN").textContent=t("bill.n",String(ex.length))+(inc?t("bill.nInc",String(inc)):"")}
-    const f=items.filter(i=>!i.on&&adds(i).length).length;b.textContent=p.length?t("bill.go",String(p.length)):f?t("shots.fix",String(f)):t("shots.ok")};
+    const f=items.filter(i=>!i.on&&(adds(i).length||fixes(i))).length;b.textContent=p.length?t("bill.go",String(p.length)):f?t("shots.fix",String(f)):t("shots.ok")};
   const close=()=>{root.innerHTML="";S.tab="list";S.f={q:"",cat:null,on:false};S.day=null;S.anim=true};
   async function go(){
     const p=items.filter(i=>i.on),b=$("#billGo");b.disabled=true;if(p.length&&months.length){b.textContent=t("bill.saving");await wait;if(!b.isConnected)return}
@@ -2542,9 +2546,11 @@ const SLIP={
   place:/(?:[都道府県]|市|区).*(?:\d|丁目|[一二三四五六七八九十]番)|^〒|(?:[町村]|丁目)\d+/,
   /* words that tell the kind of shop when its name is not a known chain */
   KIND:[["mart",/スーパー|マート|ストア|生鮮|青果|精肉|鮮魚|食品館|酒店|DISCOUNTFOODS|MARKET|マーケット|コンビニ/],["daily",/ドラッグ|薬局|薬店|ホームセンター|100円|雑貨|文具/],["med",/医院|病院|クリニック|歯科|調剤/],["trans",/駐車|パーキング|PARKING|きっぷ|乗車|高速|運賃|チャージ|駅(?:$|務|売)/],["food",/食堂|ベーカリー|BAKERY|(?<!ジャ)パン(?!ダ|フ|ク)|喫茶|カフェ|CAFE|珈琲|ダイニング|キッチン|弁当|そば|うどん|ラーメン|定食|寿司|鮨|麺|茶屋|茶房|焼|鍋|丼|菓子|甘味|割烹|料理|バーガー|BURGER|居酒屋|酒場|バル|レストラン|テーブル|伝票NO/]],
-  rows(rs){return rs.map(r=>{const s=SLIP.tidy(r.s),ps=r.p.map(p=>({s:SLIP.tidy(p.s),h:p.h,c:p.c})),am=RC.amounts(s.replace(/(\d)\s*[%％]/g,"$1%").replace(/\(?\d+%\)?/g," "));
+  /* "from 200 yen", "/ 100,000 yen", "5,000 yen to go": a condition or a goal, never what was paid */
+  real:s=>s.replace(/\d[\d,.]*\s*円\s*(?:以上|以下|未満|ごと|毎|につき)/g," ").replace(/(^|\s)\/\s*\d[\d,.]*\s*円/g,"$1 ").replace(/(?:まで|あと)\s*(?:あと)?\s*\d[\d,.]*\s*円/g," "),
+  rows(rs){return rs.map(r=>{const s=SLIP.tidy(r.s),ps=r.p.map(p=>({s:SLIP.tidy(p.s),h:p.h,c:p.c})),am=RC.amounts(SLIP.real(s).replace(/(\d)\s*[%％]/g,"$1%").replace(/\(?\d+%\)?/g," "));
     let ac=0,ah=0;for(const p of ps)if(/\d/.test(p.s)){ac=p.c;ah=p.h}/* the amount that belongs to a label is the first one to its right: two slips can lie side by side */
-    const after=re=>{const i=ps.findIndex(p=>re.test(RC.compact(p.s)));if(i<0)return null;for(const p of ps.slice(i)){const a=RC.amounts(p.s.replace(/\(?\d+\s*[%％]\)?/g," "));if(a.length)return a[a.length-1].v}return null};
+    const after=re=>{const i=ps.findIndex(p=>re.test(RC.compact(p.s)));if(i<0)return null;for(const p of ps.slice(i)){const a=RC.amounts(SLIP.real(p.s).replace(/\(?\d+\s*[%％]\)?/g," "));if(a.length)return a[a.length-1].v}return null};
     return {s,after,n:SLIP.name(r.s),k:RC.compact(s),ps,am:am.map(a=>a.v),mk:am.some(a=>a.marked),v:am.length?am[am.length-1].v:null,c:ac,h:Math.max(...ps.map(p=>p.h)),ah}})},
   total(R,shot){
     const yen=R.reduce((n,r)=>n+(r.s.match(/[\u3041-\u30FA円]/g)||[]).length,0)>2,S=new Map(),add=(v,n,why)=>{if(!(v>0)||v>=1e10||yen&&v%1)return;const k=Math.round(v*100)/100,o=S.get(k)||{n:0,why:[]};if(o.why.includes(why))return;o.n+=n;o.why.push(why);S.set(k,o)};
@@ -2611,7 +2617,7 @@ const SLIP={
     const cn=g.cur==="CNY",k=list?["other",false]:LIST.kind(g.shop,"",cn,g.tag,{cur:g.cur}),h=k[1]?null:SLIP.KIND.find(([c,re])=>re.test(RC.compact(g.shop))&&!catOffs.has(c));
     return {list,total:g.v,sure:g.sure&&!list,ask:list?[]:g.ask,many:!!list||g.v==null,why:g.why,n:g.dom?9:4,cur:g.cur,dated:!!g.date,date:g.date||ymd(new Date()),pay:g.pay,merchant:list?"":g.shop,id:"",raw:g.shop,old:false,vague:!g.plain,cat:k[1]?k[0]:h?h[0]:"other"}},
   read(rows,shot){
-    const R=SLIP.rows(rows.filter(r=>r.s)),paper=[/領収|レシート|RECEIPT/,/小計|外税|内税|内消費/,/預|釣/,/対象/,/登録番号|T\d{13}/,/レジ|責|担当/].filter(re=>R.some(r=>re.test(r.k)&&!/レシート登録|経費申請|円以上の/.test(r.k))).length;if(paper>2)shot=false; // an electronic receipt is as flat as a payment screen
+    const R=SLIP.rows(rows.filter(r=>r.s)),paper=[/領収|レシート|RECEIPT/,/小計|外税|内税|内消費/,/預|釣/,/対象/,/登録番号|T\d{13}/,/レジ(?!ット)|責|担当/].filter(re=>R.some(r=>re.test(r.k)&&!/レシート登録|経費申請|円以上の/.test(r.k))).length;if(paper>2)shot=false; // an electronic receipt is as flat as a payment screen
     const g=(shot||paper<2)&&PAGE.read(rows);if(g&&(shot||g.app))return SLIP.screen(rows,g);
     const T=SLIP.total(R,shot),id=SHOP.ids(R),[raw,plain]=T.many?["",true]:SLIP.shop(R,shot),old=shot||T.many?null:SHOP.known(id,raw);let shop=raw;
     /* been here before: the name as the person keeps it */
@@ -2637,6 +2643,15 @@ const LIST={
   TAGS:{food:/^(?:食費|外食費?|飲食|グルメ|カフェ|昼食|夕食|朝食|餐饮美食|餐饮|美食|DINING|FOOD ?& ?DRINK|RESTAURANTS?)$/,mart:/^(?:食料品|食品|スーパー|コンビニ|买菜|超市|GROCERIES)$/,daily:/^(?:日用品|日用雑貨|生活用品|ショッピング|買い物|日用百货|家居家装|数码电器|母婴亲子|宠物|SHOPPING)$/,trans:/^(?:交通費?|交通出行|爱车养车|自動車|ガソリン|TRANSPORT(?:ATION)?|TRAVEL)$/,util:/^(?:水道・?光熱費?|光熱費|公共料金|住房物业|UTILITIES)$/,phone:/^(?:通信費?|充值缴费)$/,cloth:/^(?:衣服・?美容|衣類|美容|ファッション|服饰装扮|美容美发)$/,med:/^(?:医療費?|健康・?医療|医疗健康|HEALTH)$/,fun:/^(?:趣味・?娯楽|娯楽|エンタメ|レジャー|文化休闲|运动户外|ENTERTAINMENT)$/,study:/^(?:教育|教養・?教育|教育培训)$/,social:/^(?:交際費?)$/,rent:/^(?:住宅|家賃|住居費)$/,tax:/^(?:税・?社会保障|税金|保険)$/,home:/^(?:酒店旅游)$/},
   /* how one payment was paid: what stands under it */
   payOf(l){for(const k of l){if(/PAYPAY(?:カド|CARD)|クレジット|CREDIT|VISA|MASTER|JCB|AMEX|信用卡|^[^口]{0,8}カド(?:払い?|決済|利用)?$/.test(k))return "credit";if(/PAYPAY(?:残高|マネ|ポイント|商品券)?|^残高(?:払い?|支払い?)?$/.test(k))return "paypay";if(/零钱|微信/.test(k))return "wechat";if(/花呗|余额宝|支付宝/.test(k))return "alipay";if(/口座振替|口座引落|銀行口座|デビット/.test(k))return "bank"}return SLIP.pay(l.map(k=>({k})))},
+  /* the history or receipt of a payment app: whatever was paid there was paid with that app. The card or account behind it, printed under
+     each payment, does not change that. A card statement or a household ledger that merely names the app is not such a page */
+  app(P,cur){if(cur==="CNY"||cur==="VND")return LIST.wallet(P,cur);if(cur!=="JPY")return "";
+    const K=P.map(r=>RC.compact(r.p.map(q=>q.s).join(" "))),Q=P.flatMap(r=>r.p.map(q=>RC.compact(q.s))),n=re=>K.filter(k=>re.test(k)).length,at=K.findIndex(k=>/\d円|[¥]\d/.test(k)),top=at<0?K:K.slice(0,at);
+    if(top.some(k=>/^.{0,2}(?:D払い|楽天ペイ|メルペイ|MERPAY|AUPAY|ファミペイ|LINEPAY)(?:アプリ)?.{0,2}(?:ご?利用|お?取引|お?支払い?|決済)?の?(?:履歴|明細|詳細|内容|完了)?.{0,2}$/.test(k)))return "epay";
+    if(n(/ご?利用(?:明細|代金|先)|\d回払|ご?請求(?:金?額|書)|VPASS/))return "";
+    const kinds=new Set(Q.map(q=>(q.match(/^.?PAYPAY(残高|カ[ー-]?ド|銀行|ポイント?|クレジット|マネ[ー-]?|商品券|ステップ)/)||[])[1]).filter(Boolean)).size,
+      when=n(/20\d\d年\d{1,2}月\d{1,2}日\d{1,2}時\d{2}分/),state=n(/支払い?(?:完了|受付)|付与(?:処理中|予定|完了)|返金(?:完了|済)|経費申請|詳細を表示する/);
+    return when&&(state||kinds)||kinds>1&&(state||n(/取引履歴/))?"paypay":""},
   /* the page says which app or card it belongs to, by name or by the way it is laid out */
   wallet(P,cur){const T=P.map(r=>r.p.map(q=>q.s).join(" ")),K=T.map(t=>RC.compact(t)),n=re=>K.filter(k=>re.test(k)).length,t=re=>T.filter(x=>re.test(x)).length;
     if(cur==="CNY")return n(/微信|WECHAT|零钱|查找交易|全部账单|收支统计/)?"wechat":n(/支付宝|ALIPAY|花呗|余额宝|收支分析|账单管理/)||n(/^(?:餐饮美食|日用百货|交通出行|充值缴费|服饰装扮|文化休闲|数码电器|医疗健康|转账红包|信用借还)$/)>1||t(/(?:^|\s)(?:\d{2}-\d{2}|今天|昨天)\s*\d{2}:\d{2}/)>1?"alipay":t(/\d月\d{1,2}日\s*\d{2}:\d{2}/)>1?"wechat":"";
@@ -2728,9 +2743,9 @@ const LIST={
       const day=d&&d.date||null;if(day){dayRows.add(D.indexOf(d));last=day}
       items.push({date:day,guess:last,tm,amt:a.v,cur,type:why==="inc"?"inc":"exp",why,shop,sub:nk(subL)===nk(shop)?"":subL,pay:LIST.payOf(br.map(r=>r.k)),...(k=>({cat:why==="inc"?"oinc":k[0],sure:why==="inc"||k[1]}))(LIST.kind(shop,subL,cn,tag,{tm,amt:a.v,cur,far:!!why,logo})),half:(n===0||n===A.length-1)&&a.h<mh*.86&&Math.max(...name.map(q=>q.h))<nm*.9||a.c<.75})});
     /* one way of paying on the whole screen: the line that was cut off has it too */
-    const ways=[...new Set(items.map(i=>i.pay).filter(Boolean))],one=ways.length===1?ways[0]:ways.length?"":LIST.wallet(P,page);items.forEach(i=>{if(!i.pay&&i.why!=="inc")i.pay=one});
+    const ways=[...new Set(items.map(i=>i.pay).filter(Boolean))],one=ways.length===1?ways[0]:ways.length?"":LIST.wallet(P,page);const home=LIST.app(P,page);items.forEach(i=>{if(i.why!=="inc")i.pay=home||i.pay||one});
     /* a payment whose upper half is off the screen shows only its date */
-    if(mode==="below"&&early>=0)cut=1;
+    if(mode==="below"&&early>=0&&!P.slice(Math.max(0,early-2),early+2).some(r=>r.p.some(q=>/ポイント|付与|\d\s?PT$/.test(LIST.flat(q.s)))))cut=1;
     return items.length>1?{items,cut,title,days:dayRows.size}:null;
   }
 };
@@ -2787,7 +2802,8 @@ const PAGE={
     const names=[],nice=q=>{const k=PAGE.flat(q.s);return [...k].length>1&&q.c>.55&&/[A-Z\u00C0-\u024F\u3041-\u3096\u30A1-\u30FC\u3400-\u9FFF\u1EA0-\u1EF9]{2}/.test(k)&&!day.test(q.s)&&!PAGE.dull.test(k)&&!PAGE.cond.test(q.s)&&!/^\d+(?:回|分|点)|^[\d.,]+[A-Z³²]{1,3}$/.test(k)&&!/^[\/+\-]/.test(q.s)};let shop="",plain=true;
     for(const q of T){const m=RC.normalize(q.raw).match(/^\s*([ごニ二]?利用(?:先|店名?|店舗名?|加盟店名?)|お?支払い?先|加盟店名?|店舗名|店名|取引先|收款方)[\s:_.。、]*(\S.{1,38})$/);if(m&&!/^(?:は|の|を|が|情報|名$|番号|コード)/.test(m[2])){shop=SLIP.name(m[2]);plain=q.c>.8;break}}
     if(!shop)for(const q of T)if(PAGE.payee.test(PAGE.flat(q.s))){const o=R[q.ri].p.filter(z=>z.x>q.x+q.w*.8&&z!==q&&!day.test(z.s)),b=o.length?o:R[q.ri+1]&&R[q.ri+1].p.filter(z=>Math.abs(z.x-q.x)<mh*2&&nice(z))||[];if(b.length){shop=SLIP.name(b.map(z=>z.raw).join(" "));plain=Math.min(...b.map(z=>z.c))>.8;break}}
-    if(!shop){const ok=T.filter(q=>!q.part&&nice(q)&&!(R[q.ri].p.length>1&&q.x<W*.3&&R[q.ri].p.some(z=>z!==q&&z.x>W*.5&&z.x+z.w>W*.8))),logo=q=>ok.some(z=>z!==q&&z.h>q.h*1.15&&z.x>=q.x+q.w*.7&&Math.abs(z.y-q.y)<z.h*1.3&&z.x-q.x-q.w<z.h*2.5),lim=a?a.y+a.h*(dom?3:.2):1e9;
+    if(!shop){const beside=q=>!!a&&!a.tot&&a.ri===q.ri&&(q.h>=mh*1.05||q.h>=mh*.9&&a.unit&&!!LIST.app(R,"JPY")), // one row cut out of a history: the shop stands left of the amount, in the larger type
+      ok=T.filter(q=>!q.part&&nice(q)&&!(!beside(q)&&R[q.ri].p.length>1&&q.x<W*.3&&R[q.ri].p.some(z=>z!==q&&z.x>W*.5&&z.x+z.w>W*.8))),logo=q=>ok.some(z=>z!==q&&z.h>q.h*1.15&&z.x>=q.x+q.w*.7&&Math.abs(z.y-q.y)<z.h*1.3&&z.x-q.x-q.w<z.h*2.5),lim=a?a.y+a.h*(dom?3:.2):1e9;
       ok.filter(q=>q.y<=lim&&!logo(q)).forEach(q=>{const b=SHOP.find(q.s);names.push({q,n:4*Math.min(2.2,q.h/mh)+(b?b.exact?3:1:0)+(a&&q.y<a.y?1:0)-(a?Math.abs(a.y-q.y)/(8*a.h):0)-(q.c<.8?2:0)+(ok.some(z=>z!==q&&z.h>q.h*.95&&PAGE.flat(z.s).length>PAGE.flat(q.s).length&&PAGE.flat(z.s).includes(PAGE.flat(q.s)))?-6:0)})});names.sort((x,y)=>y.n-x.n);
       if(names.length){const q=names[0].q,l=[q];let e=q;for(const z of R[q.ri].p.filter(z=>z.x>q.x).sort((x,y)=>x.x-y.x))if(z.x-e.x-e.w<q.h*1.3&&z.h>q.h*.7&&z.h<q.h*1.4&&nice(z)){l.push(z);e=z}
         /* a long name runs on in the next line: same size, same left edge or centre */
@@ -2801,9 +2817,10 @@ const PAGE={
     if(at>=0)pay=LIST.payOf([K[at].replace(/^お?(?:支払い?|決済)方法|^(?:支付|付款)方式/,"")||K[at+1]||""].concat(R[at].p.length<2&&K[at+1]?[K[at+1]]:[]));
     const w=LIST.wallet(R,cur);
     if(!pay||cur==="CNY")pay=(w==="credit"&&!K.some(k=>/カド|VISA|JCB|MASTER|AMEX|回払|支払い?区分|リボ|利用先|利用店/.test(k))?"":w)||(cur==="JPY"&&K.some(k=>/^お?振込/.test(k))?"bank":"")||(cur!=="CNY"?"":/账单分类|收单机构|创建时间|商品说明/.test(txt)?"alipay":/当前状态|商户全称|交易单号|商户单号/.test(txt)?"wechat":"")||pay||SLIP.pay(R0)||(cur==="JPY"&&/経費申請|詳細を表示する/.test(txt)&&/支払い(?:完了|受付)/.test(txt)?"paypay":"");
-    if(cur==="JPY"&&at<0&&K.some(k=>/PAYPAYカド/.test(k))&&!K.some(k=>/PAYPAYステップ/.test(k)))pay="credit";
+    const own=LIST.app(R,cur);if(own){pay=own;if(a&&!dom&&!alts.length&&a.unit&&a.c>=.8&&new Set(F.filter(f=>f.unit).map(f=>f.v)).size===1)sure=true}
+    else if(cur==="JPY"&&at<0&&K.some(k=>/PAYPAYカド/.test(k))&&!K.some(k=>/PAYPAYステップ/.test(k)))pay="credit";
     /* compressed by a chat app a screenshot looks like a photo; its words give it away */
-    const app=R.some(r=>r.p.some(q=>/^(?:お?支払い?(?:が?完了(?:しました)?|受付|の?詳細|方法)|お?取引(?:詳細|内容|番号)|.*利用(?:明細|詳細|金額|可能額|のお知らせ).*|詳細を表示する|注文(?:の詳細|内容|番号)|状況|承認済み|振込(?:完了|金額)|账单详情|订单详情|行程详情|当前状态|支付(?:成功|时间|方式)|交易(?:成功|单号)|付款方式|实付款|CHI.{0,3}TI.*GIAO.*|TH.NHC.NG)$/.test(PAGE.flat(q.s))));
+    const app=R.some(r=>r.p.some(q=>/^(?:お?支払い?(?:が?完了(?:しました)?|受付|の?詳細|方法)|お?取引(?:詳細|内容|番号)|.*利用(?:明細|詳細|金額|可能額|のお知らせ).*|詳細を表示する|レシート登録.*|経費申請.*|.{0,2}PAYPAYステップ|.*の付与率.*|注文(?:の詳細|内容|番号)|状況|承認済み|振込(?:完了|金額)|账单详情|订单详情|行程详情|当前状态|支付(?:成功|时间|方式)|交易(?:成功|单号)|付款方式|实付款|CHI.{0,3}TI.*GIAO.*|TH.NHC.NG)$/.test(PAGE.flat(q.s))));
     return {app,v:a?a.v:null,sure:!!a&&sure&&!alts.length,ask:alts.length>1?alts.slice(0,4):[],dom,shop,plain,cur,date,pay,why:[dom?"big":said.length?"named":"guess"],tag:R.flatMap(r=>r.p).map(q=>LIST.tag(q.s)).find(Boolean)||(/配達(?:手数料|完了)/.test(txt)?"food":/利用時間/.test(txt)&&/距離/.test(txt)?"trans":null)}}
 };
 /* a screenshot is flat and noise-free, unlike a photo of paper */
