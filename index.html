@@ -222,6 +222,7 @@ nav.tabs .fab{width:64px;height:64px;border-radius:50%;background:var(--blue);co
 .brow{display:flex;align-items:center;gap:12px;min-height:60px;cursor:pointer;content-visibility:auto;contain-intrinsic-size:auto 60px} .brow input{width:22px;height:22px;flex:none;accent-color:var(--blue);margin:0} .brow .mid{flex:1;min-width:0;line-height:1.3} .brow .mid b,.brow .mid span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .brow .mid b{font-weight:400} .brow .mid span{font-size:13px;color:var(--stone)} .brow .amt{font:500 19px var(--num);white-space:nowrap} .brow:has(input:not(:checked)) .amt{color:var(--stone)} .bend{padding:12px 0}
 .shot{align-items:flex-start;padding:10px 0;contain-intrinsic-size:auto 92px;cursor:default} .shot>input{margin-top:9px} .shot .mid>label{display:block;cursor:pointer;min-height:40px;padding-top:9px} .shot .mid span{white-space:normal} .shot .amt{cursor:pointer;padding-top:7px}
 .picks{display:flex;flex-wrap:wrap;gap:8px;margin:0 -80px 0 0} .pickr{position:relative;display:inline-flex;align-items:center;gap:4px;height:36px;padding:0 10px 0 14px;border-radius:18px;background:var(--mist);color:var(--blue);font-size:15px;max-width:100%} .brow .mid .pickr span{color:inherit;font-size:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .pickr .i{width:16px;height:16px;flex:none} .pickr select{position:absolute;inset:-4px 0;width:100%;height:44px;opacity:0;font-size:16px;cursor:pointer} .pickr:focus-within{outline:2px solid var(--blue);outline-offset:2px} .pickr.need{background:var(--blue);color:#fff}
+.alts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px} .alts button{height:44px;padding:0 16px;border-radius:22px;background:var(--blue);color:#fff;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums} .shots .alts{margin:6px 0 8px 34px}
 .payall{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;font-size:13px;color:var(--stone)} .payall .pickr{flex:none}
 .sdate{display:flex;justify-content:space-between;margin:20px 0 0;font-size:13px;font-weight:400;color:var(--stone)} .sday{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px 34px;font-size:13px;color:var(--stone)} .sday input{min-height:44px;padding:0 12px;border:0;border-radius:12px;background:var(--mist);color:var(--blue);font:400 16px var(--num)}
 .conv.twin{color:var(--red)}
@@ -586,6 +587,7 @@ const I18N = {
  "shots.near":["{0}有一笔同样金额，可能是同一笔","{0}に同じ金額があります。同じ支払いかもしれません","Same amount on {0}, maybe the same payment"],
  "shots.void":["取消或退款","取消・返金","Cancelled or refunded"],
  "shots.cut":["日期没拍到，请选一下","日付が写っていません。選んでください","The date is cut off. Pick it"],
+ "shots.low":["金额没把握，请核对","金額に自信がありません。確認","Not sure about the amount. Check it"],
  "shots.half":["只拍到一半，金额请核对","半分しか写っていません。金額を確認","Only half of it is visible. Check the amount"],
  "shots.noday":["图里没有日期","画像に日付がありません","No date in the picture"],
  "shots.top":["最上面有一笔只拍到一半，没有算进来。","一番上の1件は途中で切れているため、含めていません。","One payment at the top was cut off and is not included."],
@@ -611,6 +613,7 @@ const I18N = {
  "scan.tap":["金额对的话，点框住的分类就记好。","金額が合っていれば、枠のカテゴリを押すと記録します。","If the amount is right, tap the framed category to save."],
  "scan.nocat":["没认出是什么消费，点一个分类就记好，下次会记得。","何の支出か読み取れませんでした。カテゴリを押すと記録し、次から覚えます。","Could not tell what it was for. Tap a category to save. It is remembered next time."],
  "scan.nopay":["图里没写支付方式。","支払い方法は写っていません。"," No payment method in the picture."],
+ "scan.which":["图上有几个金额，点实际付的那个：","金額がいくつかあります。実際に払った額を選んでください：","Several amounts here. Tap the one you paid:"],
  "scan.unsure":["金额不太确定，请对照图片改一下","金額に自信がありません。画像と見比べてください","Not sure about the total. Please check it against the picture"],
  "set.baseDone":["每月预算已按现在的汇率换算成 {0}","月の予算を現在のレートで {0} に換算しました","Monthly budget converted to {0} at the current rate"],
  "est.refWise":["参考费率，按 Wise 官网 2025年12月的例子估算","参考値（Wise公式サイト2025年12月の例から概算）","Reference, estimated from Wise's Dec 2025 example"],
@@ -851,7 +854,7 @@ const VI = {
  "ed.fxRate":"Tỷ giá của bạn {0} · {1}","ed.loss":"mất khoảng {0}","ed.gain":"lợi hơn thị trường {0}",
  "ed.scannedLow":"Không thấy tổng tiền. Bạn nhập tay nhé",
  "saved":"Đã ghi","updated":"Đã cập nhật","deleted":"Đã xóa",
- "scan.wait":"Ảnh chỉ được đọc trên máy bạn, không tải lên mạng. Lần đầu cần tải khoảng 12 MB, chỉ một lần.","scan.stop":"Dừng","scan.many0":"Có nhiều khoản nhưng không tách được. Hãy nhập khoản cần ghi","shots.open":"Xem tất cả","shots.t":"Đọc được {0} khoản","shots.none":"Không có khoản mới","shots.read":"Đang đọc ảnh","shots.at":"Ảnh {0} trên {1}","shots.same":"Đã ghi rồi, không ghi lại","shots.sameSub":"Cùng ngày và cùng số tiền được tính là một khoản. Nếu thật sự là hai khoản, hãy đánh dấu.","shots.had":"Trùng với “{0}” bạn đã ghi","shots.near":"{0} có cùng số tiền, có thể là một khoản","shots.void":"Đã huỷ hoặc hoàn tiền","shots.cut":"Ảnh không có ngày, hãy chọn","shots.half":"Chỉ thấy một nửa, hãy kiểm tra số tiền","shots.noday":"Ảnh không có ngày","shots.top":"Khoản trên cùng bị cắt nên không được tính.","shots.lost":"Không đọc được {0} ảnh.","shots.cat":"Danh mục của {0}","scan.got":"Đọc được: {0}","scan.tap":"Nếu số tiền đúng, chạm danh mục có khung để lưu.","scan.nocat":"Không rõ khoản này là gì. Chạm một danh mục để lưu, lần sau sẽ nhớ.","scan.nopay":" Ảnh không ghi cách trả.","shots.fix":"Bổ sung {0} khoản","shots.pick":"Chọn danh mục","shots.q":"?","shots.no":"Có {0} khoản không rõ loại. Chạm “Chọn danh mục”. Chọn một lần, lần sau sẽ nhớ.","shots.guess":"Dấu “?” là phỏng đoán. Chạm để đổi.","shots.payall":"{0} khoản không ghi cách trả. Chọn chung:","shots.adds":". Bổ sung: {0}","shots.ok":"OK","shots.filled":"Không ghi trùng. Đã bổ sung {0} khoản","twin.is":"Ngày này đã có {0}: {1}","twin.scan":"Ngày này đã có {0}: {1}. Chỉ tính một khoản","twin.kept":"{0} đã ghi rồi ({1}), không ghi lại","twin.both":"Là hai khoản, ghi cả hai","twin.two":"Ngày này có hai khoản {0}. Có phải là một?","twin.one":"Giữ một khoản",
+ "scan.wait":"Ảnh chỉ được đọc trên máy bạn, không tải lên mạng. Lần đầu cần tải khoảng 12 MB, chỉ một lần.","scan.stop":"Dừng","scan.many0":"Có nhiều khoản nhưng không tách được. Hãy nhập khoản cần ghi","shots.open":"Xem tất cả","shots.t":"Đọc được {0} khoản","shots.none":"Không có khoản mới","shots.read":"Đang đọc ảnh","shots.at":"Ảnh {0} trên {1}","shots.same":"Đã ghi rồi, không ghi lại","shots.sameSub":"Cùng ngày và cùng số tiền được tính là một khoản. Nếu thật sự là hai khoản, hãy đánh dấu.","shots.had":"Trùng với “{0}” bạn đã ghi","shots.near":"{0} có cùng số tiền, có thể là một khoản","shots.void":"Đã huỷ hoặc hoàn tiền","shots.cut":"Ảnh không có ngày, hãy chọn","shots.half":"Chỉ thấy một nửa, hãy kiểm tra số tiền","shots.noday":"Ảnh không có ngày","shots.top":"Khoản trên cùng bị cắt nên không được tính.","shots.lost":"Không đọc được {0} ảnh.","shots.cat":"Danh mục của {0}","scan.got":"Đọc được: {0}","scan.tap":"Nếu số tiền đúng, chạm danh mục có khung để lưu.","scan.nocat":"Không rõ khoản này là gì. Chạm một danh mục để lưu, lần sau sẽ nhớ.","scan.nopay":" Ảnh không ghi cách trả.","shots.fix":"Bổ sung {0} khoản","scan.which":"Ảnh có vài số tiền. Chạm số bạn đã trả:","shots.low":"Không chắc số tiền, hãy kiểm tra","shots.pick":"Chọn danh mục","shots.q":"?","shots.no":"Có {0} khoản không rõ loại. Chạm “Chọn danh mục”. Chọn một lần, lần sau sẽ nhớ.","shots.guess":"Dấu “?” là phỏng đoán. Chạm để đổi.","shots.payall":"{0} khoản không ghi cách trả. Chọn chung:","shots.adds":". Bổ sung: {0}","shots.ok":"OK","shots.filled":"Không ghi trùng. Đã bổ sung {0} khoản","twin.is":"Ngày này đã có {0}: {1}","twin.scan":"Ngày này đã có {0}: {1}. Chỉ tính một khoản","twin.kept":"{0} đã ghi rồi ({1}), không ghi lại","twin.both":"Là hai khoản, ghi cả hai","twin.two":"Ngày này có hai khoản {0}. Có phải là một?","twin.one":"Giữ một khoản",
  "kp.t":"Sổ luôn theo bạn","kp.sub":"Đổi máy hay xoá trình duyệt, các khoản vẫn còn. Dữ liệu được mã hoá trước khi gửi, chỉ bạn xem được.","kp.first":"Lần đầu? Tài khoản sẽ được tạo tự động","kp.go":"Tiếp tục","kp.typo":"Có phải {0}?","kp.wrong":"Email này đã có tài khoản, nhưng mật khẩu chưa đúng","kp.back":"Chào mừng bạn trở lại","kp.new":"Đã tạo tài khoản","kp.look":"Đang tìm các khoản của bạn","kp.got":"khoản đã trở lại","kp.put":"khoản đã được mã hoá và sao lưu","kp.all":"khoản, tất cả đều mới nhất","kp.empty":"Từ giờ mỗi khoản sẽ được tự động sao lưu","kp.fail":"Đã đăng nhập. Chưa sao lưu được, sẽ tự thử lại","kp.see":"Mở sổ","kp.notme":"Sai email, làm lại","kp.done":"Đã sao lưu {0} khoản · {1}","kp.now":"Đang sao lưu","kp.off":"Không có mạng. Sẽ sao lưu khi có mạng","kp.later":"Chưa sao lưu được, sẽ tự thử lại","kp.login":"Đăng nhập bằng email","kp.nudge":"Bạn đã ghi {0} khoản, chỉ có trên máy này. Đăng nhập để tự động sao lưu.","kp.fileSub":"Các khoản được tự động sao lưu vào tài khoản. Bạn cũng có thể lưu thêm một tệp.","kp.rc":"Mã khôi phục","kp.rcRow":"Dùng khi quên mật khẩu","kp.rcSub":"Nếu quên mật khẩu và không có máy này, mã này sẽ mở bản sao lưu. Hãy chụp màn hình hoặc ghi lại, đừng gửi cho ai.","kp.rcNone":"Mã chưa sẵn sàng. Hãy mở lại khi có mạng","kp.lost":"Mở bản sao lưu","kp.lostSub":"Mật khẩu đã được đặt lại nên bản sao lưu vẫn khoá. Nhập mã khôi phục để mở.","kp.lostGo":"Mở","kp.lostNo":"Tôi không có mã","kp.lostWarn":"Không có mã thì không ai mở được bản cũ. Bắt đầu lại sẽ xoá bản cũ và sao lưu các khoản trên máy này.","kp.lostYes":"Xoá bản cũ và bắt đầu lại","kp.eCode":"Mã chưa đúng, hãy kiểm tra lại","kp.wait":"Chưa sao lưu","kp.mixT":"Máy này có khoản của người khác","kp.mix":"{0} khoản ở đây thuộc tài khoản khác. Gộp vào sổ của bạn? Nếu không, chúng được cất riêng và trở lại khi người đó đăng nhập.","kp.mixNo":"Không, chỉ xem của tôi","kp.mixYes":"Gộp lại",
  "scan.kept":"Đã ghi và nhớ tên cửa hàng “{0}”","scan.old":"Bạn đã đến đây rồi, đã điền như lần trước","scan.vague":"Tên cửa hàng khó đọc. Sửa một lần, lần sau sẽ nhớ","scan.saved":"Đã ghi {0} {1}","undo":"Hoàn tác",
  "scan.again":"Máy thiếu bộ nhớ nên trang vừa bị đóng. Hãy chọn lại ảnh",
@@ -1769,7 +1772,7 @@ const actions={
 };
 
 /* ================= boot (data lives in this browser) ================= */
-const APP_VER="3.8";
+const APP_VER="3.9";
 function loadStore(){
   const raw=localStorage.getItem(LS_KEY);if(!raw)return;
   let j=null;try{j=JSON.parse(raw);const d=cleanData(j);S.months=d.months;S.settings=d.settings;S.mail=d.mail;syncCats();lsStamp=raw}
@@ -2152,16 +2155,17 @@ function openBillSheet(kind,rows,bad){
 
 /* ================= several payments in one picture, or several pictures ================= */
 /* pages overlap: a payment that shows on two of them is one payment. One that was cut off gives way to the whole one */
+const grp=v=>typeof v==="number"?v.toLocaleString("en-US",{maximumFractionDigits:2}):v;
 function joinShots(lists){
-  const all=[],count=new Map();lists.forEach(l=>{const here=new Map();l.items.forEach(i=>{if(!i.date){all.push(i);return}const k=[i.date,i.amt,i.cur,i.tm||nk(i.shop)].join("|"),n=(here.get(k)||0)+1;here.set(k,n);if(n>(count.get(k)||0)){count.set(k,n);i.mid=("s"+k+(n>1?"#"+n:"")).slice(0,160);all.push(i)}})});
+  const all=[],count=new Map();lists.forEach((l,pg)=>{const here=new Map();l.items.forEach(i=>{i.pg=pg;if(!i.date){all.push(i);return}const k=[i.date,i.amt,i.cur,i.tm||nk(i.shop)].join("|"),n=(here.get(k)||0)+1;here.set(k,n);if(n>(count.get(k)||0)){count.set(k,n);i.mid=("s"+k+(n>1?"#"+n:"")).slice(0,160);all.push(i)}})});
   const alike=(a,b)=>{a=nk(a);b=nk(b);return a.startsWith(b.slice(0,4))||b.startsWith(a.slice(0,4))};
-  return all.filter(i=>i.date&&!i.half||!all.some(o=>o!==i&&!o.half&&o.cur===i.cur&&(i.half?i.date&&o.date===i.date&&(i.tm?o.tm===i.tm:alike(o.shop,i.shop)):o.date&&o.amt===i.amt&&alike(o.shop,i.shop))));
+  return all.filter(i=>i.date&&!i.half||!all.some(o=>o.pg!==i.pg&&!o.half&&o.cur===i.cur&&(i.half?i.date&&o.date===i.date&&(i.tm?o.tm===i.tm:alike(o.shop,i.shop)):o.date&&o.amt===i.amt&&alike(o.shop,i.shop))));
 }
 function openShots(lists,lost){
   const root=$("#sheetRoot");if(!root.firstElementChild)backFocus=document.activeElement;
   const today=ymd(new Date()),known=new Set(allEntries().map(e=>e.mid).filter(Boolean)),got={},now=snapRates();let old=0;
   let items=joinShots(lists);const blind=items.length&&items.every(i=>!i.date);
-  items=items.filter(i=>{const e=i.mid&&known.has(i.mid)&&allEntries().find(e=>e.mid===i.mid);if(e){if(i.type==="exp"&&!i.why&&(lacks(e,i)||!e.pay&&i.pay)){i.why="same";i.had=e;return true}old++;return false}return true}).map(i=>Object.assign({},i,i.date?{}:{date:blind?today:i.guess||today,open:true},i.half?{ask:true}:{}));items.forEach(i=>{if(i.open&&!blind)i.ask=true});
+  items=items.filter(i=>{const e=i.mid&&known.has(i.mid)&&allEntries().find(e=>e.mid===i.mid);if(e){if(i.type==="exp"&&!i.why&&(lacks(e,i)||!e.pay&&i.pay)){i.why="same";i.had=e;return true}old++;return false}return true}).map(i=>Object.assign({},i,i.date?{}:{date:blind?today:i.guess||today,open:true},i.half||i.low?{ask:true}:{}));items.forEach(i=>{if(i.open&&!blind)i.ask=true});
   pairUp(items);items.forEach(i=>{i.on=!i.why&&!i.ask});items.sort((a,b)=>(b.date+(b.tm||"")).localeCompare(a.date+(a.tm||"")));
   const months=[...new Set(items.filter(i=>i.cur==="CNY"&&i.date.slice(0,7)<ymOf(new Date())).map(i=>i.date.slice(0,7)))],wait=Promise.all(months.map(async m=>{got[m]=await monthRate(m)}));
   const curs=[...new Set(items.map(i=>i.cur))];
@@ -2173,7 +2177,7 @@ function openShots(lists,lost){
   const adds=it=>it.why==="same"&&it.had?[!it.had.shop&&it.shop?it.shop:"",lacks(it.had,it)?catName(it.cat):"",!it.had.pay&&it.pay?payName(it.pay):""].filter(Boolean):[];
   const say=it=>{if(it.why==="same"){const add=adds(it);return t("shots.had",it.had.shop||catName(it.had.cat))+(add.length?t("shots.adds",add.join(lat()?", ":"、")):"")}return it.why==="dup"?t("shots.near",dayLabel(parse(it.had.date),true)):it.why?t(it.why==="void"?"shots.void":"bill.w."+it.why):""};
   /* each payment says what it was for and how it was paid, and both can be changed on the spot */
-  const row=(it,i)=>{const s=say(it),set=it.type==="exp"&&(!it.why||it.on);return `<div class="brow shot"><input type="checkbox" id="si${i}" data-si="${i}" ${it.on?"checked":""} aria-label="${esc([it.shop,fmt(it.amt,it.cur)].join(" "))}"><span class="glyph" aria-hidden="true">${stamp(catMap[it.cat]||catMap.other)}</span><div class="mid"><label for="si${i}"><b>${esc(it.shop)}</b>${s?`<span>${esc(s)}</span>`:""}</label>${set?`<div class="picks">${drop(it.cat==="other"&&!it.hand?" need":"",kindText(it),`data-sc="${i}"`,t("shots.cat",it.shop),catOpts(it))}${drop("",it.pay?payName(it.pay):t("ed.pay"),`data-sp="${i}"`,t("ed.pay")+" "+it.shop,payOpts(it.pay||""))}</div>`:""}</div><label class="amt" for="si${i}">${it.type==="inc"?"+":""}${esc(fmt(it.amt,it.cur))}</label></div>${it.open?`<label class="sday"><span>${esc(t(blind?"shots.noday":"shots.cut"))}</span><input type="date" data-sd="${i}" value="${esc(it.date)}" max="${today}"></label>`:""}${it.half?`<label class="sday"><span>${esc(t("shots.half"))}</span><input data-sa="${i}" inputmode="decimal" value="${esc(grp(it.amt))}" autocomplete="off"></label>`:""}`};
+  const row=(it,i)=>{const s=say(it),set=it.type==="exp"&&(!it.why||it.on);return `<div class="brow shot"><input type="checkbox" id="si${i}" data-si="${i}" ${it.on?"checked":""} aria-label="${esc([it.shop,fmt(it.amt,it.cur)].join(" "))}"><span class="glyph" aria-hidden="true">${stamp(catMap[it.cat]||catMap.other)}</span><div class="mid"><label for="si${i}"><b>${esc(it.shop)}</b>${s?`<span>${esc(s)}</span>`:""}</label>${set?`<div class="picks">${drop(it.cat==="other"&&!it.hand?" need":"",kindText(it),`data-sc="${i}"`,t("shots.cat",it.shop),catOpts(it))}${drop("",it.pay?payName(it.pay):t("ed.pay"),`data-sp="${i}"`,t("ed.pay")+" "+it.shop,payOpts(it.pay||""))}</div>`:""}</div><label class="amt" for="si${i}">${it.type==="inc"?"+":""}${esc(fmt(it.amt,it.cur))}</label></div>${it.open?`<label class="sday"><span>${esc(t(blind?"shots.noday":"shots.cut"))}</span><input type="date" data-sd="${i}" value="${esc(it.date)}" max="${today}"></label>`:""}${it.half||it.low?`<label class="sday"><span>${esc(t(it.half?"shots.half":"shots.low"))}</span><input data-sa="${i}" inputmode="decimal" value="${esc(grp(it.amt))}" autocomplete="off"></label>${it.alts&&it.alts.length>1?`<div class="alts">${it.alts.map(v=>`<button data-sv="${i}" data-v="${v}">${esc(fmt(v,it.cur))}</button>`).join("")}</div>`:""}`:""}`};
   const pick=f=>items.map((it,i)=>[it,i]).filter(x=>f(x[0])),flat=l=>l.map(x=>row(...x)).join("");
   /* day by day, the way the ledger shows them */
   const days=l=>{let p="",h="";l.forEach(([it,i])=>{if(it.date!==p){p=it.date;const d=l.filter(x=>x[0].date===p&&x[0].type==="exp"),one=new Set(d.map(x=>x[0].cur)).size===1;h+=`<h4 class="sdate"><span>${esc(dayLabel(parse(p),true))}</span>${d.length>1&&one?`<span class="num">${esc(fmt(d.reduce((a,x)=>a+x[0].amt,0),d[0][0].cur))}</span>`:""}</h4>`}h+=row(it,i)});return h};
@@ -2196,7 +2200,8 @@ function openShots(lists,lost){
     /* a corrected day or amount is compared with the ledger again */
     const again=it=>{it.why="";delete it.had;delete it.mid;const taken=items.filter(o=>o!==it&&o.why==="same").map(o=>o.had.id);pairUp([it]);if(it.why==="same"&&taken.includes(it.had.id)){it.why="";delete it.had}it.on=!it.why;if(!it.why)it.ask=false;items.sort((a,b)=>(b.date+(b.tm||"")).localeCompare(a.date+(a.tm||"")));paint()};
     root.querySelectorAll("[data-sd]").forEach(x=>x.onchange=()=>{const it=items[+x.dataset.sd];if(x.value){it.date=x.value;if(!it.half)it.open=false;again(it)}});
-    root.querySelectorAll("[data-sa]").forEach(x=>x.onchange=()=>{const it=items[+x.dataset.sa],v=num(x.value,it.cur);if(v>0){it.amt=v;it.half=false;again(it)}});
+    root.querySelectorAll("[data-sa]").forEach(x=>x.onchange=()=>{const it=items[+x.dataset.sa],v=num(x.value,it.cur);if(v>0){it.amt=v;it.half=it.low=false;again(it)}});
+    root.querySelectorAll("[data-sv]").forEach(x=>x.onclick=()=>{const it=items[+x.dataset.sv];it.amt=+x.dataset.v;it.low=false;again(it)});
     $("#billGo").onclick=go;sum();
   };
   const sum=()=>{const p=items.filter(i=>i.on),ex=p.filter(i=>i.type==="exp"),inc=p.length-ex.length,b=$("#billGo");
@@ -2518,7 +2523,7 @@ function fuzzyCat(text){
 const SLIP={
   tidy(s){return SLIP.alike(RC.normalize(s)).replace(/\\(?=\s?\d)/g,"¥").replace(/言十|言\+/g,"計").replace(/([合小])\s?[t言汁訂許]\s?(?=[\s¥\d\/(]|$)/g,"$1計").replace(/お\s*[的釘鈞約鉤釣](?:\s*り)?/g,"お釣り").replace(/^\s*[唐含台]\s?[十計]/,"合計").replace(/([\u3040-\u30FF\u3400-\u9FFF々〆])\s+(?=[\u3040-\u30FF\u3400-\u9FFF々〆])/g,"$1").replace(/(\d)\s*([.,])\s+(?=\d{3}(?!\d))/g,"$1$2").replace(/(?<![\d.,])(\d{1,3})\.(\d{3})(?![\d.])/g,"$1,$2").replace(/\s{2,}/g," ").trim()},
   /* shapes that look the same are settled by their neighbours: 川ロ店 → 川口店, ス一パー → スーパー, Big·A → Big-A */
-  alike(s){return s.replace(/([A-Za-z])[·・]([A-Za-z])/g,"$1-$2").replace(/([\u3400-\u9FFF])ロ(?=[\u3400-\u9FFF])/g,"$1口").replace(/([\u30A1-\u30FA])[一-](?=[\u30A1-\u30FA])/g,"$1ー").replace(/([\u30A1-\u30FA])力|(?<![電魚能馬人協主威水火労動])力(?=[\u30A1-\u30FA])/g,(m,a)=>(a||"")+"カ")},
+  alike(s){return s.replace(/([A-Za-z])[·・]([A-Za-z])/g,"$1-$2").replace(/([\u3400-\u9FFF])ロ(?=[\u3400-\u9FFF])/g,"$1口").replace(/([\u30A1-\u30FA])[一-](?=[\u30A1-\u30FA])/g,"$1ー").replace(/([\u30A1-\u30FA])力|(?<![電魚能馬人協主威水火労動])力(?=[\u30A1-\u30FA])/g,(m,a)=>(a||"")+"カ").replace(/(?<=[電能協労威火馬])カ(?!フ)/g,"力")},
   /* names keep the gap between shop and branch; only letters printed far apart are pulled together */
   name(s){s=SLIP.alike(RC.normalize(s)).replace(/\s+/g," ").trim();const w=s.split(" ");if(w.every(x=>[...x].length<2))return w.join("");
     /* a logo picture beside the name often comes out as one stray letter */
@@ -2600,8 +2605,14 @@ const SLIP={
   lacks(d){return !d.sure||!d.dated||!d.merchant},
   /* enough lines read? the total must be named and backed by another line; the date and the shop must be there too */
   enough(d,around){return d.sure&&d.dated&&!!d.merchant&&d.n>4&&(d.why.includes("named")||d.why.includes("sub+tax"))&&(around||!!d.pay&&(d.why.includes("paid")||d.why.includes("paid-change")))},
+  /* a page of an app: one payment, or a list of them */
+  screen(rows,g){
+    const L=LIST.read(rows),real=L?L.items.filter(i=>!PAGE.dull.test(PAGE.flat(i.shop))&&!PAGE.payee.test(PAGE.flat(i.shop))):[],list=L&&real.length>1&&real.length>=L.items.length*.6&&(L.days>1||!g.v||L.title&&g.why[0]!=="named"||g.why[0]==="guess"&&real.length>2)&&(!g.dom||real.length>2&&L.days>1)?L:null;
+    const cn=g.cur==="CNY",k=list?["other",false]:LIST.kind(g.shop,"",cn,g.tag,{cur:g.cur}),h=k[1]?null:SLIP.KIND.find(([c,re])=>re.test(RC.compact(g.shop))&&!catOffs.has(c));
+    return {list,total:g.v,sure:g.sure&&!list,ask:list?[]:g.ask,many:!!list||g.v==null,why:g.why,n:g.dom?9:4,cur:g.cur,dated:!!g.date,date:g.date||ymd(new Date()),pay:g.pay,merchant:list?"":g.shop,id:"",raw:g.shop,old:false,vague:!g.plain,cat:k[1]?k[0]:h?h[0]:"other"}},
   read(rows,shot){
-    const R=SLIP.rows(rows.filter(r=>r.s)),paper=[/領収|レシート|RECEIPT/,/小計|外税|内税|内消費/,/預|釣/,/対象/,/登録番号|T\d{13}/,/レジ|責|担当/].filter(re=>R.some(r=>re.test(r.k))).length;if(paper>2)shot=false; // an electronic receipt is as flat as a payment screen
+    const R=SLIP.rows(rows.filter(r=>r.s)),paper=[/領収|レシート|RECEIPT/,/小計|外税|内税|内消費/,/預|釣/,/対象/,/登録番号|T\d{13}/,/レジ|責|担当/].filter(re=>R.some(r=>re.test(r.k)&&!/レシート登録|経費申請|円以上の/.test(r.k))).length;if(paper>2)shot=false; // an electronic receipt is as flat as a payment screen
+    const g=(shot||paper<2)&&PAGE.read(rows);if(g&&(shot||g.app))return SLIP.screen(rows,g);
     const T=SLIP.total(R,shot),id=SHOP.ids(R),[raw,plain]=T.many?["",true]:SLIP.shop(R,shot),old=shot||T.many?null:SHOP.known(id,raw);let shop=raw;
     /* been here before: the name as the person keeps it */
     if(old){const br=(shop.match(/\s(\S{1,14}店)$/)||[])[1];shop=old.all||!br?old.name:old.name+" "+br}const head=R.slice(0,10).map(r=>r.k).join(" ");
@@ -2723,11 +2734,85 @@ const LIST={
     return items.length>1?{items,cut,title,days:dayRows.size}:null;
   }
 };
+/* ---- the page of one payment in an app ----
+   Not a receipt: the amount is the largest figure, or stands beside its label. Everything around it is balances, limits, points and advertising */
+const PAGE={
+  /* a figure on its own, with sign and unit; an icon behind the unit is often read as one more letter */
+  fig:/^([-+]?)\s?([¥$Y]?)\s?([-+]?)\s?(\d{1,3}(?:[,.]\d{3})+|\d+)(?:\.(\d{1,2}))?\s?(?:(円|元|[đ₫d]|VND|JPY|CNY)\S{0,2})?$/i,
+  /* "from 200 yen", "/ 100,000 yen", "5,000 yen to go", points, times, minutes: figures, but not what was paid */
+  cond:/以上|以下|未満|ごと|につき|相当|まで|超え?る|還元|付与|戻って|\d\s*(?:ポイント|P|PT|POINT|回|%|％|分|時間|KM|個|点|件|名|人|枚|桁|年|月|日)(?![A-Z])/i,
+  total:/(?:お?支払い?|決済|[ごニ二]?利用|[ごニ二]?請求|取引|引き?落と?し?|購入|領収|注文)(?:合計|総)?(?:金)?額|^合計|(?:お?支払い?|ご?注文|ご?請求|ご?利用)合計|総合計|お会計|(?:利用|乗車)料金?|運賃|实付|实际(?:付款|支付)|合计|总计|付款金额|支付金额|应付|TOTAL|AMOUNT|TỔNG|SỐTIỀN/,
+  stat:/今月|来月|先月|当月|今年|累計|年間|月間|可能|限度|残|予定|あと|まで|目標|小計|対象|回数|未確定|確定額|受付|仮|订单金额|原价|単価|商品/,
+  no:/残高|余额|ポイント|可能|限度|手数料|配送|送料|サービス料|税|割引|クーポン|优惠|红包|減額|値引|獲得|付与|還元|今月|来月|累計|小計|受付|最大|上限|番号|单号|订单号|距離|時間|時刻|単価|目標|まで|あと|承認|桁|^PHÍ|SỐDƯ|^PHIGIAO|^MÃ|LIMIT$|(?<!NEW)BALANCE$|^FEE|(?<!COF)FEE$/,
+  /* what may stand above a large figure that is not a payment; anything else up there is most likely the shop */
+  held:/残高|余额|ポイント|可能|限度|今月|来月|当月|累計|SỐDƯ|(?<!NEW)BALANCE$/,
+  payee:/^(?:[ごニ二]?利用(?:先|店名?|店舗名?|加盟店名?)|お?支払い?先|加盟店(?:名)?|店舗名?|店名|取引先|お店|收款方|收款人|商家|お?受取人(?:名)?|振込先(?:名義|口座名)|NGƯỜINHẬN)$/,
+  /* words that stand on such pages and are never the shop */
+  dull:/^(?:お?支払い?(?:が?完了.*|受付.*|済み?|方法|金額|回数.*|合計|区分|日|先|の詳細|内容|が完了.*)?|決済.*|お?取引.*|[ごニ二]?利用.*|カード[ごニ二]?利用.*|.*(?:明細|詳細|履歴|お知らせ)(?:書)?|詳細を.*|内容|[ごニ二]?注文(?:日|番号|内容|履歴|の詳細|合計|金額)|.*完了(?:しました)?|.*(?:成功|失败)$|.*ありがとう.*|状況|状態|承認.*|合計|小計|総額|商品.*|配送料.*|配達.*|サービス料|手数料|[ごニ二]?請求.*|PAYPAY(?:残高|ポイント|クレジット|ステップ|クーポン|カード|マネー(?:ライト)?|商品券)?|(?:楽天|D|AU|LINE|APPLE|GOOGLE)(?:ペイ|払い|PAY)(?:残高)?|メルペイ.*|MERPAY.*|楽天キャッシュ|レシート.*|領収.*|お困り.*|よくある.*|ヘルプ|お?問い?合わ?せ.*|閉じる|戻る|共有|保存|ホーム|編集|キャンセル.*|返金.*|取消.*|通知|設定|メモ.*|.*(?:付与|獲得|予定|ポイント|還元|抽選|キャンペーン|クーポン|当たる|戻って).*|最大.*|条件達成.*|来月.*|今月.*|残高.*|.*残高|普通預金.*|伝票.*|電話料金.*|あとから.*|.*払い|距離|時間|料金|.*[都道府県].*[市区町村].*\d.*|振込.*|出金.*|引落.*|ご?使用量|前年.*|前月.*|検針.*|発行日|入庫|出庫|駐車料金|宛先.*|.*详情|账单.*|交易.*|支付.*|当前.*|全部.*|创建.*|付款.*|收单.*|商户.*|订单.*|对此.*|联系.*|申请.*|查看.*|标签.*|备注.*|计入.*|零钱.*|余额.*|花呗|CHITI.*|TH.NHC.NG|TH.?IGIAN|NGU.NTI.N|PH.GIAO.*|M.GIAO.*|M.?NPH.|V.MOMO|SUCCESS|COMPLETED?|DETAILS?|BACK|CLOSE|DONE|SHARE|HELP|TODAY|YESTERDAY)$/,
+  flat:s=>RC.normalize(s).toUpperCase().replace(/[\s・:：()（）「」\[\]!！?？>›〉√✓]/g,""),
+  read(rows){
+    const P=rows.map(r=>({y:r.y,p:r.p.map(q=>({s:SLIP.tidy(q.s),raw:q.s,x:q.x,w:q.w,h:q.h,c:q.c,y:r.y})).filter(q=>q.s)})).filter(r=>r.p.length);if(P.length<3)return null;
+    /* the status bar of the phone */
+    const ck=P.slice(0,3).find(r=>r.p.some(q=>/^\d{1,2}:\d{2}$/.test(q.s))),low=ck?ck.y+Math.max(...ck.p.map(q=>q.h))*.6:-1e9;for(let i=P.length-1;i>=0;i--)if(P[i].y<=low)P.splice(i,1);if(P.length<2)return null;
+    const W=Math.max(...P.flatMap(r=>r.p.map(q=>q.x+q.w))),num=/^[-+]?\s?[¥$]?\s?\d[\d.,]*$/;
+    /* sign, figure and unit are printed in different sizes and come apart */
+    P.forEach(r=>{for(let i=0;i<r.p.length-1;i++){const a=r.p[i],b=r.p[i+1],gap=b.x-a.x-a.w,h=Math.max(a.h,b.h);if(gap>h*1.1)continue;
+      if(gap<a.h*.2&&/^(?:円|元|[đ₫])\S{0,2}$/.test(b.s))a.s=a.s.replace(/(\d)[A-Z\])|]$/i,"$1"); // the unit was read twice: 900F 円
+      if(/^[-+]?\s?[¥$Y]?$/.test(a.s)&&/\S/.test(a.s)&&num.test(b.s)||num.test(a.s)&&/^(?:円|元|[đ₫])\S{0,2}$/.test(b.s)){r.p.splice(i,2,{...a,s:a.s+(/^\d/.test(b.s)?b.s:b.s.slice(0,1)),raw:a.raw+b.raw,w:b.x+b.w-a.x,h:num.test(b.s)?b.h:a.h,c:num.test(b.s)?b.c:a.c});i--}}});
+    for(let i=0;i<P.length-1;i++)for(const a of P[i].p){if(!num.test(a.s))continue;const l=P[i+1].p,k=l.findIndex(b=>/^(?:円|元)\S{0,2}$/.test(b.s)&&b.x>=a.x+a.w-a.h*.3&&b.x-a.x-a.w<a.h&&Math.abs(b.y-a.y)<a.h*.7);if(k>=0){a.s+=l[k].s[0];l.splice(k,1)}}
+    const h0=P.flatMap(r=>r.p).filter(q=>q.s.length>2&&!num.test(q.s)).map(q=>q.h).sort((a,b)=>a-b),mh0=h0.length?h0[h0.length>>1]:1e9;
+    const R=P.filter(r=>r.p.length),F=[],T=[],val=m=>parseFloat(m[4].replace(/[.,](?=\d{3})/g,"")+(m[5]?"."+m[5]:"")),day=/20\d{2}\s?[年\/.\-]|\d{1,2}月\s?\d{1,2}日|\d{1,2}[:時]\s?\d{2}|\d{1,2}\/\d{1,2}\/20\d{2}/;
+    R.forEach((r,ri)=>r.p.forEach((q,qi)=>{
+      if(day.test(q.s))return;let s=q.s,own="",m=!/^\//.test(s)&&!PAGE.cond.test(s)&&s.match(PAGE.fig);
+      if(!m&&!/^\//.test(s)){const z=s.match(/^(.*?[^\d\s.,¥$+\-\/]{2,})\s?([-+]?\s?[¥$]?\s?\d[\d,]*(?:\.\d{2})?\s?(?:円|元)?)$/);if(z&&!PAGE.cond.test(s)&&(/[¥円元,]/.test(z[2])||PAGE.total.test(PAGE.flat(z[1])))){own=z[1];m=z[2].trim().match(PAGE.fig)}}
+      /* the largest figure of the page, with rubbish on it: keep it, but never call it certain, and never take a small one instead */
+      let rough=false;if(!m&&q.h>mh0*1.6&&/\d/.test(s)&&!/^\//.test(s)&&!PAGE.cond.test(s)){const z=s.match(/^([-+]?\s?[¥$Y]?\s?\d[\d.,]*)\s?\S{1,2}$/);if(z&&(m=z[1].match(PAGE.fig)))rough=true}
+      if(!m){T.push({...q,ri,qi});return}
+      const v=val(m),mark=rough||!!(m[1]||m[2]||m[3]||m[5]||m[6]||/[,.]\d{3}/.test(m[4])),dig=m[4].replace(/\D/g,"").length;if(!(v>0)||v>=1e10||!mark&&(dig>6||/^0/.test(m[4])))return;
+      const left=r.p.slice(0,qi).filter(o=>!PAGE.fig.test(o.s)&&!day.test(o.s)).map(o=>o.s).join(" "),up=ri&&R[ri-1].p.find(o=>o.x<q.x+q.w&&o.x+o.w>q.x&&!PAGE.fig.test(o.s)&&q.y-o.y<(q.h+o.h)*1.1),lab=PAGE.flat(own||left),over=!lab&&up?PAGE.flat(up.s):"";
+      if(own)T.push({...q,s:own,raw:own,ri,qi,part:true});
+      F.push({v,mark,plus:m[1]==="+"||m[3]==="+",minus:m[1]==="-"||m[3]==="-",dec:!!m[5],unit:m[2]||m[6]||"",h:own?q.h*.9:q.h,c:rough?.5:q.c,x:q.x,y:q.y,w:q.w,ri,lab,over,side:!!lab,
+        no:PAGE.no.test(lab)||!lab&&PAGE.held.test(over),stat:PAGE.stat.test(lab||over),tot:PAGE.total.test(lab)&&!PAGE.stat.test(lab)?2:!lab&&PAGE.total.test(over)&&!PAGE.stat.test(over)?1:0})}));
+    const hs=T.filter(q=>q.s.length>2).map(q=>q.h).sort((a,b)=>a-b),mh=hs.length?hs[hs.length>>1]:1,eq=(a,b)=>Math.abs(a.v-b.v)<.005;
+    /* 1. the amount */
+    const G=F.filter(f=>!f.plus),top=G.filter(f=>f.mark||f.h>mh*1.7).sort((a,b)=>b.h-a.h)[0],next=top&&Math.max(0,...F.filter(f=>!eq(f,top)).map(f=>f.h)),
+      dom=!!top&&!top.no&&!(top.stat&&!top.tot)&&top.h>=mh*1.4&&top.h>=next*1.25,said=G.filter(f=>f.tot&&!f.no);
+    let a=null,sure=false,ask=[];
+    if(dom){a=top;const against=said.filter(f=>f.tot===2&&!eq(f,a)&&/請求|合計|実|实|支払|付款|決済|引き?落|TOTAL|TỔNG/.test(f.lab)&&!(a.tot===2&&f.v<a.v));sure=top.c>=.8&&!against.length;if(against.length)ask=[a,...against]}
+    else if(said.length){const best=Math.max(...said.map(f=>f.tot)),l=said.filter(f=>f.tot===best),tall=l.slice().sort((x,y)=>y.h-x.h)[0],dif=l.filter(f=>!eq(f,tall));a=tall;
+      if(dif.length&&tall.h<Math.max(...dif.map(f=>f.h))*1.15){const strong=l.filter(f=>/請求|合計|実|实|支払|付款|TOTAL|TỔNG/.test(f.lab||f.over)),u=strong.filter((f,i)=>strong.findIndex(o=>eq(o,f))===i);if(u.length===1)a=u[0];else ask=l;sure=false}else sure=a.c>=.8&&best===2}
+    else{const l=G.filter(f=>f.mark&&!f.no&&!f.stat).sort((x,y)=>y.h-x.h||x.y-y.y);a=l[0]||null;if(l.some(f=>!eq(f,l[0])))ask=l}
+    const alts=[];for(const f of ask)if(!alts.some(x=>Math.abs(x-f.v)<.005))alts.push(f.v);
+    /* 2. the shop: beside its label, or the clearest words near the amount */
+    const names=[],nice=q=>{const k=PAGE.flat(q.s);return [...k].length>1&&q.c>.55&&/[A-Z\u00C0-\u024F\u3041-\u3096\u30A1-\u30FC\u3400-\u9FFF\u1EA0-\u1EF9]{2}/.test(k)&&!day.test(q.s)&&!PAGE.dull.test(k)&&!PAGE.cond.test(q.s)&&!/^\d+(?:回|分|点)|^[\d.,]+[A-Z³²]{1,3}$/.test(k)&&!/^[\/+\-]/.test(q.s)};let shop="",plain=true;
+    for(const q of T){const m=RC.normalize(q.raw).match(/^\s*([ごニ二]?利用(?:先|店名?|店舗名?|加盟店名?)|お?支払い?先|加盟店名?|店舗名|店名|取引先|收款方)[\s:_.。、]*(\S.{1,38})$/);if(m&&!/^(?:は|の|を|が|情報|名$|番号|コード)/.test(m[2])){shop=SLIP.name(m[2]);plain=q.c>.8;break}}
+    if(!shop)for(const q of T)if(PAGE.payee.test(PAGE.flat(q.s))){const o=R[q.ri].p.filter(z=>z.x>q.x+q.w*.8&&z!==q&&!day.test(z.s)),b=o.length?o:R[q.ri+1]&&R[q.ri+1].p.filter(z=>Math.abs(z.x-q.x)<mh*2&&nice(z))||[];if(b.length){shop=SLIP.name(b.map(z=>z.raw).join(" "));plain=Math.min(...b.map(z=>z.c))>.8;break}}
+    if(!shop){const ok=T.filter(q=>!q.part&&nice(q)&&!(R[q.ri].p.length>1&&q.x<W*.3&&R[q.ri].p.some(z=>z!==q&&z.x>W*.5&&z.x+z.w>W*.8))),logo=q=>ok.some(z=>z!==q&&z.h>q.h*1.15&&z.x>=q.x+q.w*.7&&Math.abs(z.y-q.y)<z.h*1.3&&z.x-q.x-q.w<z.h*2.5),lim=a?a.y+a.h*(dom?3:.2):1e9;
+      ok.filter(q=>q.y<=lim&&!logo(q)).forEach(q=>{const b=SHOP.find(q.s);names.push({q,n:4*Math.min(2.2,q.h/mh)+(b?b.exact?3:1:0)+(a&&q.y<a.y?1:0)-(a?Math.abs(a.y-q.y)/(8*a.h):0)-(q.c<.8?2:0)+(ok.some(z=>z!==q&&z.h>q.h*.95&&PAGE.flat(z.s).length>PAGE.flat(q.s).length&&PAGE.flat(z.s).includes(PAGE.flat(q.s)))?-6:0)})});names.sort((x,y)=>y.n-x.n);
+      if(names.length){const q=names[0].q,l=[q];let e=q;for(const z of R[q.ri].p.filter(z=>z.x>q.x).sort((x,y)=>x.x-y.x))if(z.x-e.x-e.w<q.h*1.3&&z.h>q.h*.7&&z.h<q.h*1.4&&nice(z)){l.push(z);e=z}
+        /* a long name runs on in the next line: same size, same left edge or centre */
+        if(q.x+q.w>W*.6)for(const z of [1,2,3].flatMap(i=>R[q.ri+i]?R[q.ri+i].p:[]))if(Math.abs(z.h-q.h)<q.h*.28&&z.y-q.y<q.h*1.7&&z.y-q.y>q.h*.6&&(Math.abs(z.x-q.x)<q.h*.4||Math.abs(z.x+z.w/2-q.x-q.w/2)<q.h*.6)&&!day.test(z.s)&&!/\d{2}|\d\s?[円分%]|[\/:：]/.test(z.s)&&!PAGE.fig.test(z.s)&&!PAGE.dull.test(PAGE.flat(z.s))){l.push(z);break}
+        shop=SLIP.name(l.map(z=>z.raw).join(l[l.length-1].y>q.y+q.h*.5?"":" "));plain=q.c>.8}}
+    shop=shop.replace(/^[\s,.、。・:;'"~|<>‹›(（]+|[\s,.、。・:;'"~|<>‹›]+$/g,"").slice(0,40);
+    /* 3. currency, day, way of paying */
+    const all=R.map(r=>r.p.map(q=>q.s).join(" ")),K=all.map(s=>RC.compact(s)),txt=all.join("\n"),vnd=/₫|VND|\d(?:[.,]\d{3})+\s?[đd](?![A-Za-z])/i.test(txt)&&!/円/.test(txt),R0=R.map((r,i)=>({s:all[i],k:K[i]})),
+      cur=vnd?"VND":SLIP.cur(R0,a?a.v:0),side=R0.filter(r=>!/予定|引き?落とし?日|お?支払い?日|振替日|付与|期限|まで/.test(r.k)).map(r=>vnd?{...r,s:r.s.replace(/(\d{1,2})\/(\d{1,2})\/(20\d{2})/,"$3/$2/$1")}:r),date=SLIP.date(side)||SLIP.date(R0);
+    let pay="";const at=R.findIndex(r=>r.p.some(q=>/^(?:お?支払い?方法|決済方法|お?支払い?元|支付方式|付款方式|NGU.NTI.N)$/.test(PAGE.flat(q.s))));
+    if(at>=0)pay=LIST.payOf([K[at].replace(/^お?(?:支払い?|決済)方法|^(?:支付|付款)方式/,"")||K[at+1]||""].concat(R[at].p.length<2&&K[at+1]?[K[at+1]]:[]));
+    const w=LIST.wallet(R,cur);
+    if(!pay||cur==="CNY")pay=(w==="credit"&&!K.some(k=>/カド|VISA|JCB|MASTER|AMEX|回払|支払い?区分|リボ|利用先|利用店/.test(k))?"":w)||(cur==="JPY"&&K.some(k=>/^お?振込/.test(k))?"bank":"")||(cur!=="CNY"?"":/账单分类|收单机构|创建时间|商品说明/.test(txt)?"alipay":/当前状态|商户全称|交易单号|商户单号/.test(txt)?"wechat":"")||pay||SLIP.pay(R0)||(cur==="JPY"&&/経費申請|詳細を表示する/.test(txt)&&/支払い(?:完了|受付)/.test(txt)?"paypay":"");
+    if(cur==="JPY"&&at<0&&K.some(k=>/PAYPAYカド/.test(k))&&!K.some(k=>/PAYPAYステップ/.test(k)))pay="credit";
+    /* compressed by a chat app a screenshot looks like a photo; its words give it away */
+    const app=R.some(r=>r.p.some(q=>/^(?:お?支払い?(?:が?完了(?:しました)?|受付|の?詳細|方法)|お?取引(?:詳細|内容|番号)|.*利用(?:明細|詳細|金額|可能額|のお知らせ).*|詳細を表示する|注文(?:の詳細|内容|番号)|状況|承認済み|振込(?:完了|金額)|账单详情|订单详情|行程详情|当前状态|支付(?:成功|时间|方式)|交易(?:成功|单号)|付款方式|实付款|CHI.{0,3}TI.*GIAO.*|TH.NHC.NG)$/.test(PAGE.flat(q.s))));
+    return {app,v:a?a.v:null,sure:!!a&&sure&&!alts.length,ask:alts.length>1?alts.slice(0,4):[],dom,shop,plain,cur,date,pay,why:[dom?"big":said.length?"named":"guess"],tag:R.flatMap(r=>r.p).map(q=>LIST.tag(q.s)).find(Boolean)||(/配達(?:手数料|完了)/.test(txt)?"food":/利用時間/.test(txt)&&/距離/.test(txt)?"trans":null)}}
+};
 /* a screenshot is flat and noise-free, unlike a photo of paper */
 function isShot(img){
   const w=Math.min(1000,img.naturalWidth),h=Math.min(1600,img.naturalHeight),c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d",{willReadFrequently:true});
-  x.drawImage(img,(w-img.naturalWidth)/2,(h-img.naturalHeight)/2);const d=x.getImageData(0,0,w,h).data;let n=0,same=0;
-  for(let yy=0;yy<h;yy+=3)for(let xx=0;xx<w-1;xx+=5){const i=(yy*w+xx)*4;n++;if(d[i+1]===d[i+5]&&d[i]===d[i+4])same++}return same/n>.93;
+  x.drawImage(img,(w-img.naturalWidth)/2,(h-img.naturalHeight)/2);const d=x.getImageData(0,0,w,h).data,C=new Map();let n=0,same=0;
+  for(let yy=0;yy<h;yy+=3)for(let xx=0;xx<w-1;xx+=5){const i=(yy*w+xx)*4,k=(d[i]>>2)<<12|(d[i+1]>>2)<<6|d[i+2]>>2;n++;if(d[i+1]===d[i+5]&&d[i]===d[i+4])same++;C.set(k,(C.get(k)||0)+1)}
+  /* sent through a chat app it is compressed: the letters get noisy edges, but the page still has its two or three plain colours */
+  return same/n>.93||same/n>.85&&[...C.values()].sort((a,b)=>b-a).slice(0,3).reduce((a,b)=>a+b,0)/n>.78;
 }
 const READER={engine:"https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/",base:"ocr/",det:"find-1.onnx",rec:"read-1.onnx",dict:"letters-1.json"};
 /* tell(what,share) while it works, found(d) every time more of the slip is known */
@@ -2759,7 +2844,7 @@ async function handleFiles(files){
   for(let i=0;i<F.length&&!off();i++){const url=URL.createObjectURL(F[i]),img=new Image();at.textContent=t("shots.at",String(i+1),String(F.length));let d=null;
     try{img.src=url;await img.decode();d=await readPicture(img,off,(k,p)=>{at.textContent=k==="scan.loading"&&p<1?t("scan.loading")+" "+Math.round(p*100)+"%":t("shots.at",String(i+1),String(F.length))},()=>{})}catch(e){console.warn(e)}
     URL.revokeObjectURL(url);img.src="";
-    if(d&&d.list)lists.push(d.list);else if(d&&d.total)lists.push({items:[{date:d.dated?d.date:null,guess:null,tm:"",amt:d.total,cur:d.cur,type:"exp",why:"",shop:d.merchant||catName(d.cat),pay:d.pay,cat:d.cat,low:!d.sure}]});else lost++}
+    if(d&&d.list)lists.push(d.list);else if(d&&d.total)lists.push({items:[{date:d.dated?d.date:null,guess:null,tm:"",amt:d.total,cur:d.cur,type:"exp",why:"",shop:d.merchant||catName(d.cat),pay:d.pay,cat:d.cat,low:!d.sure,alts:d.ask}]});else lost++}
   if(!off())openShots(lists,lost);
 }
 function jumpTo(e){if(inPeriod(e,period(S.pOffset)))return;for(let o=-36;o<=0;o++)if(inPeriod(e,period(o))){S.pOffset=o;break}}
@@ -2823,13 +2908,14 @@ function openSheet(existing,scan,startType,opts){
   const shFollow=()=>{if(st.shSet||!fam())return;st.sh=famDef(st.cat);const x=$("#shTog");if(x)x.checked=st.sh};
   maybeRefresh();
   const freq=fresh&&!scan?frequent().slice(0,6):[];
-  const grp=v=>typeof v==="number"?v.toLocaleString("en-US",{maximumFractionDigits:2}):v;
   const val=(id,v)=>{const x=$("#"+id);return x?x.value:v};
   const head=()=>`<div class="kinds">${["exp","inc","fx"].map(k=>`<button data-type="${k}" aria-pressed="${st.type===k}">${esc(t("kind."+k))}</button>`).join("")}</div>`;
   const scanned=()=>scan?`<div class="scanned" id="scanBox">${scan.thumb?`<img src="${scan.thumb}" alt="">`:""}<div role="status">${scanSay()}</div>${scan.busy?`<button class="linkbtn" data-scan-stop>${esc(t("scan.stop"))}</button>`:d&&d.list?`<button class="linkbtn" data-shots>${esc(t("shots.open"))}</button>`:""}</div>`:"";
   const gotSay=low=>{const c=d.cat&&d.cat!=="other"&&catMap[d.cat]?catName(d.cat):"",w=[c,d.pay?payName(d.pay):""].filter(Boolean).join(lat()?", ":"、");if(low)return w?`<small>${esc(t("scan.got",w))}</small>`:"";return (w?`<b>${esc(t("scan.got",w))}</b>`:"")+`<small>${esc(t(c?"scan.tap":"scan.nocat")+(d.pay?"":t("scan.nopay")))}</small>`};
-  const scanSay=()=>scan.busy?`<span class="spin sm" aria-hidden="true"></span> ${esc(t(scan.say))}${scan.say==="scan.loading"&&scan.share<1?` <span class="num" id="ocrPct">${Math.round(scan.share*100)}%</span><small>${esc(t("scan.wait"))}</small>`:""}`
-    :scan.why&&!d?`<b>${esc(t(scan.why))}</b>`:`${d&&d.total&&!d.sure?`<b>${esc(t("scan.unsure"))}</b>${d.list?"":gotSay(true)}`:d&&d.total&&!d.list?gotSay():esc(d&&d.list?t("scan.many",String(d.list.items.length)):t(d&&d.many?"scan.many0":"ed.scannedLow"))}${d&&d.total&&!d.dated?`<br><b>${esc(t("scan.nodate"))}</b>`:""}${d&&!mine.shop&&d.merchant&&(d.old||d.vague)?`<small>${esc(t(d.old?"scan.old":"scan.vague"))}</small>`:""}`;
+  /* two amounts that both could be it: none is filled in, the person taps the right one */
+  const unclear=()=>!!(d&&!d.list&&!scan.busy&&!mine.amt&&d.ask&&d.ask.length>1);
+  const scanSay=()=>unclear()?`<b>${esc(t("scan.which"))}</b><div class="alts">${d.ask.map((v,i)=>`<button data-alt="${i}">${esc(fmt(v,d.cur))}</button>`).join("")}</div>${gotSay(true)}`:scan.busy?`<span class="spin sm" aria-hidden="true"></span> ${esc(t(scan.say))}${scan.say==="scan.loading"&&scan.share<1?` <span class="num" id="ocrPct">${Math.round(scan.share*100)}%</span><small>${esc(t("scan.wait"))}</small>`:""}`
+    :scan.why&&!d?`<b>${esc(t(scan.why))}</b>`:`${d&&d.total&&!d.sure&&!mine.amt?`<b>${esc(t("scan.unsure"))}</b>${d.list?"":gotSay(true)}`:d&&d.total&&!d.list?gotSay():esc(d&&d.list?t("scan.many",String(d.list.items.length)):t(d&&d.many?"scan.many0":"ed.scannedLow"))}${d&&d.total&&!d.dated?`<br><b>${esc(t("scan.nodate"))}</b>`:""}${d&&!mine.shop&&d.merchant&&(d.old||d.vague)?`<small>${esc(t(d.old?"scan.old":"scan.vague"))}</small>`:""}`;
   /* the slip is still being read: what is found goes into the form, except where the person has already put something */
   const mine={},own=(k,x)=>{mine[k]=true;return x};
   if(scan){
@@ -2839,7 +2925,7 @@ function openSheet(existing,scan,startType,opts){
       if(!root.contains(scan.at))return;if(x)d=x;else if(!scan.busy)d=d&&d.sure?d:null;
       if(x&&st.type==="exp"&&$("#pad")){const i=$("#amt"),label=y=>y.previousElementSibling,set=(q,v)=>{const y=$(q);if(!y||y.value===v)return false;y.value=v;return y.value===v};let got=false;
         if(!mine.cur&&x.cur&&x.cur!==st.cur){const c=$("#curSel");if(![...c.options].some(o=>o.value===x.cur))c.add(new Option(curName(x.cur)+" "+FLAG_TXT[x.cur],x.cur));c.value=x.cur;c.onchange();mine.cur=false}
-        if(!mine.amt&&(x.sure||!scan.busy)){const v=x.total?grp(x.total):"";if(i.value!==v){i.value=v;got=!!v}}
+        if(!mine.amt&&(x.sure||!scan.busy)){const v=x.total&&!unclear()?grp(x.total):"";if(i.value!==v){i.value=v;got=!!v}}
         if(!mine.date&&x.dated&&set("#date",x.date)){$("#date").onchange();mine.date=false}
         if(!mine.shop&&x.merchant)set("#shop",x.merchant);
         if(!mine.pay&&x.pay&&x.pay!==st.pay){const p=$("#paySel");if([...p.options].some(o=>o.value===x.pay)){p.value=x.pay;p.onchange();mine.pay=false}}
@@ -2847,7 +2933,7 @@ function openSheet(existing,scan,startType,opts){
       scan.paint()};
   }
   const stopScan=()=>{if(scan&&scan.busy){scan.stopped=true;scan.busy=false}};
-  const wireScan=()=>{const b=root.querySelector("[data-scan-stop]");if(b)b.onclick=()=>{stopScan();scan.paint()};const l=root.querySelector("[data-shots]");if(l)l.onclick=()=>openShots([d.list])};
+  const wireScan=()=>{const b=root.querySelector("[data-scan-stop]");if(b)b.onclick=()=>{stopScan();scan.paint()};const l=root.querySelector("[data-shots]");if(l)l.onclick=()=>openShots([d.list]);root.querySelectorAll("[data-alt]").forEach(x=>x.onclick=()=>{const i=$("#amt");i.value=grp(d.ask[+x.dataset.alt]);own("amt");onAmt();scan.paint()})};
   function body(){
     const kind=kindOf();
     if(st.type!=="fx"&&(!catMap[st.cat]||catMap[st.cat][5]!==kind))st.cat=firstCat(kind);
