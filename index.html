@@ -196,14 +196,14 @@ nav.tabs .fab{width:64px;height:64px;border-radius:50%;background:var(--blue);co
 
 /* 记一笔: type the amount, tap a category, done */
 .sheet.add .sheet-head{margin-bottom:0}
-.amtbox{display:flex;align-items:baseline;justify-content:flex-end;height:84px;font:500 min(80px,calc((var(--cw) - 90px)/var(--n,1)))/84px var(--num);letter-spacing:-.015em}
+.amtbox{position:relative;display:flex;align-items:baseline;justify-content:flex-end;height:84px;font:500 min(80px,calc((var(--cw) - 90px - var(--pen,0px))/var(--n,1)))/84px var(--num);letter-spacing:-.015em}
 .amtbox input{flex:1;min-width:0;width:100%;height:84px;border:0;padding:0;background:none;text-align:right;font:inherit;letter-spacing:inherit;outline:0;caret-color:var(--blue);font-variant-numeric:tabular-nums} .amtbox input::placeholder{color:var(--mist2);opacity:1}
 .amtbox small{font:500 19px/1 var(--sans);margin-left:8px;letter-spacing:0}
 .add .conv{text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .add .conv b{font:500 13px/20px var(--num);color:var(--stone)}
 .opts{display:flex;gap:8px;margin:0 -24px;padding:8px 24px 12px;overflow-x:auto;scrollbar-width:none} .opts::-webkit-scrollbar{display:none}
 .opts>*{position:relative;flex:none;height:44px;padding:0 16px;border-radius:22px;background:var(--mist);color:var(--blue);display:flex;align-items:center;gap:6px;white-space:nowrap} .opts .i{width:20px;height:20px} .opts>:active{background:var(--mist2)} .opts>:focus-within{outline:2px solid var(--blue)}
 .opts select,.opts input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer;border:0;padding:0;-webkit-appearance:none;appearance:none} .opts input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
-.memo{margin-bottom:12px}
+.memo{margin-bottom:12px} .two .memo{margin:0}
 .pane{min-height:156px}
 .cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0 -8px;transition:opacity .2s} .cats button{min-height:76px;border-radius:16px;padding:8px 2px 4px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;font-size:13px;line-height:1.2;min-width:0;text-align:center;overflow-wrap:anywhere} .cats .glyph{color:var(--blue)}
 .cats button:active,.cats .hit,.cats [aria-pressed="true"]{background:var(--blue);color:var(--on)} .add .cats [aria-pressed="true"]:not(.hit):not(:active){background:none;color:inherit;box-shadow:inset 0 0 0 2px var(--blue)} .cats.off{opacity:.38;pointer-events:none}
@@ -225,7 +225,9 @@ nav.tabs .fab{width:64px;height:64px;border-radius:50%;background:var(--blue);co
 .alts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px} .alts button{height:44px;padding:0 16px;border-radius:22px;background:var(--blue);color:#fff;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums} .shots .alts{margin:6px 0 8px 34px}
 .payall{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;font-size:13px;color:var(--stone)} .payall .pickr{flex:none}
 .sdate{display:flex;justify-content:space-between;margin:20px 0 0;font-size:13px;font-weight:400;color:var(--stone)} .sday{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px 34px;font-size:13px;color:var(--stone)} .sday input{min-height:44px;padding:0 12px;border:0;border-radius:12px;background:var(--mist);color:var(--blue);font:400 16px var(--num)}
-.conv.twin{color:var(--red)}
+.conv.twin{color:var(--red)} .conv.yen b,.add .conv.yen b{display:block;font:500 19px/24px var(--num);color:var(--ink)} .conv small,.conv em{display:block;font-size:13px;line-height:18px;font-style:normal;color:var(--stone);white-space:normal} .conv.twin em{color:var(--red)}
+.brow .amt small{display:block;text-align:right;font:500 13px/1.3 var(--num);color:var(--stone)} .bsum .y{font:500 16px/1.2 var(--num);color:var(--ink)}
+.two label{display:flex;align-items:center;gap:12px;height:48px;padding-left:14px;border-radius:14px;background:var(--mist);margin-bottom:8px} .two label[hidden]{display:none} .two span{flex:none;font-size:13px;color:var(--stone)} .two input{flex:1;min-width:0;height:100%;border:0;padding:0 14px 0 0;background:none;font:inherit;font-size:16px;color:inherit;outline:0} .two label:focus-within{outline:2px solid var(--blue)}
 /* category editor */
 .cideas{margin-top:20px} .cideas>span,.cnote{display:block;font-size:13px;color:var(--stone)} .cideas .chips{margin-top:8px} .cnote{margin:20px 0 4px}
 .crow{display:flex;align-items:center;gap:4px;background:var(--paper);border-radius:14px} #cList{margin-bottom:20px} .cmain{flex:1;min-width:0;display:flex;align-items:center;gap:14px;min-height:56px;text-align:left} .cmain b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .cmain>svg{width:16px;height:16px;color:var(--blue)}
@@ -245,9 +247,20 @@ nav.tabs .fab{width:64px;height:64px;border-radius:50%;background:var(--blue);co
 .toast{position:fixed;inset:auto 0 calc(env(safe-area-inset-bottom,0px) + 92px);z-index:30;width:max-content;max-width:calc(100% - 32px);margin:0 auto;background:var(--ink);color:var(--paper);border-radius:18px;padding:12px 20px;min-height:52px;display:flex;align-items:center;gap:8px;animation:up .35s var(--ease)} .toast button{min-height:44px;margin:-8px -12px -8px 0;padding:0 12px;color:var(--sun);font-weight:600;white-space:nowrap} html.lock .toast{bottom:calc(var(--kb) + env(safe-area-inset-bottom,0px) + 24px)}
 @media (prefers-color-scheme:dark){.toast button{color:#2438D6}}
 
-@media (max-width:350px){.snap .btn{font-size:14px;gap:6px;padding:0 6px} .sheet-head{gap:0} .sheet-head .kinds{margin-left:-10px;min-width:0} .sheet-head .kinds button{padding:0 9px;font-size:15px;letter-spacing:-.01em} .wrap{padding-inline:20px} .sky{width:calc(100% + 40px);margin-inline:-20px} .grid2{gap:8px} .sheet .in3{padding-inline:20px} .dawn{width:calc(100% + 40px);margin-inline:-20px} .mhelp{margin-inline:-20px;padding-inline:20px} .opts{margin:0 -20px;padding-inline:20px} .sheet-foot{margin-inline:-20px;padding-inline:20px} nav.tabs .in2{padding:0 4px} .adj{grid-template-columns:minmax(0,1fr) 60px 56px 56px;gap:6px} .adj label{font-size:13px;letter-spacing:-.02em}}
-@media (max-height:720px){.pad button{height:48px}.cats button{min-height:66px;gap:3px;padding-top:5px}.pane{min-height:136px}.amtbox,.amtbox input{height:64px;line-height:64px}.amtbox{font-size:min(60px,calc((var(--cw) - 90px)/var(--n,1)))}}
-@media (max-height:660px){.sheet .in3{padding-top:4px}.pad{gap:6px;margin-top:6px}.pad button{height:44px}.cats button{min-height:58px;gap:2px;padding-top:3px}.cats .glyph{width:30px;height:30px}.pane{min-height:120px}.amtbox,.amtbox input{height:52px;line-height:52px}.amtbox{font-size:min(50px,calc((var(--cw) - 90px)/var(--n,1)))}.opts{padding-block:4px 8px}}
+.snap.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))} .snap.three .btn{flex-direction:column;justify-content:center;gap:4px;min-height:68px;padding:8px 4px;font-size:13px;line-height:1.25;white-space:normal;text-align:center} .snap.three .i{width:24px;height:24px}
+.amtbox .fix{display:none;position:absolute;left:-10px;top:50%;width:44px;height:44px;margin-top:-22px;color:var(--blue);place-items:center} .amtbox .fix .i{width:20px;height:20px} .known .amtbox .fix{display:grid} .known .pad{display:none} .sheet.add.known .amtbox{--pen:36px}
+.opts .ico{width:44px;padding:0;justify-content:center}
+.shot .it{margin-bottom:6px} .scanned .mc{flex:none;width:36px;height:36px;margin-left:4px;border-radius:50%;background:var(--sun);color:#12163A;display:grid;place-items:center} .scanned .mc .i{width:20px;height:20px} .scanned q{quotes:none;font-size:16px;line-height:1.4;overflow-wrap:anywhere}
+/* say it: the microphone is the sun while it listens */
+.vo .langs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0 0 12px} .vo .langs button{min-height:44px;padding:0;border-radius:22px;background:var(--mist);color:var(--blue);font-size:14px;white-space:nowrap} .vo .langs button[aria-pressed="true"]{background:var(--blue);color:var(--on)}
+.vo textarea{display:block;width:100%;min-height:92px;border:0;border-radius:16px;background:var(--mist);padding:14px 16px;font:inherit;font-size:19px;line-height:1.5;color:inherit;resize:none;outline:0;field-sizing:content;max-height:190px} .vo textarea:focus{outline:2px solid var(--blue)} .vo textarea::placeholder{color:var(--stone);opacity:1}
+.vo .got{min-height:64px;margin-top:4px} .vo .got .brow{cursor:default}
+.mic{position:relative;display:grid;place-items:center;width:80px;height:80px;margin:20px auto 12px;border-radius:50%;background:var(--blue);color:var(--on)} .mic .i{width:32px;height:32px;position:relative} .mic::before{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;z-index:0} .mic[aria-pressed="true"]{background:var(--sun);color:#12163A} .mic[aria-pressed="true"]::before{animation:hear 1.5s ease-in-out infinite alternate} .mic.heard::before{animation-duration:.5s!important} @keyframes hear{from{transform:scale(1)}to{transform:scale(1.22)}}
+.vsay{text-align:center;font-size:16px;line-height:1.5;min-height:24px;margin:0} .vo .foot-note{text-align:center;margin-inline:auto}
+@media (max-height:660px){.mic{width:64px;height:64px;margin:12px auto 8px}.vo textarea{min-height:76px}}
+@media (max-width:350px){.vo .langs{gap:4px} .snap .btn{font-size:14px;gap:6px;padding:0 6px} .sheet-head{gap:0} .sheet-head .kinds{margin-left:-10px;min-width:0} .sheet-head .kinds button{padding:0 9px;font-size:15px;letter-spacing:-.01em} .wrap{padding-inline:20px} .sky{width:calc(100% + 40px);margin-inline:-20px} .grid2{gap:8px} .sheet .in3{padding-inline:20px} .dawn{width:calc(100% + 40px);margin-inline:-20px} .mhelp{margin-inline:-20px;padding-inline:20px} .opts{margin:0 -20px;padding-inline:20px} .sheet-foot{margin-inline:-20px;padding-inline:20px} nav.tabs .in2{padding:0 4px} .adj{grid-template-columns:minmax(0,1fr) 60px 56px 56px;gap:6px} .adj label{font-size:13px;letter-spacing:-.02em}}
+@media (max-height:720px){.pad button{height:48px}.cats button{min-height:66px;gap:3px;padding-top:5px}.pane{min-height:136px}.amtbox,.amtbox input{height:64px;line-height:64px}.amtbox{font-size:min(60px,calc((var(--cw) - 90px - var(--pen,0px))/var(--n,1)))}}
+@media (max-height:660px){.sheet .in3{padding-top:4px}.pad{gap:6px;margin-top:6px}.pad button{height:44px}.cats button{min-height:58px;gap:2px;padding-top:3px}.cats .glyph{width:30px;height:30px}.pane{min-height:120px}.amtbox,.amtbox input{height:52px;line-height:52px}.amtbox{font-size:min(50px,calc((var(--cw) - 90px - var(--pen,0px))/var(--n,1)))}.opts{padding-block:4px 8px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
 
 /* ---------- desktop: the month stays open on the left, the list on the right ---------- */
@@ -292,6 +305,24 @@ const I18N = {
  "tab.list":["账本","帳簿","Ledger"],
  "tab.stats":["分析","分析","Insights"],
  "tab.fx":["汇款","送金","Remit"],
+ "vo.btn":["说一句", "声で記録", "Say it"],
+ "vo.t":["说一句就能记", "話して記録", "Say it to log it"],
+ "vo.lang":["用哪种语言说", "話す言語", "Language you speak"],
+ "vo.box":["你说的话", "話した内容", "What you said"],
+ "vo.wait":["正在打开麦克风", "マイクを準備中", "Opening the microphone"],
+ "vo.on":["在听，请说", "聞いています", "Listening"],
+ "vo.tap":["点麦克风说话", "マイクを押して話す", "Tap the microphone and speak"],
+ "vo.stop":["说完了", "話し終えた", "Done speaking"],
+ "vo.type":["也可以用键盘上的麦克风说", "キーボードのマイクでも話せます", "Your keyboard's microphone works here too"],
+ "vo.key":["这个浏览器不能直接听。点上面的框，用键盘上的麦克风说，一样能记", "このブラウザでは直接聞き取れません。上の欄を押し、キーボードのマイクで話してください", "This browser can't listen. Tap the box above and use the microphone on your keyboard"],
+ "vo.none":["没听到声音，点麦克风再说一次", "聞き取れませんでした。マイクを押してもう一度", "Didn't hear anything. Tap the microphone and try again"],
+ "vo.deny":["麦克风没有打开。请在浏览器设置里允许本站用麦克风，或点上面的框用键盘上的麦克风说", "マイクが許可されていません。ブラウザの設定で許可するか、上の欄でキーボードのマイクを使ってください", "The microphone is blocked. Allow it for this site in your browser settings, or use the microphone on your keyboard"],
+ "vo.net":["连不上语音识别。检查网络后再试，也可以直接打字", "音声認識に接続できません。通信を確認するか、文字で入力してください", "Can't reach speech recognition. Check your connection, or type instead"],
+ "vo.noamt":["没听到金额。在这里补上，或再说一次", "金額が聞き取れませんでした。入力するか、もう一度話してください", "No amount heard. Type it in, or say it again"],
+ "vo.again":["重说", "もう一度", "Again"],
+ "vo.next":["下一步", "次へ", "Next"],
+ "vo.many":["看这 {0} 笔", "{0}件を確認", "Check all {0}"],
+ "vo.note":["声音由浏览器的语音服务转成文字（iPhone 是 Apple，Chrome 是 Google）。本站不保存声音", "音声はブラウザの音声認識（iPhoneはApple、ChromeはGoogle）で文字になります。このサイトは音声を保存しません", "Your browser's speech service turns your voice into text (Apple on iPhone, Google in Chrome). This site keeps no audio"],
  "act.scan":["小票或截屏","画像から記録","From a photo"],
  "act.add":["记一笔","手入力","Add"],
  "prev":["上个月","前の月","Previous month"],
@@ -336,6 +367,7 @@ const I18N = {
  "ed.fxRate":["你的汇率 {0} · {1}","実勢 {0}・{1}","Your rate {0} · {1}"],
  "ed.loss":["损耗约 {0}","コスト約 {0}","about {0} lost"],
  "ed.gain":["比参考多换 {0}","参考より {0} お得","{0} better than market"],
+ "ed.fixAmt":["改金额","金額を直す","Change the amount"], "vo.got":["听到 {0} 笔","{0}件聞き取りました","Heard {0}"], "vo.done":["记好了 {0} 笔","{0}件を記録しました","Logged {0}"],
  "ed.scannedLow":["没读到合计金额，请手动填写","合計金額を読み取れませんでした","Couldn't find the total. Please type it in."],
  "saved":["已记下","記録しました","Saved"],
  "updated":["已更新","更新しました","Updated"],
@@ -609,6 +641,9 @@ const I18N = {
  "twin.both":["是两笔，都记","別の支払い","It was a second one"],
  "twin.two":["这天有两笔 {0}，是同一笔吗？","この日に{0}が2件あります。同じ支払いですか？","Two entries of {0} on this day. The same one?"],
  "twin.one":["只留一笔","1件にする","Keep one"],
+ "yen.rate":["按 {0} = {1} 换算","{0} = {1} で換算","at {0} = {1}"],
+ "scan.loadko":["第一次读韩文，正在下载韩文数据（约 4MB）","韓国語の読み取りデータを取得中（初回のみ約4MB）","Getting the Korean reader (about 4 MB, once)"],
+ "ed.item":["项目","品目","Item"],"ed.itemPh":["买了什么","買ったもの","What was bought"],
  "scan.nodate":["日期没读到，先填了今天","日付が読み取れず、今日にしています","No date found, so it is set to today"],
  "scan.got":["读到：{0}","読み取り：{0}","Read: {0}"],
  "scan.tap":["金额对的话，点框住的分类就记好。","金額が合っていれば、枠のカテゴリを押すと記録します。","If the amount is right, tap the framed category to save."],
@@ -840,6 +875,7 @@ const I18N = {
 const VI = {
  "app.name":"Sổ Hằng Ngày",
  "tab.list":"Sổ","tab.stats":"Phân tích","tab.fx":"Gửi tiền","tab.plan":"Kế hoạch",
+ "vo.btn":"Giọng nói","vo.t":"Nói là ghi được","vo.lang":"Ngôn ngữ bạn nói","vo.box":"Điều bạn nói","vo.wait":"Đang mở micro","vo.on":"Đang nghe","vo.tap":"Chạm micro rồi nói","vo.stop":"Nói xong","vo.type":"Bạn cũng có thể nói bằng micro trên bàn phím","vo.key":"Trình duyệt này không nghe được. Chạm vào ô trên và nói bằng micro trên bàn phím","vo.none":"Chưa nghe thấy gì. Chạm micro và nói lại","vo.deny":"Micro đang bị chặn. Hãy cho phép trong cài đặt trình duyệt, hoặc nói bằng micro trên bàn phím","vo.net":"Không kết nối được nhận dạng giọng nói. Kiểm tra mạng hoặc gõ chữ","vo.noamt":"Chưa nghe thấy số tiền. Hãy nhập, hoặc nói lại","vo.again":"Nói lại","vo.next":"Tiếp","vo.many":"Xem {0} khoản","vo.note":"Giọng nói được dịch vụ của trình duyệt chuyển thành chữ (Apple trên iPhone, Google trên Chrome). Trang này không lưu âm thanh",
  "act.scan":"Từ ảnh chụp","act.add":"Ghi",
  "prev":"Tháng trước","next":"Tháng sau",
  "spent":"Đã chi tháng này","budget":"Ngân sách {0} · đã dùng {1}%",
@@ -853,6 +889,7 @@ const VI = {
  "ed.note":"Ghi chú","ed.notePh":"VD: bữa trưa","ed.shop":"Cửa hàng","ed.shopPh":"VD: Matsuya","ed.del":"Xóa","ed.needAmt":"Nhập số tiền lớn hơn 0",
  "ed.out":"Bạn gửi","ed.in":"Người nhận được","ed.needIn":"Nhập số tiền người nhận được","ed.via":"Kênh gửi","ed.fxNotePh":"VD: gửi bố mẹ",
  "ed.fxRate":"Tỷ giá của bạn {0} · {1}","ed.loss":"mất khoảng {0}","ed.gain":"lợi hơn thị trường {0}",
+ "ed.fixAmt":"Sửa số tiền","vo.got":"Nghe được {0} khoản","vo.done":"Đã ghi {0} khoản",
  "ed.scannedLow":"Không thấy tổng tiền. Bạn nhập tay nhé",
  "saved":"Đã ghi","updated":"Đã cập nhật","deleted":"Đã xóa",
  "scan.wait":"Ảnh chỉ được đọc trên máy bạn, không tải lên mạng. Lần đầu cần tải khoảng 12 MB, chỉ một lần.","scan.stop":"Dừng","scan.many0":"Có nhiều khoản nhưng không tách được. Hãy nhập khoản cần ghi","shots.open":"Xem tất cả","shots.t":"Đọc được {0} khoản","shots.none":"Không có khoản mới","shots.read":"Đang đọc ảnh","shots.at":"Ảnh {0} trên {1}","shots.same":"Đã ghi rồi, không ghi lại","shots.sameSub":"Cùng ngày và cùng số tiền được tính là một khoản. Nếu thật sự là hai khoản, hãy đánh dấu.","shots.had":"Trùng với “{0}” bạn đã ghi","shots.near":"{0} có cùng số tiền, có thể là một khoản","shots.void":"Đã huỷ hoặc hoàn tiền","shots.cut":"Ảnh không có ngày, hãy chọn","shots.half":"Chỉ thấy một nửa, hãy kiểm tra số tiền","shots.noday":"Ảnh không có ngày","shots.top":"Khoản trên cùng bị cắt nên không được tính.","shots.lost":"Không đọc được {0} ảnh.","shots.cat":"Danh mục của {0}","scan.got":"Đọc được: {0}","scan.tap":"Nếu số tiền đúng, chạm danh mục có khung để lưu.","scan.nocat":"Không rõ khoản này là gì. Chạm một danh mục để lưu, lần sau sẽ nhớ.","scan.nopay":" Ảnh không ghi cách trả.","shots.fix":"Bổ sung {0} khoản","scan.which":"Ảnh có vài số tiền. Chạm số bạn đã trả:","shots.low":"Không chắc số tiền, hãy kiểm tra","shots.repay":". Đổi cách trả thành {0}","shots.pick":"Chọn danh mục","shots.q":"?","shots.no":"Có {0} khoản không rõ loại. Chạm “Chọn danh mục”. Chọn một lần, lần sau sẽ nhớ.","shots.guess":"Dấu “?” là phỏng đoán. Chạm để đổi.","shots.payall":"{0} khoản không ghi cách trả. Chọn chung:","shots.adds":". Bổ sung: {0}","shots.ok":"OK","shots.filled":"Không ghi trùng. Đã bổ sung {0} khoản","twin.is":"Ngày này đã có {0}: {1}","twin.scan":"Ngày này đã có {0}: {1}. Chỉ tính một khoản","twin.kept":"{0} đã ghi rồi ({1}), không ghi lại","twin.both":"Là hai khoản, ghi cả hai","twin.two":"Ngày này có hai khoản {0}. Có phải là một?","twin.one":"Giữ một khoản",
@@ -910,7 +947,7 @@ const VI = {
  "fx.sumT":"Tỷ giá thật của bạn năm nay","fx.vsDay":"So với tỷ giá thị trường lúc ghi","fx.chSub2":"Mỗi kênh thực sự làm bạn mất thêm bao nhiêu phần trăm. Càng thấp càng lợi","fx.est":"Số nhận là ước tính, nhớ sửa lại","est.mkt2":"Tỷ giá thị trường {0}, chưa trừ phí","est.line":"Chi phí khoảng {0}, {1}","est.real":"Theo {0} lần gửi thật của bạn","est.ref":"Phí tham khảo","est.refWise":"Phí tham khảo, tính theo ví dụ tháng 12/2025 của Wise",
  "ios.t":"Thêm vào màn hình chính trước khi ghi","ios.d":"Trên iPhone, dữ liệu của Safari và của biểu tượng ngoài màn hình là riêng, và Safari có thể xóa dữ liệu của trang bạn không mở trong một tuần. Bấm Chia sẻ → Thêm vào MH chính, sau đó luôn mở từ biểu tượng.","ios.d2":"Trong Safari đã có {0} khoản, nhưng biểu tượng ngoài màn hình dùng dữ liệu riêng. Hãy xuất bản sao lưu trong Cài đặt, thêm vào màn hình chính, mở từ biểu tượng rồi khôi phục.",
  "bk.never":"Chưa sao lưu lần nào. Đổi máy hoặc xóa dữ liệu trình duyệt sẽ mất ghi chép.","bk.remind":"Lần sao lưu gần nhất là {0} ngày trước.","bk.do":"Sao lưu","bk.later":"Để sau","bk.none":"Chưa sao lưu lần nào","bk.last":"Sao lưu gần nhất: {0}",
- "scan.many":"Trong ảnh có {0} khoản thanh toán","scan.nodate":"Không thấy ngày, tạm ghi hôm nay","scan.unsure":"Chưa chắc về số tiền, hãy so lại với ảnh","set.baseDone":"Ngân sách tháng đã đổi sang {0} theo tỷ giá hiện tại",
+ "yen.rate":"theo {0} = {1}","scan.loadko":"Đang tải bộ đọc tiếng Hàn (khoảng 4 MB, chỉ một lần)","ed.item":"Món hàng","ed.itemPh":"Đã mua gì","scan.many":"Trong ảnh có {0} khoản thanh toán","scan.nodate":"Không thấy ngày, tạm ghi hôm nay","scan.unsure":"Chưa chắc về số tiền, hãy so lại với ảnh","set.baseDone":"Ngân sách tháng đã đổi sang {0} theo tỷ giá hiện tại",
  "cal.t":"Chi mỗi ngày","cal.zero":"Không chi gì","cal.due":"Sắp trừ",
  "cat.edit":"Sửa danh mục","cat.t":"Sửa danh mục","cat.new":"Danh mục mới","cat.one":"Sửa danh mục","cat.ideas":"Bấm để thêm","cat.sub":"Bấm vào tên để sửa. Giữ dấu gạch bên phải và kéo để sắp xếp.","cat.hide":"Ẩn","cat.show":"Hiện","cat.hidden":"Đã ẩn","cat.hiddenSub":"Không hiện khi ghi, khoản cũ vẫn giữ nguyên","cat.move":"Sắp xếp: {0}","cat.name":"Tên","cat.namePh":"VD: thú cưng","cat.glyph":"Biểu tượng (một chữ hoặc emoji, có thể bỏ trống)","cat.need":"Hãy nhập tên","cat.dup":"Đã có “{0}” rồi","cat.added":"Đã thêm “{0}”","cat.reset":"Về như cũ","cat.done":"Xong","cat.gone":"Đã xóa “{0}”","cat.delAsk":"Có {0} khoản đang dùng danh mục này. Khi xóa, chúng sẽ chuyển sang “{1}”.","cat.delGo":"Xóa","cat.med":"Khấu trừ y tế tính theo danh mục này, nên chỉ ghi chi phí y tế ở đây.",
  "fam.t":"Ghi sổ cùng gia đình","fam.linkSub":"Mỗi người ghi riêng, xem chung một chỗ","fam.intro":"Mỗi người ghi trên điện thoại của mình. Gửi các khoản “Gia đình” qua LINE, Zalo…; người kia dán vào là gộp lại, thấy tổng đã chi và ai trả bao nhiêu.",
@@ -1010,6 +1047,7 @@ const ICON = {
   grip:'<path d="M5 9h14M5 15h14"/>',
   home:'<path d="M4 11.5L12 5l8 6.5M6.5 10v9h11v-9"/>',
   camera:'<path d="M3 8.5A1.5 1.5 0 0 1 4.5 7H7l1.6-2.2A1 1 0 0 1 9.4 4.4h5.2a1 1 0 0 1 .8.4L17 7h2.5A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.5"/>',
+  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/>',
   plus:'<path d="M12 5v14M5 12h14"/>', send:'<path d="M4 12h15M13 6l6 6-6 6"/>', x:'<path d="M6 6l12 12M18 6L6 18"/>',
   receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
   card:'<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h3"/>',
@@ -1104,6 +1142,10 @@ function snapRates(){const r=rates(),o={CNY:r.CNY,USD:r.USD};myCurs().concat(S.s
 function rateOf(snap,cur){return cur==="JPY"?1:(snap&&snap[cur])||rates()[cur]}
 function toBase(amt,cur,snap){const b=S.settings.base;return amt*rateOf(snap,cur)/rateOf(snap,b)}
 function toJPY(amt,cur,snap){return amt*rateOf(snap,cur)}
+/* what a foreign amount is in yen; nothing for yen itself */
+const inYen=(amt,cur,snap)=>cur==="JPY"||!(amt>0)?"":"≈ "+fmt(toJPY(amt,cur,snap),"JPY");
+/* the rate behind it, at a size people can check: 1,000 韩元 = 109 円 */
+const yenRate=(cur,snap)=>{const r=rateOf(snap,cur),u=r<.02?1e4:r<.5?1e3:r<5?100:1,v=u*r;return t("yen.rate",fmt(u,cur).replace(/\.00(?=\D|$)/,""),lat()?"¥"+v.toFixed(v<100?1:0):v.toFixed(v<100?1:0)+" 円")};
 function allEntries(){const out=[];for(const mk in S.months){const m=S.months[mk];for(const id in m)out.push(Object.assign({id},m[id]))}return out}
 function period(off){const n=new Date();const start=new Date(n.getFullYear(),n.getMonth()+off,1),end=new Date(n.getFullYear(),n.getMonth()+off+1,0);return {start:ymd(start),end:ymd(end),s:start,e:end}}
 const inPeriod=(e,p)=>e.date>=p.start&&e.date<=p.end;
@@ -1509,7 +1551,7 @@ function viewList(p){
   const b=S.settings.base,bud=S.settings.budget||0,cur=S.pOffset===0,list=allEntries().filter(e=>inPeriod(e,p)),tt=totals(list),bal=tt.inc-tt.exp,pend=cur?pendingFixed():[],D=daySums(p,list,pend);
   const sums=`<div class="sums">${cur&&bud?kv(t("set.period"),fmt(bud,b),"budget"):""}${pend.length?kv(t("watch.fixed"),fmt(sumBase(pend),b),"goPlan"):""}${kv(t("kind.inc"),fmt(tt.inc,b))}${kv(t("h.balance"),fmt(bal,b))}</div>`;
   const A=famSeg()+nowHTML(p,list,tt,D)+skyHTML()+monthHTML(p,D,cur?`${esc(t("home.spent",plainMonth(p)))} <b>${esc(fmt(tt.exp,b))}</b>`:esc(t("cal.t")),sums);S.sky=D.sky;
-  const acts=cur?`<div class="snap"><button class="btn" data-act="scan">${svg("camera")}${esc(t("act.scan"))}</button><button class="btn" data-act="pasteOpen">${svg("card")}${esc(t("imp.t"))}</button></div>`:"";
+  const acts=cur?`<div class="snap three"><button class="btn" data-act="scan">${svg("camera")}${esc(t("act.scan"))}</button><button class="btn" data-act="say">${svg("mic")}${esc(t("vo.btn"))}</button><button class="btn" data-act="pasteOpen">${svg("card")}${esc(t("imp.t"))}</button></div>`:"";
   const more=`<div class="links">${cur?"":linkRow("card","pasteOpen",t("imp.row"))}${fam()?"":linkRow("home","famSet",t("fam.t"),t(CLOUD?"ac.linkSub":"fam.linkSub"))}</div>`;
   let B=`${acts}<div id="notices">${noticesHTML()}</div>${cur?inboxCard():""}`;
   if(!allEntries().length)B+=`<h2 class="sec">${esc(t("intro.t"))}</h2><ol class="steps">${[1,2,3].map(i=>`<li><span class="n">${i}</span><div>${esc(t("intro.s"+i,myCurs().map(c=>FLAG_TXT[c]).join(lat()?" · ":"・")))}<small>${esc(t("intro.d"+i))}</small></div></li>`).join("")}</ol><div class="btnrow"><button class="btn" data-act="loadDemo">${esc(t("sample.load"))}</button></div>`;
@@ -1744,7 +1786,7 @@ const actions={
   scan(){const f=$("#fileIn");f.value="";
     /* get the reader ready while the photo is being taken, unless this phone once closed the page over it */
     try{localStorage.setItem(CAM,Date.now())}catch(e){}if(!lowMem())OCR.load(READER).catch(()=>{});f.click()},
-  addFx(){openSheet(null,null,"fx")}, pasteOpen(){openPasteSheet()},
+  addFx(){openSheet(null,null,"fx")}, pasteOpen(){openPasteSheet()}, say(){openVoice()},
   budget(){openBudgetSheet()}, curs(){openCurs()}, cats(){openCats("exp")}, famSet(){fam()?openFamSet():openAcct()}, famSend(){openFamSend()}, famPaste(){openFamPaste()},
   resetCh(){S.settings.fxCh2={};saveSettings();render()},
   goPlan(){goTab("plan")}, toNow(){S.pOffset=0;S.day=null;S.anim=true;render();window.scrollTo(0,0)},
@@ -1773,7 +1815,7 @@ const actions={
 };
 
 /* ================= boot (data lives in this browser) ================= */
-const APP_VER="3.9.1";
+const APP_VER="4.0";
 function loadStore(){
   const raw=localStorage.getItem(LS_KEY);if(!raw)return;
   let j=null;try{j=JSON.parse(raw);const d=cleanData(j);S.months=d.months;S.settings=d.settings;S.mail=d.mail;syncCats();lsStamp=raw}
@@ -2052,9 +2094,9 @@ function billRows(table){
   return {kind,rows,bad};
 }
 const BILL_TYPE={餐饮美食:"food",日用百货:"daily",交通出行:"trans",充值缴费:"phone",服饰装扮:"cloth",美容美发:"cloth",医疗健康:"med",文化休闲:"fun",运动户外:"fun",教育培训:"study",酒店旅游:"home",爱车养车:"trans",住房物业:"util",家居家装:"daily",母婴亲子:"daily",宠物:"daily",数码电器:"daily",保险:"tax",亲友代付:"family"};
-const BILL_KW=[["family",/亲属卡|亲情卡|代付/],["util",/电费|水费|燃气|国家电网|物业/],["phone",/话费|中国移动|中国联通|中国电信/],["trans",/滴滴|地铁|公交|出租|打车|单车|哈啰|加油|停车|一卡通|高德/],["home",/12306|铁路|机票|航空|携程|去哪儿|飞猪|酒店|高铁/],
-  ["med",/医院|药房|药店|诊所|挂号/],["mart",/超市|便利|永辉|大润发|盒马|生鲜|水果|美宜佳|罗森/],["fun",/电影|影城|猫眼|爱奇艺|腾讯视频|优酷|哔哩|网易云|QQ音乐|游戏|KTV/i],["study",/书店|教育|培训|课程|考试/],["cloth",/服饰|鞋|美发|理发|美容|化妆|得物/],
-  ["food",/美团|饿了么|餐|饭|面馆|米线|火锅|奶茶|咖啡|蜜雪|喜茶|外卖|小吃|烧烤|食堂|饺子|麻辣|肯德基|麦当劳|星巴克/],["daily",/拼多多|淘宝|天猫|京东|唯品会|闲鱼|抖音|快递|顺丰/],["social",/红包/]];
+const BILL_KW=[["family",/亲属卡|亲情卡|代付/],["util",/电费|水费|燃气|国家电网|物业/],["phone",/话费|中国移动|中国联通|中国电信/],["trans",/滴滴|地铁|公交|出租|打车|单车|哈啰|加油|停车|一卡通|高德/],["home",/12306|铁路|机票|航空|携程|去哪儿|飞猪|酒店|高铁|同程/],
+  ["med",/医院|药房|药店|诊所|挂号/],["mart",/超市|便利|永辉|大润发|盒马|生鲜|水果|美宜佳|罗森|沃尔玛|山姆|华润万家|物美|叮咚买菜|朴朴|菜场|菜市|果蔬|钱大妈|百果园|鲜丰/],["fun",/电影|影城|猫眼|爱奇艺|腾讯视频|优酷|哔哩|网易云|QQ音乐|游戏|KTV/i],["study",/书店|教育|培训|课程|考试/],["cloth",/服饰|鞋|美发|理发|美容|化妆|得物|优衣库|海澜|李宁|安踏|名创优品|丝芙兰|男装|女装/],
+  ["food",/美团|饿了么|餐|饭|面馆|米线|火锅|奶茶|咖啡|蜜雪|喜茶|外卖|小吃|烧烤|食堂|饺子|麻辣|肯德基|麦当劳|星巴克|瑞幸|海底捞|必胜客|汉堡|塔斯汀|华莱士|沙县|拉面|拌面|煎饼|包子|串串|酸菜鱼|茶百道|古茗|霸王茶姬|茶颜|书亦|益禾堂|烘焙|蛋糕|甜品|酒楼|料理|牛肉|羊肉|鸡排|炸鸡|拿铁|套餐|粉店|粥/],["daily",/拼多多|淘宝|天猫|京东|唯品会|闲鱼|抖音|快递|顺丰|屈臣氏|万宁|无印良品|宜家|菜鸟|文具|日用/],["social",/红包/]];
 function billCat(x){const c=billCat0(x);return catOffs.has(c)?CAT_KEEP.exp:c}
 function billCat0(x){
   const L=S.settings.learn||{},k=nk(x.shop);if(L[k]&&catMap[L[k]]&&!catOffs.has(L[k]))return L[k];const own=ownMatch([x.typ,x.party,x.item].join(" ").slice(0,60));if(own)return own;const s=[x.party,x.item,x.typ].join(" "),kw=BILL_KW.find(r=>r[1].test(s));
@@ -2134,7 +2176,7 @@ function openBillSheet(kind,rows,bad){
   const root=$("#sheetRoot"),{items,skipped,old}=billPlan(rows),cn=kind==="wechat"||kind==="alipay",cur=cn?"CNY":"JPY";items.forEach(i=>i.cur=cur);pairUp(items);const nowYm=ymOf(new Date());
   const extra=[old?t("bill.old2",String(old)):"",skipped?t("bill.skip",String(skipped)):"",bad?t("bill.badRows",String(bad)):""].filter(Boolean).map(x=>`<p class="foot-note">${esc(x)}</p>`).join("");
   const ym=[...new Set(items.map(i=>i.date.slice(0,7)))].filter(m=>m<nowYm),got={};const wait=Promise.all((cn?ym:[]).map(async m=>{got[m]=await monthRate(m)}));
-  const row=(it,i)=>`<label class="brow"><input type="checkbox" data-bi="${i}" ${it.why?"":"checked"}><span class="glyph">${stamp(catMap[it.cat])}</span><span class="mid"><b>${esc(it.shop||catName(it.cat))}</b><span>${esc([it.date.slice(it.date.slice(0,4)===nowYm.slice(0,4)?5:0).replace(/-/g,"/"),it.why==="same"?t("shots.had",it.had.shop||catName(it.had.cat)):it.why?t("bill.w."+it.why):catName(it.cat),it.note].filter(Boolean).join(" · "))}</span></span><span class="amt">${it.type==="inc"?"+":""}${esc(fmt(it.amt,cur))}</span></label>`;
+  const row=(it,i)=>`<label class="brow"><input type="checkbox" data-bi="${i}" ${it.why?"":"checked"}><span class="glyph">${stamp(catMap[it.cat])}</span><span class="mid"><b>${esc(it.shop||catName(it.cat))}</b><span>${esc([it.date.slice(it.date.slice(0,4)===nowYm.slice(0,4)?5:0).replace(/-/g,"/"),it.why==="same"?t("shots.had",it.had.shop||catName(it.had.cat)):it.why?t("bill.w."+it.why):catName(it.cat),it.note].filter(Boolean).join(" · "))}</span></span><span class="amt">${it.type==="inc"?"+":""}${esc(fmt(it.amt,cur))}${cn?`<small>${esc(inYen(it.amt,cur))}</small>`:""}</span></label>`;
   const list=f=>items.map((it,i)=>f(it)?row(it,i):"").join("");const ask=list(it=>it.why&&it.why!=="same"),main=list(it=>!it.why),had=list(it=>it.why==="same");
   const d=items.map(i=>i.date).sort();
   root.innerHTML=sheetShell(t("bill."+kind),(items.length?`<p class="sheet-sub num">${esc(d[0].replace(/-/g,"/")+" – "+d[d.length-1].replace(/-/g,"/"))}</p>
@@ -2144,7 +2186,7 @@ function openBillSheet(kind,rows,bad){
     <div class="sheet-foot"><button class="btn primary" id="billGo">${esc(t("ed.cancel"))}</button></div>`);
   const close=()=>root.innerHTML="";root.querySelectorAll("[data-close]").forEach(x=>x.onclick=close);const go=$("#billGo");if(!items.length){go.onclick=close;return}
   const picked=()=>[...root.querySelectorAll("[data-bi]")].filter(x=>x.checked).map(x=>items[+x.dataset.bi]);
-  const sum=()=>{const p=picked(),ex=p.filter(i=>i.type==="exp"),inc=p.length-ex.length;$("#billSum").textContent=fmt(ex.reduce((a,i)=>a+i.amt,0),cur);$("#billN").textContent=t("bill.n",String(ex.length))+(inc?t("bill.nInc",String(inc)):"");go.textContent=t("bill.go",String(p.length));go.disabled=!p.length};
+  const sum=()=>{const p=picked(),ex=p.filter(i=>i.type==="exp"),inc=p.length-ex.length;const all=ex.reduce((a,i)=>a+i.amt,0);$("#billSum").innerHTML=esc(fmt(all,cur))+(cn&&all?` <span class="y">${esc(inYen(all,cur))}</span>`:"");$("#billN").textContent=t("bill.n",String(ex.length))+(inc?t("bill.nInc",String(inc)):"");go.textContent=t("bill.go",String(p.length));go.disabled=!p.length};
   sum();root.querySelectorAll("[data-bi]").forEach(x=>x.onchange=sum);
   go.onclick=async()=>{
     const p=picked();if(!p.length)return;go.disabled=true;go.textContent=t("bill.saving");await wait;if(!go.isConnected)return;
@@ -2181,7 +2223,7 @@ function openShots(lists,lost){
   const fixes=it=>it.why==="same"&&!!it.had&&repay(it.had,it);
   const say=it=>{if(it.why==="same"){const add=adds(it);return t("shots.had",it.had.shop||catName(it.had.cat))+(add.length?t("shots.adds",add.join(lat()?", ":"、")):"")+(fixes(it)?t("shots.repay",payName(it.pay)):"")}return it.why==="dup"?t("shots.near",dayLabel(parse(it.had.date),true)):it.why?t(it.why==="void"?"shots.void":"bill.w."+it.why):""};
   /* each payment says what it was for and how it was paid, and both can be changed on the spot */
-  const row=(it,i)=>{const s=say(it),set=it.type==="exp"&&(!it.why||it.on);return `<div class="brow shot"><input type="checkbox" id="si${i}" data-si="${i}" ${it.on?"checked":""} aria-label="${esc([it.shop,fmt(it.amt,it.cur)].join(" "))}"><span class="glyph" aria-hidden="true">${stamp(catMap[it.cat]||catMap.other)}</span><div class="mid"><label for="si${i}"><b>${esc(it.shop)}</b>${s?`<span>${esc(s)}</span>`:""}</label>${set?`<div class="picks">${drop(it.cat==="other"&&!it.hand?" need":"",kindText(it),`data-sc="${i}"`,t("shots.cat",it.shop),catOpts(it))}${drop("",it.pay?payName(it.pay):t("ed.pay"),`data-sp="${i}"`,t("ed.pay")+" "+it.shop,payOpts(it.pay||""))}</div>`:""}</div><label class="amt" for="si${i}">${it.type==="inc"?"+":""}${esc(fmt(it.amt,it.cur))}</label></div>${it.open?`<label class="sday"><span>${esc(t(blind?"shots.noday":"shots.cut"))}</span><input type="date" data-sd="${i}" value="${esc(it.date)}" max="${today}"></label>`:""}${it.half||it.low?`<label class="sday"><span>${esc(t(it.half?"shots.half":"shots.low"))}</span><input data-sa="${i}" inputmode="decimal" value="${esc(grp(it.amt))}" autocomplete="off"></label>${it.alts&&it.alts.length>1?`<div class="alts">${it.alts.map(v=>`<button data-sv="${i}" data-v="${v}">${esc(fmt(v,it.cur))}</button>`).join("")}</div>`:""}`:""}`};
+  const row=(it,i)=>{const s=say(it),set=it.type==="exp"&&(!it.why||it.on);return `<div class="brow shot"><input type="checkbox" id="si${i}" data-si="${i}" ${it.on?"checked":""} aria-label="${esc([it.shop,fmt(it.amt,it.cur)].join(" "))}"><span class="glyph" aria-hidden="true">${stamp(catMap[it.cat]||catMap.other)}</span><div class="mid"><label for="si${i}"><b>${esc(it.shop)}</b>${it.item?`<span class="it">${esc(it.item)}</span>`:""}${s?`<span>${esc(s)}</span>`:""}</label>${set?`<div class="picks">${drop(it.cat==="other"&&!it.hand?" need":"",kindText(it),`data-sc="${i}"`,t("shots.cat",it.shop),catOpts(it))}${drop("",it.pay?payName(it.pay):t("ed.pay"),`data-sp="${i}"`,t("ed.pay")+" "+it.shop,payOpts(it.pay||""))}</div>`:""}</div><label class="amt" for="si${i}">${it.type==="inc"?"+":""}${esc(fmt(it.amt,it.cur))}${it.cur!=="JPY"?`<small>${esc(inYen(it.amt,it.cur))}</small>`:""}</label></div>${it.open?`<label class="sday"><span>${esc(t(blind?"shots.noday":"shots.cut"))}</span><input type="date" data-sd="${i}" value="${esc(it.date)}" max="${today}"></label>`:""}${it.half||it.low?`<label class="sday"><span>${esc(t(it.half?"shots.half":"shots.low"))}</span><input data-sa="${i}" inputmode="decimal" value="${esc(grp(it.amt))}" autocomplete="off"></label>${it.alts&&it.alts.length>1?`<div class="alts">${it.alts.map(v=>`<button data-sv="${i}" data-v="${v}">${esc(fmt(v,it.cur))}</button>`).join("")}</div>`:""}`:""}`};
   const pick=f=>items.map((it,i)=>[it,i]).filter(x=>f(x[0])),flat=l=>l.map(x=>row(...x)).join("");
   /* day by day, the way the ledger shows them */
   const days=l=>{let p="",h="";l.forEach(([it,i])=>{if(it.date!==p){p=it.date;const d=l.filter(x=>x[0].date===p&&x[0].type==="exp"),one=new Set(d.map(x=>x[0].cur)).size===1;h+=`<h4 class="sdate"><span>${esc(dayLabel(parse(p),true))}</span>${d.length>1&&one?`<span class="num">${esc(fmt(d.reduce((a,x)=>a+x[0].amt,0),d[0][0].cur))}</span>`:""}</h4>`}h+=row(it,i)});return h};
@@ -2190,7 +2232,7 @@ function openShots(lists,lost){
   const paint=()=>{
     const main=pick(i=>!i.why&&!i.ask),ask=pick(i=>i.why!=="same"&&(i.why||i.ask)),had=pick(i=>i.why==="same"),top=root.querySelector(".sheet")?root.querySelector(".sheet").scrollTop:0;
     const notes=[old?t("bill.old2",String(old)):"",lists.some(l=>l.cut)?t("shots.top"):"",lost?t("shots.lost",String(lost)):""].filter(Boolean).map(x=>`<p class="foot-note">${esc(x)}</p>`).join("");
-    root.innerHTML=sheetShell(t(items.length?"shots.t":"shots.none",String(items.length)),(items.length?`<div class="bsum" aria-live="polite"><b id="billSum"></b><span id="billN"></span></div>${tips()}
+    root.innerHTML=sheetShell(t(items.length?items.every(i=>i.src==="voice")?"vo.got":"shots.t":"shots.none",String(items.length)),(items.length?`<div class="bsum" aria-live="polite"><b id="billSum"></b><span id="billN"></span></div>${tips()}
       ${main.length?days(main):""}
       ${ask.length?`<h3 class="bh">${esc(t("bill.ask"))}</h3><p class="foot-note">${esc(t("bill.askSub"))}</p>${flat(ask)}`:""}
       ${had.length?`<h3 class="bh">${esc(t("shots.same"))}</h3><p class="foot-note">${esc(t("shots.sameSub"))}</p>${flat(had)}`:""}`:"")+`<div class="bend">${notes}</div>
@@ -2209,7 +2251,7 @@ function openShots(lists,lost){
     $("#billGo").onclick=go;sum();
   };
   const sum=()=>{const p=items.filter(i=>i.on),ex=p.filter(i=>i.type==="exp"),inc=p.length-ex.length,b=$("#billGo");
-    if($("#billSum")){$("#billSum").textContent=curs.filter(c=>ex.some(i=>i.cur===c)).map(c=>fmt(ex.filter(i=>i.cur===c).reduce((a,i)=>a+i.amt,0),c)).join(" + ")||fmt(0,curs[0]);$("#billN").textContent=t("bill.n",String(ex.length))+(inc?t("bill.nInc",String(inc)):"")}
+    if($("#billSum")){const y=ex.some(i=>i.cur!=="JPY")?ex.reduce((a,i)=>a+toJPY(i.amt,i.cur),0):0;$("#billSum").innerHTML=esc(curs.filter(c=>ex.some(i=>i.cur===c)).map(c=>fmt(ex.filter(i=>i.cur===c).reduce((a,i)=>a+i.amt,0),c)).join(" + ")||fmt(0,curs[0]))+(y?` <span class="y">≈ ${esc(fmt(y,"JPY"))}</span>`:"");$("#billN").textContent=t("bill.n",String(ex.length))+(inc?t("bill.nInc",String(inc)):"")}
     const f=items.filter(i=>!i.on&&(adds(i).length||fixes(i))).length;b.textContent=p.length?t("bill.go",String(p.length)):f?t("shots.fix",String(f)):t("shots.ok")};
   const close=()=>{root.innerHTML="";S.tab="list";S.f={q:"",cat:null,on:false};S.day=null;S.anim=true};
   async function go(){
@@ -2217,11 +2259,11 @@ function openShots(lists,lost){
     const before=JSON.stringify(S.months),L=JSON.stringify(S.settings.learn||{}),t0=Date.now(),ids=[];
     p.slice().reverse().forEach((it,k)=>{const r=Object.assign({},got[it.date.slice(0,7)]&&it.cur==="CNY"?got[it.date.slice(0,7)]:now);if(it.cur!=="JPY"&&!r[it.cur])r[it.cur]=rates()[it.cur];
       const mid=it.mid||("s"+[it.date,it.amt,it.cur,it.tm||nk(it.shop)].join("|")).slice(0,160);if(it.hand&&it.type==="exp")learn(it.shop,it.cat);
-      const id=uidGen();ids.push([id,it.date]);stage(famMark({id,type:it.type,date:it.date,amt:it.amt,cur:it.cur,cat:it.type==="inc"?"oinc":it.cat,pay:it.type==="inc"?"":it.pay||"",shop:it.shop,note:"",src:"shot",mid,tm:it.tm||"",ts:t0+k,r}))});
+      const id=uidGen();ids.push([id,it.date]);stage(famMark({id,type:it.type,date:it.date,amt:it.amt,cur:it.cur,cat:it.type!=="inc"||catMap[it.cat]&&catMap[it.cat][5]==="inc"?it.cat:"oinc",pay:it.type==="inc"?"":it.pay||"",shop:it.shop,note:(it.item||"").slice(0,60),src:it.src||"shot",mid,tm:it.tm||"",ts:t0+k,r}))});
     const fill=fillUp(items.filter(i=>!p.includes(i)));if(!p.length&&!fill.any){root.innerHTML="";return}
     if(!commit()){S.months=JSON.parse(before);b.disabled=false;sum();return}
     close();if(p.length){const last=parse(p[0].date),n=new Date();S.pOffset=Math.min(0,(last.getFullYear()-n.getFullYear())*12+last.getMonth()-n.getMonth())}render();window.scrollTo(0,0);
-    toast(p.length?t("bill.done",String(p.length)):t("shots.filled",String(fill.n)),t("undo"),()=>{dropNew(ids);fill.back();S.settings.learn=JSON.parse(L);commit();render()});
+    toast(p.length?t(p.every(i=>i.src==="voice")?"vo.done":"bill.done",String(p.length)):t("shots.filled",String(fill.n)),t("undo"),()=>{dropNew(ids);fill.back();S.settings.learn=JSON.parse(L);commit();render()});
   }
   paint();
 }
@@ -2288,7 +2330,7 @@ function loadScript(src){return new Promise((res,rej)=>{const s=document.createE
 const OCR=(()=>{
   /* the part that computes; it runs in each worker, or on the page itself where workers are not available. No OpenCV: boxes come from connected areas of the heat map */
   function kernel(){
-    let det,rec,dict,nBoth,nJa,O;
+    let det,rec,dict,nBoth,nJa,O,rec2,dict2;
     async function init(o){
       if(o.js)importScripts(o.js);O=self.ort;O.env.wasm.numThreads=1;O.env.wasm.wasmPaths={mjs:o.mjs,wasm:o.wasm};const so={executionProviders:["wasm"],graphOptimizationLevel:"all"},c=o.dict;
       dict=c.both+c.ja+c.zh;nBoth=c.both.length;nJa=nBoth+c.ja.length;det=await O.InferenceSession.create(o.det,so);rec=await O.InferenceSession.create(o.rec,so);
@@ -2317,20 +2359,27 @@ const OCR=(()=>{
       return boxes;
     }
     /* what does one strip say, 48 pixels high */
-    async function read(p,W){
+    async function read(p,W,ko){
       const n=W*48,f=new Float32Array(n*3);for(let i=0;i<n;i++)for(let ch=0;ch<3;ch++)f[ch*n+i]=p[i*4+2-ch]/127.5-1;
-      const o=(await rec.run({[rec.inputNames[0]]:new O.Tensor("float32",f,[1,3,48,W])}))[rec.outputNames[0]],[,T,C]=o.dims,d=o.data;
+      const on=ko?rec2:rec,o=(await on.run({[on.inputNames[0]]:new O.Tensor("float32",f,[1,3,48,W])}))[on.outputNames[0]],[,T,C]=o.dims,d=o.data;
+      if(ko){let s="",c=0,k=0,l=0;for(let i=0;i<T;i++){const q=i*C;let m=0,v=-1;for(let j=0;j<C;j++)if(d[q+j]>v){v=d[q+j];m=j}if(m&&m!==l){s+=dict2[m-1];c+=v;k++}l=m}return {s,c:k?c/k:0,ja:s}}
       /* two readings at once: all characters, and Japanese ones only (class 0 is "nothing", then shared, Japanese, Chinese) */
       const A={s:"",c:0,n:0,l:0},J={s:"",c:0,n:0,l:0},put=(a,m,v)=>{if(m&&m!==a.l){a.s+=dict[m-1];a.c+=v;a.n++}a.l=m};
       for(let i=0;i<T;i++){const q=i*C;let m=0,v=-1,j=0;for(;j<=nJa;j++)if(d[q+j]>v){v=d[q+j];m=j}put(J,m,v);for(;j<C;j++)if(d[q+j]>v){v=d[q+j];m=j}put(A,m,v)}
       return {s:A.s,c:A.n?A.c/A.n:0,ja:J.s};
     }
-    return {init,find,read};
+    /* Korean has its own reader: 2,400 more letters, fetched the first time a Korean slip turns up */
+    async function more(o){if(!rec2){dict2=o.dict;rec2=await O.InferenceSession.create(o.rec,{executionProviders:["wasm"],graphOptimizationLevel:"all"});await rec2.run({[rec2.inputNames[0]]:new O.Tensor("float32",new Float32Array(3*48*160),[1,3,48,160])})}return true}
+    return {init,find,read,more};
   }
 
   /* ---- loading ---- */
   const within=(p,ms)=>{let h;return Promise.race([p,new Promise((_,no)=>{h=setTimeout(()=>no(new Error("slow")),ms)})]).finally(()=>clearTimeout(h))};
-  let pool=null,loading=null,frac=0,urls=[],idle=0,busy=0;const watchers=new Set();
+  let pool=null,loading=null,frac=0,urls=[],idle=0,busy=0,korean=null;const watchers=new Set();
+  async function fetchAll(u,size,tell){const ac=new AbortController();let t=setTimeout(()=>ac.abort(),15e3);try{const r=await fetch(u,{signal:ac.signal});if(!r.ok)throw new Error("model");const rd=r.body.getReader(),out=[];let n=0;for(;;){const {done,value}=await rd.read();if(done)break;clearTimeout(t);t=setTimeout(()=>ac.abort(),12e3);out.push(value);n+=value.length;tell&&tell(Math.min(1,n/size))}
+    const a=new Uint8Array(n);let i=0;for(const x of out){a.set(x,i);i+=x.length}return a}finally{clearTimeout(t)}}
+  function loadKo(o,tell){if(!korean){const mine=korean=(async()=>{const go=async left=>{try{return await Promise.all([fetchAll(o.base+o.recKo,4445e3,tell),fetchAll(o.base+o.dictKo,8e3)])}catch(e){if(!left)throw e;return go(left-1)}},[m,d]=await go(1),a={rec:m,dict:JSON.parse(new TextDecoder().decode(d)).ko};
+      await each(w=>within(w.call("more",[a]),3e4))})();mine.catch(()=>{if(korean===mine)korean=null})}return korean}
   function worker(src){
     const w=new Worker(src),wait=new Map();let id=0;w.onmessage=e=>{const x=wait.get(e.data.id);if(!x)return;wait.delete(e.data.id);e.data.e?x[1](new Error(e.data.e)):x[0](e.data.r)};
     w.onerror=e=>{e.preventDefault&&e.preventDefault();for(const x of wait.values())x[1](new Error("worker"));wait.clear()};
@@ -2359,7 +2408,7 @@ const OCR=(()=>{
     later();return loading.finally(done);
   }
   /* the readers take memory: give it back when nobody has scanned for a while */
-  function rest(){if(busy)return later();if(pool)pool.forEach(w=>{w.dead=true;w.end()});pool=loading=null;frac=0;urls.forEach(u=>URL.revokeObjectURL(u));urls=[]}
+  function rest(){if(busy)return later();if(pool)pool.forEach(w=>{w.dead=true;w.end()});pool=loading=korean=null;frac=0;urls.forEach(u=>URL.revokeObjectURL(u));urls=[]}
   function later(){clearTimeout(idle);idle=setTimeout(rest,18e4)}
   /* run fn(worker) on every reader as it becomes free */
   const each=fn=>Promise.all(pool.filter(w=>!w.dead).map(w=>w.ready.then(fn,()=>{})));
@@ -2432,7 +2481,7 @@ const OCR=(()=>{
     const k=Math.min(1,(plain?960:640)/Math.max(r.w,r.h)),W=Math.max(64,Math.round(r.w*k/32)*32),H=Math.max(64,Math.round(r.h*k/32)*32),s=mk(W,H),x=pen(s);x.drawImage(c,r.x,r.y,r.w,r.h,0,0,W,H);const g=x.getImageData(0,0,W,H);if(!plain){for(let i=0;i<g.data.length;i++)if(i%4<3)g.data[i]=255-g.data[i];x.putImageData(g,0,0)}
     const B=await w.call("find",[g.data,W,H],[g.data.buffer]);return B.filter(b=>plain||b.w>b.h*.8).map(b=>({cx:r.x+b.cx*r.w/W,cy:r.y+b.cy*r.h/H,w:b.w*r.w/W,h:b.h*r.h/H,t:b.t,p:b.p,alt:{src:s,b}}));
   }
-  const readOn=(w,src,b)=>{const g=pixels(src,b);return w.call("read",[g.data,g.width],[g.data.buffer])};
+  const readOn=(w,src,b,ko)=>{const g=pixels(src,b);return w.call("read",[g.data,g.width,!!ko],[g.data.buffer])};
   /* strips on one printed line form a row. Paper curls and leans, so the slope is taken from the long strips nearby, not from the whole page */
   function rows(ls){
     const base=ls.filter(l=>l.b.w>l.b.h*2.2),slope=l=>{const near=base.map(a=>[a.b.t,a.b.w/(1+Math.abs(a.b.cy-l.b.cy)/(l.b.h*3))]).sort((x,y)=>x[0]-y[0]),W=near.reduce((s,a)=>s+a[1],0);let acc=0;for(const [t,w] of near){acc+=w;if(acc>=W/2)return t}return 0};
@@ -2450,6 +2499,8 @@ const OCR=(()=>{
 
   async function page(img,o){busy++;try{return await look1(img,o||{})}finally{busy--;later()}}
   async function look1(img,o){
+    /* ko: the slip turned out to be Korean */
+    let ko=false,lostKo=false;const rd=(w,c,b)=>readOn(w,c,b,ko),hangul=s=>(s.match(/[\uAC00-\uD7A3]/g)||[]).length;
     const shot=o.flat,T=[performance.now()],lap=()=>T.push(performance.now()),stop=o.stopped||(()=>false),W=img.naturalWidth||img.width,H=img.naturalHeight||img.height,all={x:0,y:0,w:W,h:H};
     /* 1. a small copy shows where the paper is and which way it lies */
     let k0=Math.min(1,640/Math.max(W,H)),B=await find(cut(img,all,k0,0),1);if(stop())return null;
@@ -2459,7 +2510,7 @@ const OCR=(()=>{
     const x0=Math.max(0,Math.min(...G.map(b=>b.cx-ext(b,Math.cos,Math.sin)))/k0-pad),x1=Math.min(W,Math.max(...G.map(b=>b.cx+ext(b,Math.cos,Math.sin)))/k0+pad),y0=Math.max(0,Math.min(...G.map(b=>b.cy-ext(b,Math.sin,Math.cos)))/k0-pad),y1=Math.min(H,Math.max(...G.map(b=>b.cy+ext(b,Math.sin,Math.cos)))/k0+pad),area={x:x0,y:y0,w:x1-x0,h:y1-y0};
     /* 2. the paper itself, large enough to read; the search for lines works on a copy where a line is about `line` pixels high */
     const tall=Math.max(...G.map(b=>Math.min(b.w,b.h)))/k0,kc=Math.min(1,3600/Math.max(area.w,area.h),60/size>1?1:Math.max(.5,60/size)),see=q=>{const c=cut(img,area,kc,q);return {c,q}},look=s=>{const m=Math.max(s.c.width,s.c.height);return o.flat?find(s.c,Math.min(1,1280/m),false,1):find(s.c,Math.min(1,Math.max(36/(size*kc),960/m),1440/m),true,3,tall*kc)};
-    const trust=async(s,b)=>{const m=median(b.map(z=>z.h)),l=long(b.filter(z=>z.h>m*.6&&z.w<z.h*9)).slice(0,9),r=await share(l.map(z=>w=>readOn(w,s.c,z)));const v=r.map(x=>x.c*Math.min(1,x.s.trim().length/3));return median(v)};
+    const trust=async(s,b)=>{const m=median(b.map(z=>z.h)),l=long(b.filter(z=>z.h>m*.6&&z.w<z.h*9)).slice(0,9),r=await share(l.map(z=>w=>rd(w,s.c,z)));const v=r.map(x=>x.c*Math.min(1,x.s.trim().length/3));return median(v)};
     let S;const over=(c,B)=>B.map(b=>({...b,cx:c.width-b.cx,cy:c.height-b.cy}));
     if(side){const a=see(1);a.B=await look(a);const b=see(3);b.B=over(a.c,a.B);S=await trust(a,a.B)>=await trust(b,b.B)?a:b}else{S=see(0);S.B=await look(S)}
     lap();if(stop())return null;B=S.B;let src=S.c,q=S.q;
@@ -2476,35 +2527,46 @@ const OCR=(()=>{
     const aroundDone=()=>totalY!=null&&!todo.some(near)&&![...now].some(near);
     /* the signboard decides the name of the shop: an unsure reading is tried again without the picture beside it */
     const again1=async(w,b,r)=>{if(b.up||b.alt||b.h<mh*1.3||r.c>.95||o.known&&o.known(r.s)||b.w<b.h*2.2||b.w>b.h*12)return r;let m=r;
-      for(const [l,g] of [[.95,0],[0,.95],[.95,.95]]){const c=Math.cos(b.t),s=Math.sin(b.t),d=(l-g)*b.h/2,x=await readOn(w,src,{...b,cx:b.cx+d*c,cy:b.cy+d*s,w:b.w-(l+g)*b.h});const X=[...x.s.replace(/\s/g,"")],R=[...r.s.replace(/\s/g,"")];
+      for(const [l,g] of [[.95,0],[0,.95],[.95,.95]]){const c=Math.cos(b.t),s=Math.sin(b.t),d=(l-g)*b.h/2,x=await rd(w,src,{...b,cx:b.cx+d*c,cy:b.cy+d*s,w:b.w-(l+g)*b.h});const X=[...x.s.replace(/\s/g,"")],R=[...r.s.replace(/\s/g,"")];
         /* a letter was cut off, not a picture */
         if(x.c<=m.c+.03||X.length<R.length-1-(l&&g?1:0)||X.length<2||l&&X.length<R.length&&X[0]===R[1]||g&&X.length<R.length&&X[X.length-1]===R[R.length-2]||r.s.includes(x.s))continue;m=x}return m};
+    /* lines of clear Japanese or Chinese speak against a Korean page */
+    const odd=()=>pass.m>pass.w*.34&&!((pass.j||0)>1&&pass.j>=pass.m*.5);
     const pass=async()=>{ended=false;/* the signboard may stand above the first line that was found: look at that part of the picture by itself */
       let holes=[],roof=null,lift=0,push=0;if(!shot&&!q){const m=mh/kc*4,ax=Math.max(0,area.x-m*.6),ay=Math.max(0,area.y-m);lift=(area.y-ay)*kc;push=(area.x-ax)*kc;roof=cut(img,{x:ax,y:ay,w:Math.min(W,area.x+area.w+m*.6)-ax,h:area.y-ay+Math.max(m,(headY+mh)/kc)},kc,0);
         holes=discs(roof,mh).filter(d=>!B.some(b=>b.cx+push>d.x&&b.cx+push<d.x+d.w&&b.cy+lift>d.y&&b.cy+lift<d.y+d.h*.86&&b.w>d.w*.4));
         /* ink above the first line, or a sign cut through by the edge: that strip is searched again, sharper */
         if(lift>mh*.6)holes.push({x:0,y:0,w:roof.width,h:Math.min(roof.height,lift+mh*1.5),over:true})}await each(async w=>{
-      const d=holes.pop();if(d&&!stop()){now.add(d);d.y=yTop;for(const b of await inside(w,roof,d,d.over)){b.cy-=lift;b.cx-=push;if(d.over){if(b.cy-b.h/2>mh*.25||b.h<mh*.5||b.p<.5)continue;b.up=b.h>b.w*1.9&&b.w>mh*.55;const cutBy=B.filter(z=>Math.abs(z.cx-b.cx)<(z.w+b.w)*.45&&Math.abs(z.cy-b.cy)<Math.max(z.h,b.h)*.6);if(cutBy.some(z=>z.h>b.h*.95&&z.w>b.w*.95))continue;const r=await readOn(w,src,b);if(!r.s.trim()||r.c<.6)continue;cutBy.forEach(z=>z.dead=true);for(let i=out.length;i--;)if(out[i].b.dead)out.splice(i,1);b.y=b.cy;out.push({s:r.s.trim(),ja:r.ja.trim(),c:r.c,b});continue}if(B.some(q=>Math.abs(q.cx-b.cx)<q.w/2&&Math.abs(q.cy-b.cy)<q.h/2))continue;const r=await readOn(w,src,b);b.y=b.cy;if(r.s.trim()&&r.c>.6)out.push({s:r.s.trim(),ja:r.ja.trim(),c:r.c,b})}now.delete(d)}
-      while(!ended&&!stop()&&!flip){const b=next();if(!b)break;now.add(b);let r=await readOn(w,src,b);if(b.y<=headY&&!shot)r=await again1(w,b,r);now.delete(b);if(ended||stop())break;
+      const d=holes.pop();if(d&&!stop()){now.add(d);d.y=yTop;for(const b of await inside(w,roof,d,d.over)){b.cy-=lift;b.cx-=push;if(d.over){if(b.cy-b.h/2>mh*.25||b.h<mh*.5||b.p<.5)continue;b.up=b.h>b.w*1.9&&b.w>mh*.55;const cutBy=B.filter(z=>Math.abs(z.cx-b.cx)<(z.w+b.w)*.45&&Math.abs(z.cy-b.cy)<Math.max(z.h,b.h)*.6);if(cutBy.some(z=>z.h>b.h*.95&&z.w>b.w*.95))continue;const r=await rd(w,src,b);if(!r.s.trim()||r.c<.6)continue;cutBy.forEach(z=>z.dead=true);for(let i=out.length;i--;)if(out[i].b.dead)out.splice(i,1);b.y=b.cy;out.push({s:r.s.trim(),ja:r.ja.trim(),c:r.c,b});continue}if(B.some(q=>Math.abs(q.cx-b.cx)<q.w/2&&Math.abs(q.cy-b.cy)<q.h/2))continue;const r=await rd(w,src,b);b.y=b.cy;if(r.s.trim()&&r.c>.6)out.push({s:r.s.trim(),ja:r.ja.trim(),c:r.c,b})}now.delete(d)}
+      while(!ended&&!stop()&&!flip){const b=next();if(!b)break;now.add(b);let r=await rd(w,src,b);if(b.y<=headY&&!shot)r=await again1(w,b,r);now.delete(b);if(ended||stop())break;
         if(r.s.trim()&&r.c>.45&&!b.dead){out.push({s:r.s.trim(),ja:r.ja.trim(),c:r.c,b});if(totalY==null&&b.y>headY&&o.label&&o.label(r.s))totalY=b.y;if(b.y<=headY&&o.date&&o.date(r.s))headY=Math.min(headY,b.y)}
         (pass.c=pass.c||[]).push([r.c,b.w/b.h]);
+        /* wide strips that say next to nothing: letters this reader does not know */
+        if(o.korean&&!ko&&!pass.ko&&b.w>b.h*2&&!b.up){pass.w=(pass.w||0)+1;const n=[...r.s.replace(/\s/g,"")].reduce((n,c)=>n+(c>"\u2E80"?1:.55),0);if(r.c<.75||n<b.w/b.h*.42&&(r.c<.97||n<b.w/b.h*.25))pass.m=(pass.m||0)+1;else if(r.c>.9&&/[ぁ-んァ-ヶ]{2}|[一-龥]{2}/.test(r.s))pass.j=(pass.j||0)+1;if(pass.m>3&&odd()){flip="ko";break}}
         /* the words make no sense: is the slip upside down? */
         if(!pass.turned&&pass.c.length<24){const z=pass.c.filter(c=>c[1]>2);if(z.length>5&&z.filter(c=>c[0]>.85).length<z.length*.25){flip=true;break}}
         o.progress&&o.progress((out.length+1)/(B.length+1));
         if(o.step&&out.length>4){if(o.step(rows(best(out)),headDone(),aroundDone())&&headDone()){ended=true;break}}}})};
     await pass();
-    if(flip&&!stop()){pass.turned=true;const s2=see((q+2)%4),b2=over(src,B);const a=await trust(S,B),b=await trust(s2,b2);flip=null;if(b>a){S=s2;src=s2.c;B=b2;q=s2.q;out.length=0;totalY=null;now.clear();plan()}await pass()}
+    if(!flip&&o.korean&&!pass.ko&&pass.m>1&&odd())flip="ko";
+    const turn=s2=>{S=s2.S;src=S.c;B=s2.B;q=S.q},fresh0=()=>{out.length=0;totalY=null;now.clear();plan()};
+    for(let k=0;k<3&&flip&&!stop();k++){const why=flip;flip=null;now.clear();const up=pass.turned||shot?null:{S:see((q+2)%4)};if(up)up.B=over(src,B);
+      if(up){pass.turned=true;const a=await trust(S,B),b=await trust(up.S,up.B);if(b>a&&(why!=="ko"||b>.8)){turn(up);fresh0();pass.m=pass.w=pass.j=0;await pass();continue}}
+      if(why==="ko"){pass.ko=true;let ok=false;try{await o.korean();ok=true}catch(e){lostKo=true;console.warn(e)}if(stop())return null;
+        if(ok){const sure=async(s,b)=>{const m=median(b.map(z=>z.h)),l=long(b.filter(z=>z.h>m*.6&&z.w<z.h*12)).slice(0,10),r=await share(l.map(z=>w=>readOn(w,s.c,z,true)));return r.reduce((n,x)=>n+(hangul(x.s)>1?x.c:0),0)/(r.length||1)},a=await sure(S,B),b=up?await sure(up.S,up.B):0;
+          if(Math.max(a,b)>.38){ko=true;if(b>a)turn(up);fresh0()}}}
+      await pass()}
     lap();if(stop())return null;
     /* 4. something is still missing: show what there is, then look at the paper once more, undivided and closer, and read only what was not seen before */
     let again=false;
     if(o.need&&out.length&&o.need(rows(best(out)))){again=true;o.partial&&o.partial(rows(best(out)));const more=await find(src,Math.min(1,1280/Math.max(src.width,src.height)),true,1);if(stop())return null;
       const inside=(a,b)=>{const w=Math.min(a.cx+a.w/2,b.cx+b.w/2)-Math.max(a.cx-a.w/2,b.cx-b.w/2);return Math.abs(a.cy-b.cy-(a.cx-b.cx)*Math.tan(b.t))<.55*Math.min(a.h,b.h)&&w>.6*Math.min(a.w,b.w)?w:0};
       const fresh=more.filter(b=>{const old=out.filter(l=>inside(l.b,b));return !old.some(l=>l.c>.8&&l.b.w>b.w*.88)});
-      const got=await share(fresh.map(b=>w=>stop()?null:readOn(w,src,b)));if(stop())return null;
+      const got=await share(fresh.map(b=>w=>stop()?null:rd(w,src,b)));if(stop())return null;
       fresh.forEach((b,i)=>{const r=got[i];if(!r||!r.s.trim()||r.c<.6)return;const old=out.filter(l=>inside(l.b,b)),n=old.reduce((s,l)=>s+l.s.length*l.c,0);if(old.length&&r.s.trim().length*r.c<n)return;old.forEach(l=>out.splice(out.indexOf(l),1));out.push({s:r.s.trim(),ja:r.ja.trim(),c:r.c,b})});lap()}
-    return {again,rows:rows(best(out)),turn:q,n:B.length,read:out.length,ms:T.slice(1).map((t,i)=>Math.round(t-T[i]))};
+    return {again,lostKo,lang:ko?"ko":"",rows:rows(best(out)),turn:q,n:B.length,read:out.length,ms:T.slice(1).map((t,i)=>Math.round(t-T[i]))};
   }
-  return {load,page,rest,up:()=>!!pool};
+  return {load,loadKo,page,rest,up:()=>!!pool};
 })();
 /* ---- numbers and text as they are printed ---- */
 const RC={
@@ -2605,18 +2667,19 @@ const SLIP={
   pay(R){for(const [id,re] of SLIP.PAY)if(R.some(r=>re.test(r.k)&&!/ポイント|使え|募集|入会/.test(r.k)))return id;return ""},
   cur(R,v){const tx=R.map(r=>r.s).join("\n"),kana=(tx.match(/[\u3041-\u30FA]/g)||[]).length;if(/₫|VND|\d\s?đ/i.test(tx))return "VND";if(kana<3&&/支付|交易|付款|人民币|合计|实付|找零|元/.test(tx)&&!/\d\s*円|JPY/.test(tx))return "CNY";if(kana>2||/円|JPY|¥/.test(tx))return v&&v%1?(/\$/.test(tx)?"USD":"CNY"):"JPY";return /\$|USD/.test(tx)?"USD":v&&v%1?"CNY":"JPY"},
   /* while reading: is this strip the word "total", is it a date */
-  label(s){const k=RC.compact(SLIP.tidy(s));return SLIP.named.test(k.replace(/SUBTOTAL/g,""))&&!SLIP.no.test(k)},
-  dateLike(s){return /20\d{2}\s*[年\/.\-]\s*\d{1,2}\s*[月\/.\-]\s*\d/.test(RC.normalize(s))},
+  label(s){const k=RC.compact(SLIP.tidy(s));return SLIP.named.test(k.replace(/SUBTOTAL/g,""))&&!SLIP.no.test(k)||KO.n(s)>0&&KO.label(s)},
+  dateLike(s){return /20\d{2}\s*[年년\/.\-]\s*\d{1,2}\s*[月월\/.\-]\s*\d/.test(RC.normalize(s))},
   /* worth a second, closer look? */
   lacks(d){return !d.sure||!d.dated||!d.merchant},
   /* enough lines read? the total must be named and backed by another line; the date and the shop must be there too */
-  enough(d,around){return d.sure&&d.dated&&!!d.merchant&&d.n>4&&(d.why.includes("named")||d.why.includes("sub+tax"))&&(around||!!d.pay&&(d.why.includes("paid")||d.why.includes("paid-change")))},
+  enough(d,around){return !d.ko&&d.sure&&d.dated&&!!d.merchant&&d.n>4&&(d.why.includes("named")||d.why.includes("sub+tax"))&&(around||!!d.pay&&(d.why.includes("paid")||d.why.includes("paid-change")))},
   /* a page of an app: one payment, or a list of them */
   screen(rows,g){
     const L=LIST.read(rows),real=L?L.items.filter(i=>!PAGE.dull.test(PAGE.flat(i.shop))&&!PAGE.payee.test(PAGE.flat(i.shop))):[],list=L&&real.length>1&&real.length>=L.items.length*.6&&(L.days>1||!g.v||L.title&&g.why[0]!=="named"||g.why[0]==="guess"&&real.length>2)&&(!g.dom||real.length>2&&L.days>1)?L:null;
-    const cn=g.cur==="CNY",k=list?["other",false]:LIST.kind(g.shop,"",cn,g.tag,{cur:g.cur}),h=k[1]?null:SLIP.KIND.find(([c,re])=>re.test(RC.compact(g.shop))&&!catOffs.has(c));
-    return {list,total:g.v,sure:g.sure&&!list,ask:list?[]:g.ask,many:!!list||g.v==null,why:g.why,n:g.dom?9:4,cur:g.cur,dated:!!g.date,date:g.date||ymd(new Date()),pay:g.pay,merchant:list?"":g.shop,id:"",raw:g.shop,old:false,vague:!g.plain,cat:k[1]?k[0]:h?h[0]:"other"}},
-  read(rows,shot){
+    const cn=g.cur==="CNY",k=list?["other",false]:LIST.kind(g.shop,g.item||"",cn,g.tag,{cur:g.cur}),h=k[1]?null:SLIP.KIND.find(([c,re])=>re.test(RC.compact(g.shop))&&!catOffs.has(c));
+    return {page:true,list,total:g.v,sure:g.sure&&!list,ask:list?[]:g.ask,many:!!list||g.v==null,why:g.why,n:g.dom?9:4,cur:g.cur,dated:!!g.date,date:g.date||ymd(new Date()),pay:g.pay,merchant:list?"":g.shop,item:list?"":g.item||"",id:"",raw:g.shop,old:false,vague:!g.plain,cat:k[1]?k[0]:h?h[0]:"other"}},
+  read(rows,shot,ko){
+    if(!ko&&KO.is(rows))return KO.read(rows,shot);
     const R=SLIP.rows(rows.filter(r=>r.s)),paper=[/領収|レシート|RECEIPT/,/小計|外税|内税|内消費/,/預|釣/,/対象/,/登録番号|T\d{13}/,/レジ(?!ット)|責|担当/].filter(re=>R.some(r=>re.test(r.k)&&!/レシート登録|経費申請|円以上の/.test(r.k))).length;if(paper>2)shot=false; // an electronic receipt is as flat as a payment screen
     const g=(shot||paper<2)&&PAGE.read(rows);if(g&&(shot||g.app))return SLIP.screen(rows,g);
     const T=SLIP.total(R,shot),id=SHOP.ids(R),[raw,plain]=T.many?["",true]:SLIP.shop(R,shot),old=shot||T.many?null:SHOP.known(id,raw);let shop=raw;
@@ -2633,7 +2696,7 @@ const LIST={
   flat:s=>String(s).toUpperCase().replace(/\s/g,""),
   title:/(?:取引|利用|決済|支払い?|購入|入出金|買い?物|カード)(?:履歴|明細|一覧)|入出金|^履歴$|^明細$|账单|交易记录|交易明细|收支明细|TRANSACTIONS|HISTORY|^最近の|ご利用$|ご?利用状況/,
   /* figures that sum up the page, or say something about a payment, are not payments */
-  not:/^(?:合[計计]|総[計額]|小計|[税稅]|残高|余额|支出|[収收]入|ご?利用(?:可能|合計|金額|残高)|限度|今月|先月|当月|本月|\d{1,2}月|お?支払い?(?:金額|予定|合計|総額|方法)|請求|引き?落とし|獲得|付与|クーポン|割引|値引|送料|配送料|手数料|商品の?小計|TOTAL|BALANCE)|残高|ポイント(?:利用|付与|獲得|残高|数)|まで$|合[計计]$|予定$/,
+  not:/^(?:合[計计]|総[計額]|小計|[税稅]|残高|余额|支出|[収收]入|ご?利用(?:可能|合計|金額|残高)|限度|今月|先月|当月|本月|\d{1,2}月(?!\d{1,2}日)|お?支払い?(?:金額|予定|合計|総額|方法)|請求|引き?落とし|獲得|付与|クーポン|割引|値引|送料|配送料|手数料|商品の?小計|TOTAL|BALANCE)|残高|ポイント(?:利用|付与|獲得|残高|数)|まで$|合[計计]$|予定$/,
   void:/返金|取[り]?消|キャンセル|全额退款|已退款|退款成功|交易关闭|已关闭|支付失败|失敗|REFUND|CANCEL/,
   move:/^(?:.{0,8}(?:から|へ)?チャージ|オートチャージ|(?:零钱)?(?:充值|提现)|零钱通|余额宝|信用卡还款|.{0,6}还款|出金|(?:ATM)?(?:お?引き?出し)|振替|口座振替$)/,
   inc:/受け取|受取|来自|から送金|入金|給与|給料|工资|转入|收款|キャッシュバック/,
@@ -2695,6 +2758,8 @@ const LIST={
   read(rows){
     const P=rows.map(r=>({y:r.y,p:r.p.map(q=>({s:SLIP.tidy(q.s),raw:q.s,x:q.x,w:q.w,h:q.h,c:q.c})).filter(q=>q.s)})).filter(r=>r.p.length);if(P.length<4)return null;
     if(/^\d{1,2}:\d{2}/.test(P[0].p[0].s))P.shift(); // the clock of the phone
+    /* a round picture beside the name is read as one large letter */
+    {const hs=P.flatMap(r=>r.p).filter(q=>[...q.s].length>2).map(q=>q.h).sort((a,b)=>a-b),hm=hs[hs.length>>1]||1e9;for(let i=P.length-1;i>=0;i--){P[i].p=P[i].p.filter(q=>[...q.s].length>1||q.h<hm*1.7||/\d/.test(q.s));if(!P[i].p.length)P.splice(i,1)}if(P.length<4)return null}
     const W=Math.max(...P.flatMap(r=>r.p.map(q=>q.x+q.w))),txt=r=>r.p.map(q=>q.s).join(" "),R=SLIP.rows(rows),all0=P.map(txt).join("\n"),title=P.slice(0,6).some(r=>r.p.some(q=>LIST.title.test(LIST.flat(q.s))));
     /* 1. the amounts, and the column they stand in */
     const C=[];P.forEach((r,i)=>{
@@ -2714,17 +2779,24 @@ const LIST={
     const kana=(all0.match(/[\u3041-\u30FA]/g)||[]).length,dec=A.filter(a=>a.v%1).length>A.length*.3,page=/₫|VND|\d\s?đ/i.test(all0)?"VND":dec?(/\$|USD/.test(all0)&&!/[¥元]/.test(all0)?"USD":"CNY"):kana<3&&/账单|支付|交易|收入|餐饮|\d\s*元/.test(all0)&&!/\d\s*円|JPY/.test(all0)?"CNY":/\$\s?\d/.test(all0)&&!/[¥円]/.test(all0)?"USD":"JPY";
     /* 2. the days */
     let ctx=null;const D=P.map((r,i)=>{ctx=LIST.month(txt(r),ctx)||ctx;const a=A.find(a=>a.i===i);for(const q of a?a.left:[{s:txt(r)},...(r.p.length>1?r.p:[])]){const d=LIST.day(q.s,ctx);if(d&&(d.date||!a)&&(!a||/^\W*\d|^[今昨前本]/.test(q.s)))return {...d,q}}return null});
-    const at=new Map(A.map((a,n)=>[a.i,n])),split=A.map((a,n)=>{const b=A[n+1];if(!b)return P.length;let cut=b.i,most=-1e9;for(let i=a.i+1;i<=b.i;i++){const u=P[i-1],l=P[i],g=l.y-u.y-(Math.max(...l.p.map(q=>q.h))+Math.max(...u.p.map(q=>q.h)))/2;if(g>=most){most=g;cut=i}}return cut});
-    let same=0,below=0,above=0;D.forEach((d,i)=>{if(!d||!d.date)return;if(at.has(i)){same++;return}let n=-1;A.forEach((a,k)=>{if(a.i<i)n=k});if(n<0||n===A.length-1)return;i<split[n]?below++:above++});
-    const early=D.findIndex((d,i)=>d&&d.date&&i<A[0].i),lateD=D.findIndex((d,i)=>d&&d.date&&i>A[A.length-1].i),mode=same>=Math.max(below,above)&&same?"same":below>=above&&(below||lateD>=0&&early<0)?"below":"above";
+    const at=new Map(A.map((a,n)=>[a.i,n])),tallOf=i=>{const a=A.find(a=>a.i===i),l=a&&a.left.length?a.left:P[i].p;return Math.max(...l.map(q=>q.h))},gap=i=>P[i].y-P[i-1].y-(tallOf(i)+tallOf(i-1))/2,split=A.map((a,n)=>{const b=A[n+1];if(!b)return P.length;let cut=b.i,most=-1e9;for(let i=a.i+1;i<=b.i;i++){const g=gap(i);if(g>=most){most=g;cut=i}}return cut});
+    let same=0,below=0,above=0,vague=0;const heads=[];D.forEach((d,i)=>{if(!d||!d.date)return;if(at.has(i)){same++;return}let n=-1;A.forEach((a,k)=>{if(a.i<i)n=k});if(n<0||n===A.length-1)return;i<split[n]?below++:above++;
+      /* the white space above and below the day is about the same: that settles nothing */
+      let up=-1e9,lo=-1e9;for(let j=A[n].i+1;j<=i;j++)up=Math.max(up,gap(j));for(let j=i+1;j<=A[n+1].i;j++)lo=Math.max(lo,gap(j));if(Math.abs(up-lo)<Math.max(up,lo)*.15)vague++;heads.push([n,i])});
+    const early=D.findIndex((d,i)=>d&&d.date&&i<A[0].i),lateD=D.findIndex((d,i)=>d&&d.date&&i>A[A.length-1].i),
+      /* a day printed under a payment belongs to that one alone; fewer days than payments means they are headings */
+      head=early>=0&&lateD<0&&vague>=Math.max(1,below-above)&&D.filter((d,i)=>d&&d.date&&!at.has(i)).length<A.length,mode=same>=Math.max(below,above)&&same?"same":!head&&below>=above&&(below||lateD>=0&&early<0)?"below":"above";
+    heads.forEach(([n,i])=>{split[n]=mode==="above"?Math.min(split[n],i):mode==="below"?Math.max(split[n],i+1):split[n]});
     /* 3. the left edge of the text: letters further left belong to a picture */
     const bins=new Map();P.forEach((r,i)=>{if(i<A[0].i)return;r.p.forEach(q=>{if(q.x+q.w>end-W*.02)return;const k=Math.round(q.x/W/.025);for(const z of [k-1,k])bins.set(z,(bins.get(z)||0)+1)})});const col=[...bins].sort((a,b)=>b[1]-a[1]||a[0]-b[0])[0],tx=col?col[0]*.025*W:0;
     const words=(l,main)=>{const t=l.filter(q=>!/^[一ー二―—_~-]$/.test(q.s)&&/[A-Za-z\u3040-\u9FFF\uAC00-\uD7AF\u1EA0-\u1EF9]/.test(q.s)),k=t.filter(q=>q.x+q.w>tx);return k.length||!main?k:t};
     /* the first or the last line is sometimes cut through the middle: its letters are lower, and its figures cannot be trusted */
     const nh=A.flatMap(a=>a.left.length?[Math.max(...a.left.map(q=>q.h))]:[]).sort((a,b)=>a-b),nm=nh.length?nh[nh.length>>1]:1e9;
+    /* the first payment: its name may stand one line above its amount */
+    const first=i=>{const g=split.slice(0,-1).map(k=>gap(k)).sort((a,b)=>a-b),big=g[g.length>>1]||0;let f=i;while(f>1&&f>i-3&&gap(f)<big*.6&&!LIST.title.test(LIST.flat(txt(P[f-1])))&&!/[¥\d].*[¥\d].*\./.test(txt(P[f-1])))f--;return f};
     const items=[];let last=null,cut=0;const dayRows=new Set(); // printed days, not payments that have one
     A.forEach((a,n)=>{
-      const from=n?split[n-1]:mode==="above"?Math.max(0,a.i-3):a.i,to=split[n],own=[];for(let i=from;i<to;i++)if(i!==a.i&&!A.some(b=>b.i===i))own.push(i);
+      const from=n?split[n-1]:mode==="above"?Math.max(0,a.i-3):first(a.i),to=split[n],own=[];for(let i=from;i<to;i++)if(i!==a.i&&!A.some(b=>b.i===i))own.push(i);
       let d=D[a.i];const dl=d&&d.q;let name=words(a.left.flatMap(q=>q===dl?d.rest?[{...q,s:d.rest,raw:d.rest}]:[]:[q]),true);
       if(!(d&&d.date)){let g=null;if(mode==="below"){for(let i=a.i+1;i<(A[n+1]?A[n+1].i:P.length);i++)if(D[i]&&D[i].date){g=D[i];break}if(!A[n+1]&&g){const o=A.slice(0,-1).map(b=>{const i=D.findIndex((x,i)=>i>b.i&&x&&x.date);return P[i].y-b.y}).sort((x,y)=>x-y);if(o.length&&P[D.indexOf(g)].y-a.y>o[o.length-1]*1.6)g=null}}
         else for(let i=a.i-1;i>=0;i--)if(D[i]&&D[i].date){g=D[i];break}
@@ -2732,16 +2804,19 @@ const LIST={
       let tm=d&&d.tm||"";if(!tm)for(const i of own)if(D[i]&&D[i].tm&&!D[i].date){tm=D[i].tm;break}
       const lines=own.filter(i=>!(D[i]&&(D[i].date||D[i].tm)&&!D[i].rest)).map(i=>({i,p:words(P[i].p.map(q=>D[i]&&D[i].rest&&P[i].p.length===1?{...q,s:D[i].rest,raw:D[i].rest}:q))})).filter(l=>l.p.length&&!LIST.month(txt(P[l.i]),null)&&!(l.i<A[0].i&&LIST.title.test(LIST.flat(txt(P[l.i])))));
       const all=[a.left.map(q=>q.s).join(" "),...own.map(i=>txt(P[i]))].map(s=>LIST.flat(s)),dull=s=>/^(?:クレジット|支払い?完了|完了|決済|お?支払い?|利用|交易|支付|PAYPAY|VISA|JCB|MASTER|AMEX|IC|コード|QR|タッチ|1回払い?|[一\d]+回払い?|確定|未確定|本人|家族|ショッピング|国内|海外|餐饮|日用|交通|转账|消费|红包|其他|已|对方)/.test(LIST.flat(s));
+      const kindOnly=name.length>0&&name.every(q=>LIST.tag(q.s));if(kindOnly||a.left.length>0&&!name.length&&d&&d.q){const up=lines.filter(l=>l.i<a.i&&!dull(l.p.map(q=>q.s).join(" "))&&!l.p.every(q=>LIST.tag(q.s)));if(up.length){const l=up[up.length-1];name=l.p;lines.splice(lines.indexOf(l),1)}else if(kindOnly)name=[]}
       if(!name.length){const l=lines.filter(l=>!dull(l.p.map(q=>q.s).join(" "))).sort((x,y)=>Math.abs(P[x.i].y-a.y)-Math.abs(P[y.i].y-a.y))[0];if(!l)return;name=l.p;lines.splice(lines.indexOf(l),1)}
       let shop=LIST.name(name.map(q=>q.raw).join(" "));if(!/[A-Za-z\u3040-\u9FFF\uAC00-\uD7AF]/.test(shop))return;
       const subL=lines.filter(l=>l.i>a.i||mode==="above").map(l=>LIST.name(l.p.map(q=>q.raw).join(" "))).find(s=>s.length>1&&!dull(s)&&!LIST.not.test(LIST.flat(s))&&!LIST.void.test(s)&&!/\d{4,}/.test(s))||"";
+      /* Alipay writes shop and goods in one line: 瑞幸咖啡-生椰拿铁 */
+      let item="";if(page==="CNY"){const z=CNAPP.split(shop);shop=z[0];item=z[1]}
       /* a second line that is only the branch belongs to the name */
       if(/^\S{1,8}店$/.test(subL)&&!/店$/.test(shop)&&!nk(subL).includes(nk(shop)))shop=(shop+" "+subL).slice(0,40);
       const tag=own.flatMap(i=>P[i].p).map(q=>LIST.tag(q.s)).find(Boolean)||null,logo=[...a.left,...own.flatMap(i=>P[i].p)].filter(q=>q.x+q.w<=tx&&/[A-Za-z\u3040-\u9FFF]{3}/.test(q.s)).map(q=>q.s)[0]||"";
       const head=all[0]+" "+LIST.flat(shop),why=all.some(s=>LIST.void.test(s))?"void":LIST.move.test(LIST.flat(shop))?"move":a.sign==="+"||a.sign!=="-"&&LIST.inc.test(head)?"inc":"";
       const cur=/円|JPY/i.test(a.unit)?"JPY":/元|CNY/i.test(a.unit)?"CNY":/[₫đ]|VND/i.test(a.unit)?"VND":/\$|USD/i.test(a.unit)?"USD":page,cn=cur==="CNY",br=own.map(i=>({k:RC.compact(txt(P[i]))}));if(cur==="JPY"&&a.v%1)return;
       const day=d&&d.date||null;if(day){dayRows.add(D.indexOf(d));last=day}
-      items.push({date:day,guess:last,tm,amt:a.v,cur,type:why==="inc"?"inc":"exp",why,shop,sub:nk(subL)===nk(shop)?"":subL,pay:LIST.payOf(br.map(r=>r.k)),...(k=>({cat:why==="inc"?"oinc":k[0],sure:why==="inc"||k[1]}))(LIST.kind(shop,subL,cn,tag,{tm,amt:a.v,cur,far:!!why,logo})),half:(n===0||n===A.length-1)&&a.h<mh*.86&&Math.max(...name.map(q=>q.h))<nm*.9||a.c<.75})});
+      items.push({date:day,guess:last,tm,amt:a.v,cur,type:why==="inc"?"inc":"exp",why,shop,sub:nk(subL)===nk(shop)?"":subL,item,pay:LIST.payOf(br.map(r=>r.k)),...(k=>({cat:why==="inc"?"oinc":k[0],sure:why==="inc"||k[1]}))(LIST.kind(shop,item||subL,cn,tag,{tm,amt:a.v,cur,far:!!why,logo})),half:(n===0||n===A.length-1)&&a.h<mh*.86&&Math.max(...name.map(q=>q.h))<nm*.9||a.c<.75})});
     /* one way of paying on the whole screen: the line that was cut off has it too */
     const ways=[...new Set(items.map(i=>i.pay).filter(Boolean))],one=ways.length===1?ways[0]:ways.length?"":LIST.wallet(P,page);const home=LIST.app(P,page);items.forEach(i=>{if(i.why!=="inc")i.pay=home||i.pay||one});
     /* a payment whose upper half is off the screen shows only its date */
@@ -2761,7 +2836,7 @@ const PAGE={
   no:/残高|余额|ポイント|可能|限度|手数料|配送|送料|サービス料|税|割引|クーポン|优惠|红包|減額|値引|獲得|付与|還元|今月|来月|累計|小計|受付|最大|上限|番号|单号|订单号|距離|時間|時刻|単価|目標|まで|あと|承認|桁|^PHÍ|SỐDƯ|^PHIGIAO|^MÃ|LIMIT$|(?<!NEW)BALANCE$|^FEE|(?<!COF)FEE$/,
   /* what may stand above a large figure that is not a payment; anything else up there is most likely the shop */
   held:/残高|余额|ポイント|可能|限度|今月|来月|当月|累計|SỐDƯ|(?<!NEW)BALANCE$/,
-  payee:/^(?:[ごニ二]?利用(?:先|店名?|店舗名?|加盟店名?)|お?支払い?先|加盟店(?:名)?|店舗名?|店名|取引先|お店|收款方|收款人|商家|お?受取人(?:名)?|振込先(?:名義|口座名)|NGƯỜINHẬN)$/,
+  payee:/^(?:[ごニ二]?利用(?:先|店名?|店舗名?|加盟店名?)|お?支払い?先|加盟店(?:名)?|店舗名?|店名|取引先|お店|收款方|收款人|交易对方|商家(?:名称)?|お?受取人(?:名)?|振込先(?:名義|口座名)|NGƯỜINHẬN)$/,
   /* words that stand on such pages and are never the shop */
   dull:/^(?:お?支払い?(?:が?完了.*|受付.*|済み?|方法|金額|回数.*|合計|区分|日|先|の詳細|内容|が完了.*)?|決済.*|お?取引.*|[ごニ二]?利用.*|カード[ごニ二]?利用.*|.*(?:明細|詳細|履歴|お知らせ)(?:書)?|詳細を.*|内容|[ごニ二]?注文(?:日|番号|内容|履歴|の詳細|合計|金額)|.*完了(?:しました)?|.*(?:成功|失败)$|.*ありがとう.*|状況|状態|承認.*|合計|小計|総額|商品.*|配送料.*|配達.*|サービス料|手数料|[ごニ二]?請求.*|PAYPAY(?:残高|ポイント|クレジット|ステップ|クーポン|カード|マネー(?:ライト)?|商品券)?|(?:楽天|D|AU|LINE|APPLE|GOOGLE)(?:ペイ|払い|PAY)(?:残高)?|メルペイ.*|MERPAY.*|楽天キャッシュ|レシート.*|領収.*|お困り.*|よくある.*|ヘルプ|お?問い?合わ?せ.*|閉じる|戻る|共有|保存|ホーム|編集|キャンセル.*|返金.*|取消.*|通知|設定|メモ.*|.*(?:付与|獲得|予定|ポイント|還元|抽選|キャンペーン|クーポン|当たる|戻って).*|最大.*|条件達成.*|来月.*|今月.*|残高.*|.*残高|普通預金.*|伝票.*|電話料金.*|あとから.*|.*払い|距離|時間|料金|.*[都道府県].*[市区町村].*\d.*|振込.*|出金.*|引落.*|ご?使用量|前年.*|前月.*|検針.*|発行日|入庫|出庫|駐車料金|宛先.*|.*详情|账单.*|交易.*|支付.*|当前.*|全部.*|创建.*|付款.*|收单.*|商户.*|订单.*|对此.*|联系.*|申请.*|查看.*|标签.*|备注.*|计入.*|零钱.*|余额.*|花呗|CHITI.*|TH.NHC.NG|TH.?IGIAN|NGU.NTI.N|PH.GIAO.*|M.GIAO.*|M.?NPH.|V.MOMO|SUCCESS|COMPLETED?|DETAILS?|BACK|CLOSE|DONE|SHARE|HELP|TODAY|YESTERDAY)$/,
   flat:s=>RC.normalize(s).toUpperCase().replace(/[\s・:：()（）「」\[\]!！?？>›〉√✓]/g,""),
@@ -2799,8 +2874,8 @@ const PAGE={
     else{const l=G.filter(f=>f.mark&&!f.no&&!f.stat).sort((x,y)=>y.h-x.h||x.y-y.y);a=l[0]||null;if(l.some(f=>!eq(f,l[0])))ask=l}
     const alts=[];for(const f of ask)if(!alts.some(x=>Math.abs(x-f.v)<.005))alts.push(f.v);
     /* 2. the shop: beside its label, or the clearest words near the amount */
-    const names=[],nice=q=>{const k=PAGE.flat(q.s);return [...k].length>1&&q.c>.55&&/[A-Z\u00C0-\u024F\u3041-\u3096\u30A1-\u30FC\u3400-\u9FFF\u1EA0-\u1EF9]{2}/.test(k)&&!day.test(q.s)&&!PAGE.dull.test(k)&&!PAGE.cond.test(q.s)&&!/^\d+(?:回|分|点)|^[\d.,]+[A-Z³²]{1,3}$/.test(k)&&!/^[\/+\-]/.test(q.s)};let shop="",plain=true;
-    for(const q of T){const m=RC.normalize(q.raw).match(/^\s*([ごニ二]?利用(?:先|店名?|店舗名?|加盟店名?)|お?支払い?先|加盟店名?|店舗名|店名|取引先|收款方)[\s:_.。、]*(\S.{1,38})$/);if(m&&!/^(?:は|の|を|が|情報|名$|番号|コード)/.test(m[2])){shop=SLIP.name(m[2]);plain=q.c>.8;break}}
+    const names=[],nice=q=>{const k=PAGE.flat(q.s);return [...k].length>1&&q.c>.55&&/[A-Z\u00C0-\u024F\u3041-\u3096\u30A1-\u30FC\u3400-\u9FFF\uAC00-\uD7A3\u1EA0-\u1EF9]{2}/.test(k)&&!day.test(q.s)&&!PAGE.dull.test(k)&&!PAGE.cond.test(q.s)&&!/^\d+(?:回|分|点)|^[\d.,]+[A-Z³²]{1,3}$/.test(k)&&!/^[\/+\-]/.test(q.s)};let shop="",plain=true;
+    for(const q of T){const m=RC.normalize(q.raw).match(/^\s*([ごニ二]?利用(?:先|店名?|店舗名?|加盟店名?)|お?支払い?先|加盟店名?|店舗名|店名|取引先|收款方|交易对方)[\s:_.。、]*(\S.{1,38})$/);if(m&&!/^(?:は|の|を|が|情報|名$|番号|コード|全称|账[户号]|备注|名称)/.test(m[2])){shop=SLIP.name(m[2]);plain=q.c>.8;break}}
     if(!shop)for(const q of T)if(PAGE.payee.test(PAGE.flat(q.s))){const o=R[q.ri].p.filter(z=>z.x>q.x+q.w*.8&&z!==q&&!day.test(z.s)),b=o.length?o:R[q.ri+1]&&R[q.ri+1].p.filter(z=>Math.abs(z.x-q.x)<mh*2&&nice(z))||[];if(b.length){shop=SLIP.name(b.map(z=>z.raw).join(" "));plain=Math.min(...b.map(z=>z.c))>.8;break}}
     if(!shop){const beside=q=>!!a&&!a.tot&&a.ri===q.ri&&(q.h>=mh*1.05||q.h>=mh*.9&&a.unit&&!!LIST.app(R,"JPY")), // one row cut out of a history: the shop stands left of the amount, in the larger type
       ok=T.filter(q=>!q.part&&nice(q)&&!(!beside(q)&&R[q.ri].p.length>1&&q.x<W*.3&&R[q.ri].p.some(z=>z!==q&&z.x>W*.5&&z.x+z.w>W*.8))),logo=q=>ok.some(z=>z!==q&&z.h>q.h*1.15&&z.x>=q.x+q.w*.7&&Math.abs(z.y-q.y)<z.h*1.3&&z.x-q.x-q.w<z.h*2.5),lim=a?a.y+a.h*(dom?3:.2):1e9;
@@ -2810,18 +2885,137 @@ const PAGE={
         if(q.x+q.w>W*.6)for(const z of [1,2,3].flatMap(i=>R[q.ri+i]?R[q.ri+i].p:[]))if(Math.abs(z.h-q.h)<q.h*.28&&z.y-q.y<q.h*1.7&&z.y-q.y>q.h*.6&&(Math.abs(z.x-q.x)<q.h*.4||Math.abs(z.x+z.w/2-q.x-q.w/2)<q.h*.6)&&!day.test(z.s)&&!/\d{2}|\d\s?[円分%]|[\/:：]/.test(z.s)&&!PAGE.fig.test(z.s)&&!PAGE.dull.test(PAGE.flat(z.s))){l.push(z);break}
         shop=SLIP.name(l.map(z=>z.raw).join(l[l.length-1].y>q.y+q.h*.5?"":" "));plain=q.c>.8}}
     shop=shop.replace(/^[\s,.、。・:;'"~|<>‹›(（]+|[\s,.、。・:;'"~|<>‹›]+$/g,"").slice(0,40);
+    /* what was bought; and in Chinese apps the name of the company, if nothing better is on the page */
+    const cnApp=CNAPP.is(R),item=cnApp||T.some(q=>CNAPP.goods.test(PAGE.flat(q.s)))?CNAPP.item(R,shop,cnApp):"";if(cnApp)shop=CNAPP.shop(shop,R);
     /* 3. currency, day, way of paying */
     const all=R.map(r=>r.p.map(q=>q.s).join(" ")),K=all.map(s=>RC.compact(s)),txt=all.join("\n"),vnd=/₫|VND|\d(?:[.,]\d{3})+\s?[đd](?![A-Za-z])/i.test(txt)&&!/円/.test(txt),R0=R.map((r,i)=>({s:all[i],k:K[i]})),
       cur=vnd?"VND":SLIP.cur(R0,a?a.v:0),side=R0.filter(r=>!/予定|引き?落とし?日|お?支払い?日|振替日|付与|期限|まで/.test(r.k)).map(r=>vnd?{...r,s:r.s.replace(/(\d{1,2})\/(\d{1,2})\/(20\d{2})/,"$3/$2/$1")}:r),date=SLIP.date(side)||SLIP.date(R0);
     let pay="";const at=R.findIndex(r=>r.p.some(q=>/^(?:お?支払い?方法|決済方法|お?支払い?元|支付方式|付款方式|NGU.NTI.N)$/.test(PAGE.flat(q.s))));
     if(at>=0)pay=LIST.payOf([K[at].replace(/^お?(?:支払い?|決済)方法|^(?:支付|付款)方式/,"")||K[at+1]||""].concat(R[at].p.length<2&&K[at+1]?[K[at+1]]:[]));
     const w=LIST.wallet(R,cur);
-    if(!pay||cur==="CNY")pay=(w==="credit"&&!K.some(k=>/カド|VISA|JCB|MASTER|AMEX|回払|支払い?区分|リボ|利用先|利用店/.test(k))?"":w)||(cur==="JPY"&&K.some(k=>/^お?振込/.test(k))?"bank":"")||(cur!=="CNY"?"":/账单分类|收单机构|创建时间|商品说明/.test(txt)?"alipay":/当前状态|商户全称|交易单号|商户单号/.test(txt)?"wechat":"")||pay||SLIP.pay(R0)||(cur==="JPY"&&/経費申請|詳細を表示する/.test(txt)&&/支払い(?:完了|受付)/.test(txt)?"paypay":"");
+    if(!pay||cur==="CNY")pay=(w==="credit"&&!K.some(k=>/カド|VISA|JCB|MASTER|AMEX|回払|支払い?区分|リボ|利用先|利用店/.test(k))?"":w)||(cur==="JPY"&&K.some(k=>/^お?振込/.test(k))?"bank":"")||(cur!=="CNY"?"":/当前状态|商户全称|转账单号|账单服务/.test(txt)?"wechat":/账单分类|创建时间|商品[说説]明|收款方全称|商家订单号|花呗|余额宝/.test(txt)?"alipay":/交易单号|商户单号/.test(txt)?"wechat":"")||pay||SLIP.pay(R0)||(cur==="JPY"&&/経費申請|詳細を表示する/.test(txt)&&/支払い(?:完了|受付)/.test(txt)?"paypay":"");
     const own=LIST.app(R,cur);if(own){pay=own;if(a&&!dom&&!alts.length&&a.unit&&a.c>=.8&&new Set(F.filter(f=>f.unit).map(f=>f.v)).size===1)sure=true}
     else if(cur==="JPY"&&at<0&&K.some(k=>/PAYPAYカド/.test(k))&&!K.some(k=>/PAYPAYステップ/.test(k)))pay="credit";
     /* compressed by a chat app a screenshot looks like a photo; its words give it away */
     const app=R.some(r=>r.p.some(q=>/^(?:お?支払い?(?:が?完了(?:しました)?|受付|の?詳細|方法)|お?取引(?:詳細|内容|番号)|.*利用(?:明細|詳細|金額|可能額|のお知らせ).*|詳細を表示する|レシート登録.*|経費申請.*|.{0,2}PAYPAYステップ|.*の付与率.*|注文(?:の詳細|内容|番号)|状況|承認済み|振込(?:完了|金額)|账单详情|订单详情|行程详情|当前状态|支付(?:成功|时间|方式)|交易(?:成功|单号)|付款方式|实付款|CHI.{0,3}TI.*GIAO.*|TH.NHC.NG)$/.test(PAGE.flat(q.s))));
-    return {app,v:a?a.v:null,sure:!!a&&sure&&!alts.length,ask:alts.length>1?alts.slice(0,4):[],dom,shop,plain,cur,date,pay,why:[dom?"big":said.length?"named":"guess"],tag:R.flatMap(r=>r.p).map(q=>LIST.tag(q.s)).find(Boolean)||(/配達(?:手数料|完了)/.test(txt)?"food":/利用時間/.test(txt)&&/距離/.test(txt)?"trans":null)}}
+    return {app,item,v:a?a.v:null,sure:!!a&&sure&&!alts.length,ask:alts.length>1?alts.slice(0,4):[],dom,shop,plain,cur,date,pay,why:[dom?"big":said.length?"named":"guess"],tag:R.flatMap(r=>r.p).map(q=>LIST.tag(q.s)).find(Boolean)||(/配達(?:手数料|完了)/.test(txt)?"food":/利用時間/.test(txt)&&/距離/.test(txt)?"trans":null)}}
+};
+/* ---- WeChat Pay and Alipay ----
+   The heading is the shop as people know it, the full name is the company behind it, and the goods line says what was bought */
+const CNAPP={
+  is:R=>{const k=R.flatMap(r=>r.p).map(q=>PAGE.flat(q.s));return k.filter(s=>/^(?:当前状态|支付时间|转账时间|商户全称|收单机构|支付方式|付款方式|交易单号|转账单号|商户单号|账单服务|创建时间|付款时间|商品[说説]明|收款方全称|订单号|商家订单号|账单管理|账单分类|标签和备注|计入收支|支付成功|交易成功|账单详情)$/.test(s)).length>1},
+  goods:/^(?:商品(?:[说説]明|名称|信息|详情)?|商品名|品名|购买商品|订单内容)$/,
+  full:/^(?:商户全称|收款方全称|商家全称|收款方全名)$/,
+  /* words that stand in the goods line and say nothing about the goods */
+  empty:/^(?:商品|商户|消费|支付|付款|收款|收钱码?|扫码(?:付款|支付|收款)?|二维码(?:收款|付款|支付)|扫二维码付款|转账|微信转账|在线支付|订单(?:支付|付款|编号)?|门店(?:消费|付款|买单)|到店(?:付款|支付|买单)|条码支付|刷脸(?:支付|付款)|当面付|线下(?:收银|支付)|收银台?|买单|其他|无|测试|[\dA-Z\-_*]+)$/i,
+  tidy:s=>RC.normalize(String(s||"")).replace(/^(?:收款方备注|转账备注|付款方备注)[:：]\s*/,"").replace(/(?:商户)?(?:订单|单)(?:编?号|号码)?[:：#]?\s*[\dA-Z]{8,}/gi,"").replace(/[\s\-_:：]*[\dA-Z]{12,}$/i,"").replace(/^[\s\-_:：,，、|·]+|[\s\-_:：,，、|·>›]+$/g,"").replace(/\s+/g," ").trim(),
+  /* 瑞幸咖啡-生椰拿铁 → shop and goods. A branch, a number or a second half of the name stays with the shop */
+  split(s){const m=String(s).match(/^(?!扫二维码|转账|微信红包)([^\-－—]{2,20})\s?[\-－—]\s?(\S.*)$/);if(!m||!/[\u3400-\u9FFF]/.test(m[1])||/(?:店|路|广场|分店|号|城|中心)$/.test(m[2])||!/[\u3400-\u9FFF]{2}/.test(m[2]))return [s,""];const it=CNAPP.tidy(m[2]);return [m[1].trim(),CNAPP.empty.test(it)?"":it]},
+  /* the text beside or under a label, with the lines it runs on to */
+  beside(R,re){for(let i=0;i<R.length;i++)for(const q of R[i].p){if(!re.test(PAGE.flat(q.s)))continue;const v=R[i].p.filter(z=>z.x>q.x+q.w*.8&&z!==q);if(!v.length)return "";const l=v.map(z=>z.raw||z.s),x0=Math.min(...v.map(z=>z.x));let y=R[i].y,h=Math.max(...v.map(z=>z.h));
+      for(let j=i+1;j<R.length&&j<i+4;j++){const n=R[j];if(n.y-y>h*1.9||n.p.some(z=>z.x<q.x+q.w*.9||z.x<x0-h*6))break;l.push(...n.p.map(z=>z.raw||z.s));y=n.y}
+      return l.join(l.length>v.length?"":" ")}return ""},
+  item(R,shop,cn){let s=CNAPP.beside(R,CNAPP.goods);if(!s)for(const q of R.flatMap(r=>r.p)){const m=(q.raw||q.s).match(/^\s*商品(?:[说説]明|名称|信息|详情)[\s:：]*(\S.{1,60})$/);if(m){s=m[1];break}}
+    s=CNAPP.tidy(s);if(!s||/^[¥\d.,\s円元]+$/.test(s))return "";if(!cn)return s.slice(0,60);
+    /* the name of the shop or the service in front of the goods is no news: 肯德基宅急送-香辣鸡腿堡 */
+    const name=nk(shop).replace(/店$/,""),m=s.match(/^([^\-－—:：]{2,16})[\-－—:：]\s?(\S.*)$/);if(m&&(name.length>1&&(nk(m[1]).includes(name.slice(0,2))||name.includes(nk(m[1]).slice(0,2)))||/订单|外卖|快车|专车|打车|门店|消费|支付|收款|购买|官方/.test(m[1])))s=CNAPP.tidy(m[2]);
+    const k=nk(s);if(CNAPP.empty.test(k)||name.length>1&&k.startsWith(name)&&/^(?:店|门店|消费|支付|付款|订单|买单|收款|外卖|商品)*$/.test(k.slice(name.length)))return "";if(/^[\u3400-\u9FFF]{2,10}(?:门店|线上|到店)?(?:消费|付款|买单)$/.test(k))return "";return s.slice(0,60)},
+  /* paid to a person's code; no heading read; or a heading that only names the action */
+  shop(s,R){s=LIST.name(String(s||"")).replace(/^(?:扫二维码付款|二维码收款|转账|付款|支付)[\-－—]?(?:给|转给|来自)?/,"").trim();const k=PAGE.flat(s);if([...k].length>1&&!CNAPP.empty.test(k)&&!/^(?:全称|支付成功|交易成功|账单详情)$/.test(k))return CNAPP.split(s)[0].slice(0,40);
+    return (CNAPP.beside(R,CNAPP.full).replace(/(?:股份)?有限(?:责任)?公司.*$|[（(]个体工商户[）)]$/,"")||CNAPP.beside(R,/^(?:收款方|交易对方|对方账户|收款人)$/)||s).slice(0,40)}
+};
+/* ---- Korean slips and payment pages ----
+   Their labels are put into the words the rules above already know; names stay exactly as they are printed */
+const KO={
+  n:s=>(String(s).match(/[\uAC00-\uD7A3]/g)||[]).length,
+  is:rows=>rows.reduce((n,r)=>n+KO.n(r.s),0)>5,
+  /* what a printed label means. The whole strip has to be the label, so a shop called 합계마트 stays a shop */
+  L:[["点数",/^(?:총|합계|판매|주문|상품|구매)*(?:수량|건수|개수)(?:합계)?$/],
+    ["支払金額",/^(?:실|최종|카드|신용카드|현금|총|현장)*(?:결제|지불)(?:예정|하신|할|대상)*(?:금액|액|금)$|^(?:카드)?승인금액$|^(?:받을|내실|청구|이용|사용|거래|지불)(?:금액|돈|액)$|^총?결제$/],
+    ["合計",/^(?:총|최종)?(?:합계|합산)(?:금액|액)?$|^총(?:계|액|금액|매출|매출액)$|^TOTAL$/],
+    ["小計",/^소계$|^(?:총|합계)*(?:주문|판매|구매|상품|제품|매출)+(?:총액|합계|합계금액|금액|총금액)$|^총?(?:구매|판매|주문)액$/],
+    ["対象",/^(?:비과세|면세|영세)(?:물품)?(?:가액|금액|매출|매출액|합계|공급가액)?$/],
+    ["税抜金額",/^(?:과세)?(?:공급가액?|공급금액|매출액|순매출액?)$|^과세(?:물품)?(?:가액|금액|매출|매출액|합계|공급가액)?$|^가액$/],
+    ["外税額",/^(?:부가|부가가치)세(?:액|금액)?$|^세(?:금|액)(?:합계)?$|^VAT$/],
+    ["割引",/^(?:총|상품|쿠폰|제휴|카드|멤버십|회원|행사|즉시|포인트|통신사)*할인(?:금액|액|합계|금)?$|^(?:에누리|쿠폰|쿠폰사용|끝전할인|단수할인)$/],
+    ["お預り",/^(?:받은|내신|투입)(?:금액|돈|현금)$|^현금받은금액$/],["お釣り",/^거스름돈?$|^잔돈$/],
+    ["ポイント付与",/^(?:적립|가용|누적|잔여|사용|사용가능|현재|총|금회|발생|예상)*(?:포인트|마일리지|스탬프|적립금|캐시백)(?:적립|사용|잔액|내역)?$|^(?:예상)?적립(?:예정)?(?:금액|금)?$|^(?:받은|예상)?혜택.{0,3}$/],
+    ["残高",/^(?:거래후|카드|교통카드|선불|남은|계좌|현재|사용후|충전)*잔액$|^(?:잔여|이용|남은)*한도$/],["手数料",/^(?:봉사료|수수료|배달비|배달료|배송비|배달팁|봉투값?)$/],
+    ["支払方法",/^(?:결제|지불|승인)(?:수단|방법|방식|구분|카드|정보)$/],
+    ["加盟店名",/^(?:가맹점|상호|매장|점포|상점|업체|사업장|판매점|이용가맹점|이용매장|결제가맹점)명?$|^(?:사용처|이용처|결제처|판매처|결제한곳|사용한곳|이용한곳|쓴곳|받는분|받는사람|받는곳)$/],
+    ["取引日時",/^(?:거래|결제|승인|판매|주문|이용|매출|발행|사용|영업|출력|발급|구매)+(?:일시|일자|일|시간|시각|날짜)$|^(?:일시|일자|날짜)$/],
+    ["商品名",/^(?:상품|제품|품목?|메뉴|물품|구매상품|주문상품|상품정보)명?$/],["単価",/^단가$/],["数量",/^수량$/],["金額",/^금액$/],
+    ["クレジットカード",/^(?:신용|체크|신용체크|해외|법인)카드(?:결제|승인|매출)?$|^카드(?:결제|승인|매출|사용)?$|^신용승인(?:정보)?$|^(?:신한|삼성|현대|국민|KB국민|롯데|하나|우리|비씨|BC|농협|NH농협|씨티)카드$/],
+    ["現金",/^현금(?:결제|매출)?$/],["一回払い",/^일시불$/],["領収書",/^(?:간이)?영수증(?:재발행|재출력)?$|^(?:신용카드)?매출전표$|^(?:고객|가맹점)용$/],
+    ["取消",/^(?:결제|승인|이용|주문|거래|구매)?취소(?:완료|됨|되었습니다|됐어요)?$/],["返金",/^환불(?:완료|됨|되었습니다)?$/],
+    ["支払い完了",/^(?:결제|승인|이체|송금|주문|구매|충전)(?:가|이)?(?:완료|성공|확정|됨)(?:되었습니다|됐어요|했어요|했습니다)?$|^(?:결제했어요|결제되었습니다|결제됐어요)$/],
+    ["取引履歴",/^(?:최근|전체|나의|내|카드)*(?:결제|이용|거래|사용|구매|페이|머니|소비|카드|입출금|주문)*(?:이용|사용|결제|거래)?내역$|^(?:소비|지출)$/],
+    ["詳細",/^(?:(?:결제|이용|거래|주문|승인|영수증)?(?:상세|정보|상세보기|상세정보|상세내역|보기|안내)|상세(?:내역|보기|정보)|전체(?:보기)?|더보기|자세히(?:보기)?|확인|닫기|홈|공유(?:하기)?|저장|취소하기|메모(?:추가|하기)?|메모를?.*|카테고리|태그|고객센터|문의(?:하기)?|알림|설정|검색|월별|일별|필터|최신순|분석|캘린더|영수증(?:보기|등록|받기)|현금영수증|소득공제|카카오페이(?:머니|포인트|카드)?|네이버페이(?:머니|포인트)?|토스(?:페이|머니|포인트)?|삼성페이|삼성월렛|페이코|KAKAOPAY|NAVERPAY|NPAY|TOSS|TOSSPAY|SAMSUNGPAY|APPLEPAY|애플페이|국내|해외|개인|사업자|이용구분|할부개월|할부|상태|정상|승인|출금|지출|결제|머니|자산|혜택|이벤트|추천|금융|쇼핑|마이|예산)$/],
+    ["番号",/^.{0,14}(?:번호|NO|ID|코드)$/]],
+  word(s){const k=RC.normalize(s).toUpperCase().replace(/[\s:：.,·*＊\[\]()（）<>《》【】\-_=~|'"!?♥❤]/g,"");if(!k||k.length>18||!/[\uAC00-\uD7A3A-Z]/.test(k)||/^\d/.test(k))return "";for(const [w,re] of KO.L)if(re.test(k))return w;return ""},
+  /* figures, days and hours: 5,000원, ₩5,000, 2026년 3월 5일, 오후 3:20, 10시 15분 */
+  plain(s){const W={월:"月",화:"火",수:"水",목:"木",금:"金",토:"土",일:"日"},hm=(ap,h,m)=>{h=+h;if(/오후|PM/i.test(ap||"")&&h<12)h+=12;if(/오전|AM/i.test(ap||"")&&h===12)h=0;return pad(h)+":"+pad(+m)};
+    return RC.normalize(s).replace(/(\d{1,4}[\/.\-]\d{1,2}[\/.\-]\d{2})(?=\d{2}:\d{2})/g,"$1 ").replace(/[₩￦]\s*(?=\d)|(?<![A-Za-z\uAC00-\uD7A3])[W\\]\s?(?=\d{1,3}(?:,\d{3})+)|KRW\s*(?=\d)/g,"¥").replace(/(\d)\s*KRW/g,"$1円").replace(/(\d)\s*원(?=$|[^\uAC00-\uD7A3]|[을이은의가]|결제|사용|승인|이상|이하|미만|까지|할인|적립)/g,"$1円")
+      .replace(/(오전|오후|AM|PM)?\s*(?<!\d)(\d{1,2})\s*시\s*(\d{1,2})\s*분(?:\s*\d{1,2}\s*초)?/gi,(m,a,h,x)=>" "+hm(a,h,x)).replace(/(오전|오후)\s*(\d{1,2}):(\d{2})/g,(m,a,h,x)=>hm(a,h,x)).replace(/(?<![\d:])(\d{1,2}):(\d{2})\s*(AM|PM)/gi,(m,h,x,a)=>hm(a,h,x))
+      .replace(/(20\d{2})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일/g,"$1年$2月$3日").replace(/(\d{1,2})\s*월\s*(\d{1,2})\s*일/g,"$1月$2日").replace(/(20\d{2})\s*년\s*(\d{1,2})\s*월/g,"$1年$2月").replace(/^(\d{1,2})\s*월(?=$|\s)/,"$1月").replace(/^(\d{1,2})\s*일(?=$|\s)/,"$1日")
+      .replace(/([월화수목금토일])요일/g,(m,a)=>W[a]+"曜日").replace(/\(([월화수목금토일])\)/g,(m,a)=>"("+W[a]+")").replace(/^오늘(?=$|[\s\d])/,"今日").replace(/^어제(?=$|[\s\d])/,"昨日").replace(/^(?:그제|그저께)(?=$|[\s\d])/,"一昨日").replace(/(\d+)\s*일\s*전/g,"$1日前").replace(/(\d+)\s*시간\s*전/g,"$1時間前").replace(/(\d+)\s*분\s*전/g,"$1分前")
+      .replace(/(\d円)\s*이상/g,"$1以上").replace(/(\d円)\s*(?:이하|미만)/g,"$1以下").replace(/(\d円)\s*까지/g,"$1まで").replace(/(\d)\s*(?:개월|회)/g,"$1回").replace(/(\d)\s*(?:개|장|명|잔|병|건|매|인)(?![\uAC00-\uD7A3])/g,"$1個").replace(/이번\s?달/g,"今月").replace(/지난\s?달/g,"先月")},
+  turn(rows,shot){const fig=/^(.*?[^\d\s¥+\-,.:])\s*[:：]?\s*([-+]?\s?¥?\s?\d[\d,]*(?:\.\d+)?\s?円?)$/;
+    return rows.map(r=>{let p=r.p.map(q=>({...q}));
+      /* labels are often printed with wide gaps and come in pieces: 합 | 계 */
+      for(let i=0;i<p.length;i++)for(let j=Math.min(p.length-1,i+4);j>i;j--){const l=p.slice(i,j+1);if(l.some(q=>/\d/.test(q.s)||q.s.replace(/\s/g,"").length>5))continue;const s=l.map(q=>q.s).join("");if(KO.n(s)<2||!KO.word(s))continue;
+        const e=l[l.length-1];p.splice(i,l.length,{...l[0],s,w:e.x+e.w-l[0].x,h:Math.max(...l.map(q=>q.h)),c:Math.min(...l.map(q=>q.c))});break}
+      p=p.map(q=>{const w=KO.word(q.s);if(w)return {...q,s:w};let s=KO.plain(q.s);const m=s.match(fig),l=m&&KO.word(m[1]);if(l)s=l+" "+m[2];else if(shot)s=s.replace(/(?:결제|승인|이용|주문)?\s?취소(?:됨|완료)?/g," 取消").replace(/(?:부분)?환불/g," 返金").replace(/충전(?=$|\s)/g,"チャージ").replace(/^입금$/,"入金");return {...q,s}});
+      const all=p.map(q=>q.s).join("  ");
+      /* numbers of tills, cards and companies are no amounts */
+      if(!shot||/番号/.test(all))if(/番号|번호|CAT.?ID|TEL|전화|사업자|POS|대표|카드사|승인.{0,3}NO/i.test(all)&&!/金額|合計|¥\d|\d円/.test(all))p=p.map(q=>/20\d{2}[年\/.\-]/.test(q.s)?q:{...q,s:q.s.replace(/\d[\d\-*]{3,}/g,"").trim()}).filter(q=>q.s);
+      return {y:r.y,p,s:p.map(q=>q.s).join("  ")}}).filter(r=>r.p.length)},
+  label:s=>/^(?:合計|支払金額)$/.test(KO.word(String(s).replace(/[\d,]+원?$/,"")))||/^합\s*계?[:\s]*$/.test(s),
+  /* the name without the form of the company and without codes in brackets */
+  name:s=>KO.mend(String(s||"")).replace(/\(주\)|㈜|주식\s?회사|유한\s?회사|\(유\)/g," ").replace(/\(\s*[A-Z0-9\-_ ]{1,8}\s*\)?\s*$/i,"").replace(/^[\s,.:;*·\-_\[\](){}<>|]+|[\s,.:;*·\-_\[\]{}<>|('"`]+$/g,"").replace(/\s+/g," ").slice(0,40),
+  skip:/영수증|매출전표|사업자|대표|전화|주소|고객|감사|어서|환영|방문|안녕|교환|환불|반품|소비자|신용|카드|거래|판매|주문|번호|POS|CAT.?ID|계산|담당|WWW|HTTP|\.COM|\.KR|본사|등록|일시|테이블|대기|포장|매장식사|이용해|TEL|FAX|품목|단가|수량|RECEIPT/i,
+  place:/(?:특별시|광역시|특별자치)|[\uAC00-\uD7A3]+(?:시|도|군)\s?[\uAC00-\uD7A3]+(?:시|군|구|읍|면)|[\uAC00-\uD7A3]+구\s?[\uAC00-\uD7A3]+(?:동|로|길)\s?\d|(?:로|길)\s?\d+|\d+번길|\d+\s?-\s?\d+|[\uAC00-\uD7A3]동\s?\d+/,
+  shop(rows){
+    for(let i=0;i<rows.length;i++){const p=rows[i].p;for(let j=0;j<p.length;j++){const m=RC.normalize(p[j].s).match(/^\W*(?:상호|매장|가맹점|점포|업체|사업장)\s?명?\s*(?:[:\])]+\s*(.*)|)$/);if(!m)continue;const v=KO.name([m[1]||"",...p.slice(j+1).map(q=>q.s)].join(" ").trim().replace(/\s*(?:TEL|전화|사업자|대표|번호).*$/i,""));if([...v].length>1&&!KO.place.test(v)&&!/^(?:번호|정보|용)|^\d+$/.test(v))return [v,p[j].c>.8]}}
+    const stop=rows.findIndex(r=>/20\d{2}\s*[\/.\-년]\s*\d|품\s*목|상\s*품\s*명|단\s*가|메\s*뉴\s*명?\s|합\s*계/.test(r.s)),top=rows.slice(0,Math.max(3,stop<0?8:Math.min(stop+1,12))),hs=rows.map(r=>Math.max(...r.p.map(q=>q.h))).sort((a,b)=>a-b),mid=hs[hs.length>>1]||1,C=[];
+    top.forEach((r,i)=>{const p=[];for(const q of r.p){if(/^\W*(?:TEL|FAX|전화|사업자|대표|주소|T\.)/i.test(q.s)||/20\d{2}\s*[\/.\-년]/.test(q.s))break;p.push(q)}if(!p.length)return;const s=p.map(q=>q.s).join(" ").replace(/\s*(?:TEL|전화|사업자|대표).*$/i,""),n=KO.name(s),k=n.replace(/\s/g,"");
+      const b=KO.brand(n);if([...k].length<2||!/[\uAC00-\uD7A3A-Za-z]{2}/.test(k)||!b&&KO.skip.test(s)||KO.place.test(s)||(k.match(/\d/g)||[]).length>k.length*.4||KO.word(s))return;
+      const h=Math.max(...p.map(q=>q.h)),c=Math.min(...p.map(q=>q.c));C.push({i,n,h,c,b,v:(b?5:0)+(/점$/.test(k)?1.5:0)+Math.min(4,(h/mid-1)*5)-i*.45-(c<.6?3:c<.8?1:0)-([...k].length>18?2:0)})});
+    C.sort((a,b)=>b.v-a.v);const a=C[0];if(!a)return ["",true];let n=a.n;
+    /* the branch on the line below: 이디야커피 / 강남역점 */
+    if(!/점$/.test(n)){const b=C.find(o=>o.i===a.i+1&&/점$/.test(o.n)&&[...o.n].length<14);if(b)n=(n+" "+b.n).slice(0,40)}
+    return [n,a.c>.8]},
+  /* what was bought: the lines between the head of the table and the sums */
+  items(rows){
+    const head=rows.findIndex(r=>[/품\s*[목명]|상\s*품|메\s*뉴|제\s*품/,/단\s*가/,/수\s*량/,/금\s*액|가\s*격/].filter(re=>re.test(r.s)).length>1),from=head>=0?head+1:-1;if(from<0)return [];
+    const l=[];for(const r of rows.slice(from)){const k=r.s.replace(/\s/g,"");if(/합계|총액|소계|매출액|공급가|과세|부가세|받을금액|결제금액|면세품목|할인합계|주문금액/.test(k))break;if(/^\W*(?:단가|수량|금액|할인)|번호|사업자/.test(k))continue;
+      const q=r.p.find(q=>/[\uAC00-\uD7A3A-Za-z]{2}/.test(q.s)&&q.c>.6&&!KO.word(q.s));if(!q)continue;const n=q.s.replace(/^\s*(?:\d{1,3}[.)\s]|\d{6,}|[*ⓧ※])\s*/,"").replace(/(\d)m[1Il|]\b/g,"$1ml").replace(/\s+\d{1,3}(?:,\d{3})+.*$/,"").replace(/\s+/g," ").trim();if([...n].length>1&&!/^\d+$/.test(n))l.push(n)}
+    return l.slice(0,12)},
+  PAY:[["alipay",/ALIPAY|알리페이/],["wechat",/WECHAT|위챗/],["epay",/카카오페이|KAKAOPAY|네이버페이|NAVERPAY|NPAY|토스|TOSS|삼성페이|삼성월렛|SAMSUNGPAY|페이코|PAYCO|쓱페이|SSGPAY|애플페이|APPLEPAY|제로페이/],["credit",/신용카드|체크카드|해외카드|카드(?:번호|사|명|결제|승인|종류|매출)|(?:신한|삼성|현대|국민|롯데|하나|우리|비씨|BC|농협|씨티|은련)카드|VISA|MASTERCARD|JCB|AMEX|UNIONPAY|일시불|할부/],["ic",/티머니|T-?MONEY|캐시비|교통카드/],["cash",/현금(?!영수증?카드|서비스)|받은금액|거스름/],["bank",/계좌이체|계좌/]],
+  pay(rows,total){const K=rows.map(r=>({k:RC.normalize(r.s).toUpperCase().replace(/\s/g,""),v:(a=>a.length?a[a.length-1].v:null)(RC.amounts(KO.plain(r.s)))})).filter(r=>!/이벤트|다운로드|가입|추천|적립하세요/.test(r.k));
+    for(const [id,re] of KO.PAY)if(total&&K.some(r=>re.test(r.k)&&r.v===total&&!/받은|거스름/.test(r.k)))return id;for(const [id,re] of KO.PAY)if(K.some(r=>re.test(r.k)&&r.v!==0))return id;return ""},
+  BRANDS:`food:커피빈,스타벅스,이디야,투썸,메가커피,메가엠지씨,컴포즈커피,빽다방,할리스,파스쿠찌,엔제리너스,폴바셋,블루보틀,공차,파리바게뜨,뚜레쥬르,던킨,배스킨라빈스,크리스피크림,맥도날드,버거킹,롯데리아,맘스터치,쉐이크쉑,KFC,서브웨이,교촌,BBQ,BHC,굽네,본죽,본도시락,김밥천국,한솥,새마을식당,홍콩반점,역전우동,신전떡볶이,엽기떡볶이,죠스떡볶이,배달의민족,우아한형제들,요기요,쿠팡이츠,설빙,아웃백,빕스,애슐리,명동교자,노티드,STARBUCKS,COFFEE BEAN
+mart:CU,씨유,GS25,지에스25,세븐일레븐,7-ELEVEN,이마트24,미니스톱,이마트,홈플러스,롯데마트,코스트코,하나로마트,롯데슈퍼,GS더프레시,트레이더스,노브랜드,마켓컬리,컬리,EMART
+daily:다이소,아트박스,이케아,쿠팡,11번가,G마켓,지마켓,자주,모던하우스,우체국,신세계백화점,롯데백화점,현대백화점,신라면세점,롯데면세점,신세계면세점
+cloth:올리브영,이니스프리,에뛰드,미샤,더페이스샵,네이처리퍼블릭,토니모리,설화수,라네즈,유니클로,자라,무신사,에잇세컨즈,스파오,탑텐,ABC마트,나이키,아디다스,OLIVE YOUNG
+trans:티머니,TMONEY,카카오T,카카오모빌리티,코레일,KTX,SRT,공항철도,AREX,S-OIL,SK에너지,GS칼텍스,오일뱅크,쏘카,한국도로공사
+fun:CGV,메가박스,롯데시네마,에버랜드,롯데월드,인터파크,야놀자,여기어때,아고다
+home:대한항공,아시아나,제주항공,진에어,티웨이,에어부산,에어서울,이스타항공
+study:교보문고,영풍문고,알라딘
+phone:SKT,SK텔레콤,LGU+,LG유플러스`.split("\n").flatMap(l=>{const i=l.indexOf(":");return l.slice(i+1).split(",").map(w=>[nk(w),l.slice(0,i)])}).sort((a,b)=>b[0].length-a[0].length),
+  /* one syllable of a known name misread, and it differs in one letter only: 스타벽스 → 스타벅스 */
+  mend(s){const J=c=>{const n=c.charCodeAt(0)-0xAC00;return n>=0&&n<11172?[n/588|0,(n%588)/28|0,n%28]:null};for(const [w] of KO.BRANDS){if(!/^[\uAC00-\uD7A3]{4,}$/.test(w)||s.includes(w))continue;for(let i=0;i+w.length<=s.length;i++){let d=0;for(let j=0;j<w.length&&d<2;j++){const a=w[j],b=s[i+j];if(a===b)continue;const x=J(a),y=J(b);d+=x&&y&&x.filter((v,k)=>v!==y[k]).length===1?1:9}if(d===1)return s.slice(0,i)+w+s.slice(i+w.length)}}return s},
+  brand(s){const k=nk(s),lone=new Set(String(s).toUpperCase().match(/[A-Z0-9]+/g)||[]);const b=KO.BRANDS.find(([w])=>/^[A-Z0-9+]{2,4}$/.test(w)?lone.has(w)||k.startsWith(w)&&/^[\uAC00-\uD7A3]/.test(k.slice(w.length)):k.includes(w));return b?b[1]:""},
+  WORDS:[["med",/병원|의원|약국|치과|한의원|클리닉/],["home",/항공/],["trans",/택시|철도|지하철|버스|주차|주유소|교통|톨게이트|고속도로|렌터카|충전소/],["social",/포차|주점|호프|술집|이자카야|와인바|맥주|막걸리/],["study",/서점|문고|학원|도서/],["fun",/영화|시네마|노래방|노래연습|PC방|찜질방|사우나|호텔|모텔|게스트하우스|박물관|미술관|티켓|공연|볼링|스파/],["cloth",/화장품|뷰티|미용|헤어|네일|의류|패션|신발|안경|옷/],["phone",/통신|유심|USIM|로밍/],
+    ["food",/커피|카페|식당|분식|김밥|국밥|갈비|고기|삼겹|치킨|피자|버거|베이커리|제과|빵|떡|죽|면옥|냉면|국수|우동|라멘|라면|초밥|스시|횟집|회관|반점|족발|보쌈|곱창|순대|찌개|삼계|탕$|레스토랑|다방|디저트|도시락|푸드|키친|식품관|아메리카노|라떼|음료|COFFEE|CAFE/i],["mart",/편의점|마트|슈퍼|시장|정육|청과|식자재|과일|농산|수산/],["daily",/면세|백화점|문구|잡화|기념품|생활|쇼핑|꽃|세탁/]],
+  kind(name,items){const ok=c=>c&&catMap[c]&&!catOffs.has(c)?c:"",put=ok((S.settings.learn||{})[nk(name)]);if(put)return [put,true];const own=ownMatch(name);if(own)return [own,true];const b=ok(KO.brand(name));if(b)return [b,true];
+    const w=s=>{const h=KO.WORDS.find(([c,re])=>re.test(s)&&ok(c));return h?h[0]:""},a=w(name);if(a)return [a,true];const i=items&&items.length?w(items.join(" ")):"";return i?[i,false]:["other",false]},
+  read(rows,shot){
+    const T=KO.turn(rows,shot),d=SLIP.read(T,shot,true),pay=KO.pay(rows,d.total);d.ko=true;d.cur=d.total%1?"USD":"KRW";
+    if(d.list){const app=rows.slice(0,6).map(r=>r.s).join(" "),way=/카카오페이|네이버페이|토스|페이코|kakao ?pay|npay|toss/i.test(app)?"epay":/카드/.test(app)?"credit":"";d.list.items.forEach(i=>{i.cur="KRW";i.shop=KO.name(i.shop);i.pay=i.why==="inc"?"":way||pay||"";if(i.why!=="inc"){const k=KO.kind(i.shop);i.cat=k[0];i.sure=k[1]}});return d}
+    if(d.page){d.merchant=d.raw=KO.name(d.merchant)}else if(!d.old){const [n,plain]=KO.shop(rows);d.merchant=d.raw=n;d.vague=!plain}
+    const l=KO.items(rows),g=rows.flatMap((r,i)=>r.p.map((q,j)=>KO.word(q.s)==="商品名"&&(r.p[j+1]||{}).s)).find(Boolean);d.item=l.length?l.join(", ").slice(0,60):d.page&&g?KO.name(g):"";
+    d.pay=pay;if(!d.old){const k=KO.kind(d.merchant,l);d.cat=k[0]}return d}
 };
 /* a screenshot is flat and noise-free, unlike a photo of paper */
 function isShot(img){
@@ -2831,13 +3025,13 @@ function isShot(img){
   /* sent through a chat app it is compressed: the letters get noisy edges, but the page still has its two or three plain colours */
   return same/n>.93||same/n>.85&&[...C.values()].sort((a,b)=>b-a).slice(0,3).reduce((a,b)=>a+b,0)/n>.78;
 }
-const READER={engine:"https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/",base:"ocr/",det:"find-1.onnx",rec:"read-1.onnx",dict:"letters-1.json"};
+const READER={engine:"https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/",base:"ocr/",det:"find-1.onnx",rec:"read-1.onnx",dict:"letters-1.json",recKo:"read-ko-1.onnx",dictKo:"letters-ko-1.json"};
 /* tell(what,share) while it works, found(d) every time more of the slip is known */
 async function readPicture(img,stopped,tell,found){
   const shot=isShot(img);let last="";
   const show=rows=>{const d=SLIP.read(rows,shot);if(!stopped()){const k=JSON.stringify([d.sure&&d.total,d.date,d.dated,d.merchant,d.pay,d.cat,d.cur]);if(k!==last){last=k;found(d)}}return d};
   const go=async o=>{await OCR.load(o,p=>tell("scan.loading",p));if(stopped())return null;tell("scan.reading2",0);
-    const r=await OCR.page(img,{stopped,label:SLIP.label,known:s=>(b=>b&&b.exact)(SHOP.find(s)),date:SLIP.dateLike,partial:show,flat:shot,step:shot?null:(rows,head,around)=>SLIP.enough(show(rows),around),need:shot?null:rows=>SLIP.lacks(SLIP.read(rows,false))});return r&&SLIP.read(r.rows,shot)};
+    const r=await OCR.page(img,{stopped,label:SLIP.label,known:s=>(b=>b&&b.exact)(SHOP.find(s)),date:SLIP.dateLike,partial:show,flat:shot,korean:()=>OCR.loadKo(o,p=>tell("scan.loadko",p)).then(()=>tell("scan.reading2",0)),step:shot?null:(rows,head,around)=>SLIP.enough(show(rows),around),need:shot?null:rows=>SLIP.lacks(SLIP.read(rows,false))});const d=r&&SLIP.read(r.rows,shot);if(d&&r.lostKo)d.sure=false;return d};
   try{return await go(lowMem()?{...READER,workers:2}:READER)}
   /* a reader gave up, most likely for lack of memory: once more with a single one */
   catch(e){if(stopped()||!OCR.up())throw e;OCR.rest();return go({...READER,workers:1})}
@@ -2861,11 +3055,205 @@ async function handleFiles(files){
   for(let i=0;i<F.length&&!off();i++){const url=URL.createObjectURL(F[i]),img=new Image();at.textContent=t("shots.at",String(i+1),String(F.length));let d=null;
     try{img.src=url;await img.decode();d=await readPicture(img,off,(k,p)=>{at.textContent=k==="scan.loading"&&p<1?t("scan.loading")+" "+Math.round(p*100)+"%":t("shots.at",String(i+1),String(F.length))},()=>{})}catch(e){console.warn(e)}
     URL.revokeObjectURL(url);img.src="";
-    if(d&&d.list)lists.push(d.list);else if(d&&d.total)lists.push({items:[{date:d.dated?d.date:null,guess:null,tm:"",amt:d.total,cur:d.cur,type:"exp",why:"",shop:d.merchant||catName(d.cat),pay:d.pay,cat:d.cat,low:!d.sure,alts:d.ask}]});else lost++}
+    if(d&&d.list)lists.push(d.list);else if(d&&d.total)lists.push({items:[{date:d.dated?d.date:null,guess:null,tm:"",amt:d.total,cur:d.cur,type:"exp",why:"",shop:d.merchant||catName(d.cat),item:d.item||"",pay:d.pay,cat:d.cat,low:!d.sure,alts:d.ask}]});else lost++}
   if(!off())openShots(lists,lost);
 }
 function jumpTo(e){if(inPeriod(e,period(S.pOffset)))return;for(let o=-36;o<=0;o++)if(inPeriod(e,period(o))){S.pOffset=o;break}}
 
+/* ================= say it: one sentence becomes an entry =================
+   The phone turns speech into text; everything below understands that text: Chinese, Japanese, English, Vietnamese and Korean, also mixed.
+   The same works for typing, and for the microphone key of the phone's keyboard. */
+const VOICE={
+  LANGS:[["zh","中文","zh-CN","昨天在全家买咖啡 680 日元"],["ja","日本語","ja-JP","昨日ファミマでコーヒー 680円"],["en","English","en-US","Coffee at FamilyMart yesterday, 680 yen"],["vi","Việt","vi-VN","Hôm qua mua cà phê ở FamilyMart 680 yên"],["ko","한국어","ko-KR","어제 편의점에서 커피 680엔"]],
+  fold:s=>[...s].map(c=>{const b=c==="đ"?"d":c==="Đ"?"D":/[\u00C0-\u024F\u1E00-\u1EFF]/.test(c)?c.normalize("NFD")[0]:c;return b.toLowerCase().length===c.length?b.toLowerCase():b}).join(""),
+  /* ---- numbers as they are spoken ---- */
+  D:{零:0,〇:0,一:1,二:2,两:2,兩:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9},U:{十:10,百:100,千:1000,万:1e4,萬:1e4,亿:1e8,億:1e8},
+  /* 两千八 2,800 · 一万二 12,000 · 一百零五 105 · 1万2千 · 六八零 680 */
+  cn(s){let total=0,part=0,num=null,last=0,zero=false,one=false,any=false;for(const k of s.replace(/,/g,"").match(/\d+(?:\.\d+)?|./g)||[]){
+      if(/\d/.test(k)){num=parseFloat(k);one=k.length===1;any=true}else if(k in VOICE.D){const d=VOICE.D[k];if(num==null&&!d){zero=true;continue}num=num==null?d:num*10+d;one=num<10;any=true}
+      else if(k in VOICE.U){const u=VOICE.U[k];any=true;if(u>=1e4){part=(part+(num==null?part||total?0:1:num))*u;total+=part;part=0}else part+=(num==null?1:num)*u;num=null;last=u;zero=false}else return null}
+    if(!any)return null;if(num!=null)part+=last>=100&&one&&!zero?num*last/10:num;return Math.round((total+part)*100)/100},
+  KO:{일:"一",이:"二",삼:"三",사:"四",오:"五",육:"六",륙:"六",칠:"七",팔:"八",구:"九",십:"十",백:"百",천:"千",만:"万",억:"亿",영:"零",공:"零"},
+  VI:{khong:0,mot:1,hai:2,ba:3,bon:4,tu:4,nam:5,lam:5,nham:5,sau:6,bay:7,tam:8,chin:9},VU:{muoi:10,tram:100,nghin:1e3,ngan:1e3,ngin:1e3,trieu:1e6,cu:1e6},
+  vi(ws){let total=0,part=0,num=null,last=0,dig=false;for(const w of ws){if(w==="linh"||w==="le"){last=0;continue}if(w==="ruoi"){total+=part+(num||0);part=0;num=null;return total+last/2}
+      if(/^\d/.test(w)){num=parseFloat(w.replace(/,/g,""));dig=num<10;continue}if(w in VOICE.VI){num=VOICE.VI[w];dig=true;continue}const u=VOICE.VU[w];if(u>=1e3){total+=(part+(num==null?part?0:1:num))*u;part=0}else part+=(num==null?1:num)*u;num=null;last=u}
+    return total+part+(num==null?0:last>=1e3&&dig&&!part?num*last/10:num)},
+  EN:{zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fourty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90},
+  en(ws){let total=0,part=0;for(const w of ws){if(w==="and"||w==="a"||w==="-")continue;if(/^\d/.test(w))part+=parseFloat(w.replace(/,/g,""));else if(w in VOICE.EN){const v=VOICE.EN[w];part=part>=10&&part<100&&v>=10&&part%100===part?part*100+v:part+v}else if(w==="hundred")part=(part||1)*100;else{total+=(part||1)*(w==="million"?1e6:1e3);part=0}}return total+part},
+  /* ---- what is heard wrongly when somebody speaks with an accent: 四/是, 百/白, 千/钱, 块/快, 日元/一元 ---- */
+  heard(s){if(/[\u3041-\u30FA\uAC00-\uD7A3]/.test(s)||!/[\u3400-\u9FFF]/.test(s))return s;const N="一二两三四五六七八九十百千万零\\d",r=(re,b)=>{s=s.replace(re,b)};
+    r(/[兩]/g,"两");r(/塊/g,"块");r(/[錢]/g,"钱");r(/點/g,"点");r(/號/g,"号");r(/[買]/g,"买");r(/元圓|圓/g,"元");
+    r(/(?<=^|[^\u3400-\u9FFF]|[了共花是付用])[事市室试]([十百千万])(?=[一二三四五六七八九\d块元日])/g,"四$1");r(/(?<=[花付用共了])是(?=[十百千万][一二三四五六七八九\d块元日])/g,"四");
+    r(new RegExp("(?<=["+N+"])(?:白|摆|拜|佰)(?=["+N+"块元日韩美]|$)","g"),"百");r(new RegExp("(?<=[一二两三四五六七八九\\d])(?:钱|前|迁|仟|签|浅)(?=[一二两三四五六七八九\\d零块元日韩美])(?!日)","g"),"千");r(new RegExp("(?<=[一二两三四五六七八九十\\d])(?:完|晚|玩|碗|湾|弯)(?=[一二两三四五六七八九\\d零块元日韩美])(?!日式)","g"),"万");
+    r(/(?<=[十百千万零])(?:是|事|市|式|寺)(?=块|元|日元|日币|$)/g,"四");r(/(?<=[十百千万零])(?:气|起|期|吃)(?=块|元|日元|日币)/g,"七");r(/(?<=[十百千万零])(?:就|酒|久)(?=块|元|日元|日币)/g,"九");r(/(?<=[十百千万零])(?:巴|吧|把|爸)(?=块|元|日元|日币|百|十)/g,"八");r(/(?<=[十百千万零])(?:无|五元|午)(?=块|元|日元|日币)/g,"五");r(/(?<=[十百千万零])(?:留|流|刘|路)(?=块|元|日元|日币|百|十)/g,"六");r(/(?<=[十百千万零])(?:山|散|伞)(?=块|元|日元|日币|百|十)/g,"三");
+    r(new RegExp("(?<=["+N+"])\\s*(?:快钱|筷钱|快|筷|会钱)(?=$|[\\s，。,]|钱|[半一二三四五六七八九\\d]|买|吃|的)","g"),"块");r(new RegExp("(?<=["+N+"])\\s*(?:日园|日源|日员|日圆|日语|入元|热元|日原|一元|一圆|日元儿|日文|人元)(?![\\u4E00]?店)","g"),"日元");r(new RegExp("(?<=["+N+"])\\s*(?:日逼|日比|日笔|日必|一币)","g"),"日币");r(new RegExp("(?<=["+N+"])\\s*(?:韩园|汉元|寒元|韩源|韩语|还元)","g"),"韩元");
+    r(/(?:配配|佩佩|沛沛|陪陪|派派|呸呸|配佩|佩配|PP|拍拍)(?=$|[\s，。,]|付|支付|买|扫|刷|花)/gi,"PayPay");r(/(?:水卡|随卡|睡卡|西卡)(?=$|[\s，。,]|付|支付|坐|充|刷)/g,"Suica");return s},
+  /* ---- money ---- */
+  CUR:[["TWD",/新?台[币幣]|台湾ドル|\bntd?\b/],["HKD",/港[币幣元]|香港ドル|\bhkd\b/],["AUD",/澳[币元]|豪ドル|\baud\b/],["SGD",/新加坡元|新币|シンガポールドル|\bsgd\b/],["IDR",/印尼盾|ルピア|rupiah/],["VND",/越南盾|越盾|베트남\s?동|ベトナムドン|盾|ドン(?![ァ-ヶ])|\bdong\b|\bvnd\b|₫|동(?=$|\s|[을으에])/],["KRW",/[韩韓]国?[元币圆幣圓]|韓国ウォン|ウォン|\bwon\b|\bkrw\b|₩|원(?![가-힣]*(?:피스|두))/],["CNY",/人民[币幣元]|\brmb\b|\bcny\b|\byuan\b|위안|nhan dan te|\bte\b/],
+    ["JPY",/日[元币圆幣圓円]|円|えん(?![ァ-ヶぁ-ん])|\byen\b|엔|\bjpy\b/],["USD",/美[元金刀]|刀(?![具削])|ドル|\bdollars?\b|\bbucks?\b|\busd\b|달러|\bdo la\b|\bdo\b(?=$|\s)/],["EUR",/欧元|ユーロ|\beuros?\b|유로|€/],["GBP",/英镑|ポンド|\bpounds?\b|파운드|£/],["THB",/泰[铢株]|バーツ|\bbaht\b|[밧바]트?/],["MYR",/马币|令吉|リンギット|\bringgit\b/],["PHP",/比索|ペソ|\bpesos?\b/],["INR",/卢比|ルピー|\brupees?\b/]],
+  COUNT:/^\s*(?:个|個|杯|瓶|份|张|張|枚|本(?!地)|次|人|位|名|件|斤|公斤|盒|包(?!子)|袋|点|時|时|号|月|日(?![元币])|天|年|分|小时|時間|楼|階|层|岁|歳|回|つ|%|度|公里|串|碗|块肉|条|双|支|台|只|kg\b|ml\b|km\b|cups?\b|people|persons?|pieces?|pcs|tickets?|days?\b|weeks?|months?\b|am\b|pm\b|o'?clock|x\b|cai\b|ly\b|coc\b|nguoi|ve\b|phan\b|ngay|gio\b|thang\b|lon\b|chai\b|개|잔|명|병|장|인분|번|일(?!본)|월|시|분|년|층|그릇)/,
+  /* ---- how it was paid ---- */
+  PAY:[["paypay",/pay\s?pay|ペイペイ|페이페이/],["wechat",/微信(?:支付)?|we\s?chat(?: pay)?|위챗(?:페이)?/],["alipay",/支付宝|ali\s?pay|アリペイ|알리페이/],["momo",/\bmomo\b/],
+    ["epay",/楽天ペイ|乐天\s?(?:pay|支付)|d払い|d支付|メルペイ|au\s?pay|line\s?pay|apple\s?pay|アップルペイ|苹果支付|google\s?pay|카카오페이|네이버페이|토스(?:페이)?|삼성페이|애플페이|zalo\s?pay|quic\s?pay|クイックペイ|電子マネー|电子(?:支付|钱包)|\bwaon\b|ワオン|nanaco|ナナコ|\bedy\b|vi dien tu/],
+    ["ic",/suica|pasmo|icoca|スイカ(?=で|払|$|\s)|パスモ|イコカ|西瓜卡|交通卡|交通系(?:ic)?|수이카|스이카|파스모|ic card/],["credit",/信用卡|刷卡|刷的卡|visa\s?卡?|クレジット(?:カード)?|クレカ|(?<![ァ-ヶー])カード(?![ァ-ヶ])|credit(?: card)?|master\s?card|(?<=by |with |on |my |using )(?:my )?card|신용카드|체크카드|카드(?=로|$|\s|결)|the tin dung|(?<=bang |quet )the\b/],
+    ["cash",/现金|現金|キャッシュ|\bcash\b|tien mat|현금/],["bank",/银行转账|转账(?:付)?|振り?込み?|銀行口座|bank transfer|chuyen khoan|계좌\s?이체|借记卡|银行卡/]],
+  /* ---- shops by the names people say ---- */
+  SHOPS:`mart:全家,罗森,羅森,七十一,七一一,7-11,7-eleven,7 eleven,711,seven eleven,セブン,ファミマ,ローソン,family mart,familymart,lawson,ministop,迷你岛,便利店,便利商店,コンビニ,convenience store,combini,cua hang tien loi,편의점,이마트24,이마트,홈플러스,롯데마트,하나로마트,코스트코,세븐일레븐,씨유,지에스,永旺,イオン,aeon,西友,业务超市,業務スーパー,gyomu,成城石井,ok超市,オーケー,life超市,ライフ,超市,supermarket,スーパー,sieu thi,마트,costco,开市客,好市多,コストコ,菜市场,菜场,盒马,物产店,중국마트
+food:星巴克,starbucks,スタバ,스타벅스,瑞幸,麦当劳,mcdonald's,mcdonalds,mcdonald,マック,マクド,맥도날드,肯德基,kfc,ケンタ,摩斯汉堡,摩斯,モス,汉堡王,burger king,松屋,matsuya,吉野家,yoshinoya,食其家,すき家,sukiya,萨莉亚,萨利亚,サイゼリヤ,サイゼ,saizeriya,一兰,一蘭,ichiran,一风堂,寿司郎,スシロー,sushiro,滨寿司,はま寿司,藏寿司,くら寿司,丸龟制面,丸亀製麺,marugame,日高屋,ガスト,gusto,ココイチ,coco壱,大户屋,大戸屋,罗多伦,ドトール,doutor,タリーズ,tully's,コメダ,贡茶,ゴンチャ,gong cha,美仕唐纳滋,ミスド,uber eats,ubereats,ウーバー,优食,出前館,美团,饿了么,海底捞,蜜雪冰城,커피빈,이디야,김밥천국
+social:鸟贵族,鳥貴族,とりき,居酒屋,izakaya
+daily:大创,大創,ダイソー,daiso,다이소,百元店,100円ショップ,百均,堂吉诃德,唐吉诃德,唐吉坷德,堂吉坷德,ドンキ,don quijote,donki,돈키호테,松本清,マツキヨ,matsukiyo,药妆店,藥妝店,ドラッグストア,drugstore,drug store,宜得利,尼达利,ニトリ,nitori,宜家,ikea,无印良品,無印良品,無印,muji,友都八喜,ヨドバシ,yodobashi,必酷,ビックカメラ,bic camera,亚马逊,アマゾン,amazon,아마존,乐天市场,楽天市場,淘宝,天猫,京东,拼多多,メルカリ,mercari,煤炉,쿠팡,shopee,lazada
+cloth:优衣库,ユニクロ,uniqlo,유니클로,gu,zara,h&m,올리브영,しまむら
+fun:netflix,奈飞,网飞,ネトフリ,spotify,迪士尼,ディズニー,disneyland,disney,环球影城,usj,卡拉ok,カラオケ,karaoke,노래방
+trans:滴滴,uber,タクシー,taxi,出租车,计程车,택시,luup`.split("\n").flatMap(l=>{const i=l.indexOf(":");return l.slice(i+1).split(",").map(w=>[w,l.slice(0,i)])}).sort((a,b)=>b[0].length-a[0].length),
+  /* ---- what it was for, in everyday words ---- */
+  FOR:[["util",/电费|水费|煤气费?|燃气费?|水电|電気代|ガス代|水道代|光熱費|electric(?:ity)?(?: bill)?|gas bill|water bill|utilit|tien dien(?! thoai)|tien nuoc|tien gas|전기세|전기요금|가스비|수도세|관리비/],["rent",/房租|家賃|\brent\b|tien nha|thue nha|tien phong|월세|집세|방세/],["phone",/话费|手机费|流量|网费|携帯代|スマホ代|ケータイ代|通信費|ネット代|phone bill|internet bill|mobile bill|tien dien thoai|cuoc dien thoai|tien mang|휴대폰\s?요금|핸드폰\s?요금|통신비|인터넷\s?요금/],
+    ["tax",/住民税|年金|保险费?|健康保険|保険料?|税金|交税|\btax(?:es)?\b|insurance|pension|bao hiem|\bthue\b(?! nha)|세금|보험료?|연금/],["family",/寄回家|寄给家里|给家里|给爸妈|给父母|仕送り|send home|sent home|to my parents|gui ve nha|gui ve|cho bo me|부모님|집에\s?보/],["home",/机票|飞机票|回国|航空券|飛行機|flight|plane ticket|airfare|ve may bay|비행기|항공권/],
+    ["trans",/西瓜卡|交通卡|suica|pasmo|icoca|チャージ|电车|地铁|坐车|打车|打的|公交|巴士|新干线|车费|车票|加油|停车|高速费|油费|電車|地下鉄|バス(?![ァ-ヶ])|新幹線|ガソリン|駐車|交通費|定期|\btrain\b|subway|metro\b|\bbus\b|\bcab\b|\bgas\b|petrol|parking|\btoll\b|\bfare\b|tau dien|\btau\b|xe buyt|xe om|\bgrab\b|do xang|gui xe|xe may|지하철|전철|버스|기차|주유|주차|교통비|톨비/],
+    ["med",/看病|医院|牙医|买药|吃药|感冒药|药费|挂号|体检|病院|歯医者|薬|風邪|医者|doctor|dentist|hospital|clinic|medicine|pharmacy|kham benh|benh vien|nha khoa|\bthuoc\b(?! la)|nha thuoc|병원|치과|약값|약국|감기약/],["cloth",/衣服|裤子|裙子|鞋子?|外套|理发|剪头|美发|美甲|化妆品|护肤|口红|面膜|(?<![ァ-ヶぁ-ん])服(?!务)|ズボン|スカート|靴|美容院|美容室|散髪|髪|化粧|コスメ|clothes|shirt|pants|shoes|jacket|dress|haircut|hair cut|makeup|cosmetic|quan ao|\bao\b|\bgiay\b|\bvay\b|cat toc|my pham|옷|바지|신발|구두|미용실|머리|화장품/],
+    ["social",/聚餐|聚会|喝酒|请客|请朋友|约会|份子钱|飲み会|飲み|宴会|合コン|デート|party|drinks with|\bbeers?\b|\bbar\b|\bpub\b|\bdate\b|nhau|uong bia|\btiec\b|회식|술|데이트|모임/],["fun",/电影|游戏|唱歌|演唱会|门票|会员|订阅|泡汤|温泉|映画|ゲーム|ライブ|チケット|遊園地|サブスク|movie|cinema|\bgames?\b|concert|subscription|museum|phim|tro choi|\bgame\b|karaoke|영화|게임|콘서트|구독|입장료/],["study",/书|课本|学费|考试|报名费|培训|日语课|文具|本代|参考書|学費|受験|授業料|(?<![ァ-ヶ])本(?=を|\s|代|$)|\bbooks?\b|tuition|\bexam\b|\bcourse\b|\bclass\b|textbook|\bsach\b|hoc phi|khoa hoc|le phi thi|책|학원|학비|시험/],
+    ["food",/早饭|早餐|午饭|午餐|中饭|晚饭|晚餐|夜宵|宵夜|吃饭|便当|盒饭|外卖|拉面|乌冬|寿司|烧肉|烤肉|火锅|盖饭|咖喱|饺子|包子|面条|米线|麻辣烫|汉堡|披萨|炸鸡|甜品|蛋糕|冰淇淋|面包|奶茶|咖啡|拿铁|饮料|果汁|朝ご?[はご]?[んは飯]|朝食|昼ご?はん|昼飯|昼食|お昼|ランチ|晩ご?はん|晩飯|夕飯|夕食|ディナー|弁当|ごはん|ご飯|ラーメン|うどん|そば|寿司|焼肉|カレー|定食|ハンバーガー|ケーキ|アイス|パン(?![ァ-ヶ])|コーヒー|珈琲|ラテ|カフェ|お茶|ジュース|タピオカ|おやつ|breakfast|lunch|dinner|supper|brunch|\bmeal\b|snacks?|coffee|latte|\btea\b|bubble tea|boba|\bjuice\b|\bcake\b|ice cream|bread|ramen|sushi|noodles?|pizza|burger|curry|restaurant|cafe|an sang|an trua|an toi|an vat|\bcom\b|\bpho\b|\bbun\b|banh mi|\bbanh\b|\bmi\b|ca phe|\bcafe\b|tra sua|nuoc ngot|\blau\b|아침|점심|저녁|야식|밥|김밥|라면|국밥|치킨|피자|햄버거|빵|케이크|간식|커피|라떼|음료|카페|식당|도시락|배달/],
+    ["mart",/买菜|菜钱|蔬菜|水果|牛奶|鸡蛋|猪肉|牛肉|鸡肉|大米|食材|零食|买肉|食料品|野菜|果物|牛乳|たまご|卵|お肉|お米|買い出し|groceries|grocery|vegetables|fruits?|\bmilk\b|\beggs?\b|\bmeat\b|\brice\b|di cho|\brau\b|trai cay|hoa qua|\bsua\b|\btrung\b|\bthit\b|\bgao\b|장보기|장\s?봤|야채|채소|과일|우유|계란|고기|쌀/],
+    ["daily",/日用品|纸巾|卫生纸|洗衣液|洗发水|沐浴露|牙膏|牙刷|垃圾袋|电池|家具|家电|快递|雨伞|日用|ティッシュ|トイレットペーパー|洗剤|シャンプー|歯磨き|電池|雑貨|家具|家電|傘|送料|toilet paper|tissues?|detergent|shampoo|toothpaste|battery|furniture|umbrella|shipping|giay ve sinh|bot giat|dau goi|do dung|do gia dung|휴지|세제|샴푸|치약|우산|생필품|택배/]],
+  INC:[["salary",/工资|薪水|发薪|給料|給与|salary|paycheck|\bwage|\bluong\b|월급|급여/],["bonus",/奖金|年终奖|ボーナス|賞与|\bbonus\b|tien thuong|보너스|상여금/],["refund",/退款|退了|报销|返金|経費精算|refund|reimburse|hoan tien|환불|환급/],["side",/副业|兼职|打工钱|バイト代|副業|side job|part.?time pay|lam them/],["oinc",/收到(?!货)|收入|进账|入账|红包收|赚了|卖了|もらった|もらいました|売れた|収入|入金|received|got paid|earned|\bsold\b|nhan duoc|ban duoc|thu nhap|받았|벌었|입금/]],
+  /* ---- days ---- */
+  day(f){const now=new Date(),mk=n=>{const x=new Date(now.getFullYear(),now.getMonth(),now.getDate()-n,12);return ymd(x)},cut=(m,d)=>({date:d,i:m.index,l:m[0].length}),real=(y,mo,d)=>{const x=new Date(y,mo-1,d,12);return x.getMonth()===mo-1&&x.getDate()===d?x:null};let m;
+    const near=(mo,d)=>{for(const y of [now.getFullYear(),now.getFullYear()-1]){const x=real(y,mo,d);if(x&&x-now<864e5)return ymd(x)}return null},inMonth=d=>{const a=real(now.getFullYear(),now.getMonth()+1,d);if(a&&a-now<864e5)return ymd(a);const p=new Date(now.getFullYear(),now.getMonth()-1,1),b=real(p.getFullYear(),p.getMonth()+1,d);return b?ymd(b):null};
+    if(m=f.match(/大前天|3\s?天前|3\s?日前|사흘\s?전/))return cut(m,mk(3));if(m=f.match(/the day before yesterday|day before yesterday|前天|一昨日|おととい|hom kia|그저께|그제|엊그제/))return cut(m,mk(2));
+    if(m=f.match(/昨天(?:早上|上午|中午|下午|晚上)?|昨晚|昨日|きのう|昨夜|ゆうべ|yesterday|last night|hom qua|toi qua|dem qua|어제|어젯밤|간밤/))return cut(m,mk(1));
+    if(m=f.match(/(\d{1,2})\s*(?:天(?:之)?前|日前|days? ago|ngay truoc|일\s?전)/))return cut(m,mk(+m[1]));if(m=f.match(/(?:a|(\d))\s*(?:个?(?:星期|礼拜|周)前|週間前|weeks? ago|tuan truoc|주\s?전)/))return cut(m,mk(7*(+m[1]||1)));
+    /* 上周五, last Friday, 金曜日 */
+    const W=[[/(上上?个?)?(?:星期|礼拜|周)([一二三四五六日天1-6])(?!年|末|\d)/,m=>"日一二三四五六".indexOf(m[2]==="天"?"日":/\d/.test(m[2])?"日一二三四五六"[+m[2]]:m[2]),m=>!!m[1]],[/(先週の?)?([月火水木金土日])曜日?/,m=>"日月火水木金土".indexOf(m[2]),m=>!!m[1]],[/(last |on |this )?\b(sun|mon|tues|wednes|thurs|fri|satur)day\b/,m=>["sun","mon","tues","wednes","thurs","fri","satur"].indexOf(m[2]),()=>false],[/\b(?:thu (hai|ba|tu|nam|sau|bay|[2-7])|(chu nhat))( tuan truoc| vua roi)?/,m=>m[2]?0:/\d/.test(m[1])?+m[1]-1:["hai","ba","tu","nam","sau","bay"].indexOf(m[1])+1,m=>/tuan/.test(m[3]||"")],[/(지난\s?주\s?)?([월화수목금토일])요일/,m=>"일월화수목금토".indexOf(m[2]),m=>!!m[1]]];
+    for(const [re,w,prev] of W)if(m=f.match(re)){const d=w(m);if(d<0)continue;const today=now.getDay();let back=(today-d+7)%7;if(prev(m)){const mon=(today+6)%7;back=mon+7-(d+6)%7}else if(/last/.test(m[1]||"")&&!back)back=7;return cut(m,mk(back))}
+    if(m=f.match(/(?:(20\d\d)[年\/\-.]\s?)?(\d{1,2})\s?[月월\/]\s?(\d{1,2})\s?[日号일]?(?!\d|\s?(?:円|元|块|원|yen))/)){const d=m[1]?(x=>x&&ymd(x))(real(+m[1],+m[2],+m[3])):near(+m[2],+m[3]);if(d)return cut(m,d)}
+    const MO="jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec";if(m=f.match(new RegExp("(?:on )?\\b("+MO+")[a-z]* (\\d{1,2})(?:st|nd|rd|th)?\\b(?!,?\\d)"))){const d=near(MO.split("|").indexOf(m[1])+1,+m[2]);if(d)return cut(m,d)}if(m=f.match(new RegExp("(?:on )?(?:the )?\\b(\\d{1,2})(?:st|nd|rd|th)?(?: of)? ("+MO+")[a-z]*\\b"))){const d=near(MO.split("|").indexOf(m[2])+1,+m[1]);if(d)return cut(m,d)}
+    if(m=f.match(/(?:ngay|mung|mong) (\d{1,2})(?: thang (\d{1,2})|\/(\d{1,2}))/)){const d=near(+(m[2]||m[3]),+m[1]);if(d)return cut(m,d)}if(m=f.match(/\bngay (\d{1,2})\b(?! nghin|000)/)){const d=inMonth(+m[1]);if(d)return cut(m,d)}
+    if(m=f.match(/上个?月(\d{1,2})[号日]|先月の?(\d{1,2})日|지난\s?달\s?(\d{1,2})일/)){const p=new Date(now.getFullYear(),now.getMonth()-1,1),x=real(p.getFullYear(),p.getMonth()+1,+(m[1]||m[2]||m[3]));if(x)return cut(m,ymd(x))}
+    if(m=f.match(/(?<![\d月])(\d{1,2})\s?(?:号|日(?![元币本常间用])|일(?![\uAC00-\uD7A3]))/)){const d=inMonth(+m[1]);if(d)return cut(m,d)}
+    if(m=f.match(/今天(?:早上|上午|中午|下午|晚上)?|今早|今晚|刚才|刚刚|今日|きょう|今朝|さっき|\btoday\b|this (?:morning|afternoon|evening)|tonight|just now|hom nay|sang nay|trua nay|chieu nay|toi nay|vua nay|오늘|방금|아까/))return cut(m,mk(0));return null},
+  /* ---- spoken numbers become figures ---- */
+  figures(s,lg){const V=VOICE;s=V.heard(s.normalize("NFKC").replace(/\s+/g," ").replace(/[。！？!?]/g,"，").trim());
+    /* 7-11 and the like are names, not figures */
+    const kept=[],hide=re=>{s=s.replace(re,m=>{kept.push(m);return String.fromCharCode(0xE000+kept.length-1)})};hide(/(?<![\d])7\s?[-–]?\s?(?:11|eleven|イレブン)(?!\s?(?:円|元|块|日元|yen|원|,|\d))|七十一便利店|七一一|GS\s?25(?!\d)|24\s?(?:小时|時間)|(?:百|100)\s?[元円](?:店|ショップ)|一[兰蘭风起些下样直般]|一共|一点(?!\d)|三明治|六本木|三越|四川|九州|千叶|千葉|千层|百货|百貨|百均|百事|万宁|八王子|五反田|三宫|二维码|一番|十分(?!\d)|七夕|五花肉|二手|三文鱼|四季|一人份?|萬|万事/gi);
+    s=s.replace(/(?<![一-龥])萬/g,"万").replace(/([一二两三四五六七八九十百千零\d])\s?(块|元)(钱)?\s?([一二两三四五六七八九])(?!十|百|千|万|个|杯|天|号|月|次|瓶|人|张|份|件|斤|盒|碗|块)/g,(m,a,u,q,d)=>a+u+V.D[d]);
+    /* Chinese and Japanese */
+    s=s.replace(/(\d[\d,]*(?:\.\d+)?)?[零〇一二两三四五六七八九十百千万亿億\d]*[零〇一二两三四五六七八九十百千万亿億][零〇一二两三四五六七八九十百千万亿億\d,.]*/g,(m,a,i,all)=>{const tail=(m.match(/[,.]+$/)||[""])[0],k=m.slice(0,m.length-tail.length),next=all.slice(i+m.length);if(k.length<2&&!/^\s?(?:块|元|円|日[元币]|韩|美|刀|毛|角|月|号|天|日|个?星期|周|週|杯|个|人|千|百|万|盾|欧|台币|港)/.test(next))return m;if(/[上星周拜]$/.test(all.slice(0,i))&&k.length<2)return m;const v=V.cn(k);return v==null?m:v+tail});
+    /* Korean, only in front of a currency */
+    s=s.replace(/(?<![\uAC00-\uD7A3])((?:[\d,.]+|[일이삼사오육륙칠팔구십백천만억]+)(?:\s?(?:[\d,.]+|[일이삼사오육륙칠팔구십백천만억]+))*)\s*(?=원|엔|달러|위안|유로|바트)/g,(m,a)=>{if(!/[\uAC00-\uD7A3]/.test(a))return m;const v=V.cn(a.replace(/\s/g,"").replace(/[\uAC00-\uD7A3]/g,c=>V.KO[c]||""));return v==null?m:v+" "});
+    /* Vietnamese: năm mươi nghìn, 1 triệu 2, hai trăm rưỡi; 50k */
+    const vw=Object.keys(V.VI).join("|"),vu="muoi|tram|nghin|ngan|ngin|trieu|cu|ruoi|linh|le";let f=V.fold(s),out="",at=0;const viSay=lg==="vi"||/[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i.test(s);
+    if(viSay){const re=new RegExp("(?<![a-z\\d])(?:\\d[\\d.,]*|"+vw+"|muoi|tram)(?: (?:\\d[\\d.,]*|"+vw+"|"+vu+"))*(?![a-z\\d])|(?<![a-z\\d])\\d[\\d.,]* ?(?:k|tr)(?![a-z])","g");let m;while(m=re.exec(f)){const k=m[0];if(!/muoi|tram|nghin|ngan|ngin|trieu|\bcu\b|k$|tr$/.test(k))continue;if(/^(?:nam|ba|tu|sau|bay) (?:cu|le)$/.test(k))continue;
+        let v,ws=k.replace(/(\d)\.(?=\d{3}(?!\d))/g,"$1").replace(/(\d),(\d)/g,"$1.$2").replace(/(\d) ?k$/,"$1 nghin").replace(/(\d) ?tr$/,"$1 trieu").split(" ");v=V.vi(ws);if(!(v>0))continue;const big=/nghin|ngan|ngin|trieu|\bcu\b/.test(ws.join(" ")),next=f.slice(m.index+k.length);out+=s.slice(at,m.index)+v+(big&&!V.CUR.some(([c,r])=>new RegExp("^\\s*(?:"+r.source+")").test(next))?"₫":"");at=m.index+k.length}s=out+s.slice(at);f=V.fold(s)}
+    /* English: twelve hundred, two thousand five hundred */
+    out="";at=0;{const w=Object.keys(V.EN).join("|"),re=new RegExp("(?<![a-z\\d])(?:(?:a|\\d[\\d,.]*|"+w+")[ -])?(?:(?:"+w+"|hundred|thousand|million)(?![a-z])(?:[ -](?:and )?(?=(?:"+w+"|hundred|thousand|million|\\d{1,3})(?![a-z\\d])))?|(?<=[a-z] )\\d{1,3}(?![\\d]))+","g");let m;while(m=re.exec(f)){const k=m[0].trim();if(!/[a-z]{3}/.test(k))continue;const next=f.slice(m.index+m[0].length);if(!/hundred|thousand|million/.test(k)&&!/ |-/.test(k)&&!/^\s*(?:yen|won|dollars?|bucks?|euros?|pounds?|yuan|days?|weeks?)/.test(next))continue;if(/^a /.test(k)&&!/^a (?:hundred|thousand|million)/.test(k))continue;out+=s.slice(at,m.index)+V.en(k.split(/[ -]+/));at=m.index+k.length}s=out+s.slice(at)}
+    s=s.replace(/(\d)\.(?=\d{3}(?!\d))/g,"$1").replace(/(\d),(?=\d{3}(?!\d))/g,"$1").replace(/(\d(?:\.\d+)?)\s?k\b/gi,(m,a)=>String(Math.round(a*1000)));
+    /* 25块8, 两块半, 3块5毛, 8毛; 12 dollars 50 */
+    s=s.replace(/(\d+)\s?(块|元)(?:钱)?\s?(\d)(?:\s?[毛角])?(?![\d天号月个杯])/g,"$1.$3$2").replace(/(\d+)\s?(块|元)半/g,"$1.5$2").replace(/(?<![\d.])(\d)\s?[毛角](?:钱)?/g,"0.$1块").replace(/(\d+) (dollars?|euros?|pounds?) (?:and )?(\d{2})(?: cents?)?(?!\d)/gi,"$1.$3 $2");
+    return {s,show:x=>x.replace(/[\uE000-\uF8FF]/g,c=>kept[c.charCodeAt(0)-0xE000]||"")}},
+  /* every amount in the text: [{i,l,v,cur}] */
+  amounts(f){const V=VOICE,A=[],re=/(?<![\d.])\d+(?:\.\d+)?/g;let m;while(m=re.exec(f)){const v=parseFloat(m[0]),a=f.slice(m.index+m[0].length),b=f.slice(0,m.index);let cur="",i=m.index,l=m[0].length;if(!(v>0))continue;
+      for(const [c,r] of V.CUR){const x=a.match(new RegExp("^\\s*(?:"+r.source+")"));if(x){cur=c;l+=x[0].length;break}}
+      if(!cur){const x=a.match(/^\s*(?:块钱?|元钱?|钱(?![包]))/);if(x){cur="?";l+=x[0].length}}
+      const pre=b.match(/([¥￥$₩€£])\s*$/)||b.match(/(人民币|日币|日元|韩币|韩元|美金|美元|台币|港币|rmb|usd|jpy|krw|vnd)\s*$/);if(pre&&(!cur||cur==="?")){const k=pre[1];cur=({"$":"USD","₩":"KRW","€":"EUR","£":"GBP"})[k]||(/[¥￥]/.test(k)?"?":(V.CUR.find(([c,r])=>r.test(k))||["?"])[0])}if(pre){l+=pre[0].length;i-=pre[0].length}
+      if(!cur&&(V.COUNT.test(a)||/(?:第|no\.?|#|[月\/])\s*$/.test(b)||v<10))continue;A.push({i,l,v,cur})}
+    return A.some(a=>a.cur)?A.filter(a=>a.cur):A},
+  STOP:[/^(?:我们?|俺|嗯+|啊|呃|那个|这个|哦|诶|额|然后|还有|另外|以及|接着|再|又|就|还|先|把|帮我|请|麻烦|记一?下|记账|记一笔|记录|一笔|大概|大约|差不多|左右|一共|总共|共|合计|是|了|的|钱|块|和|跟|用|拿|以|在|去|到|从|花了?费?了?|用了|用掉了?|付了?款?|支付了?|消费了?|买了|买的|买|给了|中午|早上|上午|下午|晚上|价格|金额|吧|呢|哈|个|里|那边|里面|店里|，|,|、|。|\s)+/,
+    /^(?:えっと|えーと|ええと|あの|その|私|僕|俺|は|を|に|が|で|の|と|も|へ|合計|全部で|くらい|ぐらい|約|だいたい|記録して|つけて|お願い|そして|それから|あと|また|、|。|\s)+/,
+    /^(?:i|we|um|uh|well|so|then|and|also|just|bought|buy|paid|pay|spent|spend|had|got|was|is|it|cost|costs|about|around|total|for|on|at|from|with|by|using|in|to|of|a|an|the|some|my|our|,|\.|\s)+(?!\p{L})/u,
+    /^(?:tôi|mình|em|anh|chúng tôi|đã|vừa|rồi|và|còn|nữa|mua|ăn(?= (?!sáng|trưa|tối|vặt))|uống|xem|hết|mất|tốn|trả|tiêu|tiền(?= (?!nhà|điện|nước|gas|phòng|mạng))|với giá|giá|khoảng|ghi|bằng|cho|là|ở|tại|lúc|,|\.|\s)+(?!\p{L})/u,
+    /^(?:저는?|나는?|내가|그리고|또|음+|약|총|합계|한|정도|을|를|이|가|은|는|에|에서|로|으로|도|하고|,|\s)+(?=\s|$|[^\uAC00-\uD7A3])/],
+  TAIL:[/(?:花了?费?了?|用了|用掉了?|付了?款?|支付了?|消费了?|买了|买的|吃了|喝了|买|是|了|的|钱|块|吧|大概|大约|差不多|左右|一共|总共|用|拿|刷|以|在|去|到|给了|给|，|,|、|。|\s)+$/,
+    /(?:を|に|は|が|で|の|と|も|へ)?(?:買った|買いました|買って|買い|購入|食べた|食べました|食べて|飲んだ|飲みました|飲んで|払った|払いました|払い|使った|使いました|使って|かかった|かかりました|行った|乗った|乗って|した|しました|して|だった|でした|です|合計|全部で|約)?(?:を|に|は|が|で|の|と|も|へ|、|。|\s)*$/,
+    /(?<!\p{L})(?:i|we|for|on|at|from|with|by|using|in|to|of|and|was|is|it|cost|costs|about|around|total|paid|pay|spent|bought|my|a|an|the|,|\.|\s)+$/u,
+    /(?<!\p{L})(?:hết|mất|tốn|trả|giá|khoảng|bằng|với|cho|là|và|rồi|ở|tại|,|\.|\s)+$/u,
+    /\s*(?:을|를|이|가|은|는|에|로|으로)?\s*(?:샀어요?|샀다|샀습니다|사고|사서|먹었어요?|먹었다|먹었습니다|먹고|마셨어요?|마시고|썼어요?|썼다|냈어요?|결제했어요?|결제|했어요?|했다|탔어요?|타고|나갔어요?|들었어요?|주고|정도|약|총|에|로|으로)?(?:\s|,)*$/],
+  trim(x){for(let k=0;k<4;k++){const was=x;for(const re of VOICE.STOP){const m=x.toLowerCase().match(re);if(m&&m[0].length<x.length)x=x.slice(m[0].length);else if(m&&m[0].length===x.length)return ""}for(const re of VOICE.TAIL){const m=x.toLowerCase().match(re);if(m&&m[0].length)x=x.slice(0,m.index)}x=x.replace(/^[\s，,、。.·\-]+|[\s，,、。.·\-]+$/g,"");if(x===was)break}return x},
+  /* one payment: its words without the amount */
+  one(text,lg,show){const V=VOICE,ok=c=>c&&catMap[c]&&!catOffs.has(c)?c:"";let s=text,f=V.fold(s);const GAP="\u0001",cutAt=(i,l)=>{s=s.slice(0,i)+GAP+s.slice(i+l);f=V.fold(s)},has=(re)=>f.match(re);
+    const d=V.day(f);if(d)cutAt(d.i,d.l);let pay="";for(const [id,re] of V.PAY){const m=has(new RegExp("(?:用|以|拿|刷|走|通过|by |with |using |on |in |bang )?(?:"+re.source+")(?:支付|付款?的?|买单|结账|扫码?|充值|で(?:払(?:った|いました|い|って)?|支払い?(?:った|いました)?|決済)?|払い?|로|으로)?"));if(m){const back=f.slice(0,m.index+m[0].length);/* 充Suica: that is what was bought */
+        if(id==="ic"&&/充|チャージ|top ?up|충전|nap/.test(f)){break}pay=id;cutAt(m.index,m[0].length);break}}
+    const say=f,inc=(V.INC.find(([c,re])=>re.test(f))||[])[0]||"";
+    /* the shop: one that is known by name, or what stands behind "at" */
+    let shop="",shopCat="",own=Object.keys(S.settings.learn||{});const word=(w)=>{const fw=V.fold(w),latin=/^[a-z0-9&' \-.]+$/.test(fw);let i=-1;for(;;){i=f.indexOf(fw,i+1);if(i<0)return -1;const a=f[i-1]||" ",b=f[i+fw.length]||" ";if(latin?!/[a-z0-9]/.test(a)&&!/[a-z0-9]/.test(b):/^[ァ-ヶー]+$/.test(w)?!/[ァ-ヶー]/.test(a+b):/^[\uAC00-\uD7A3]/.test(w)?!/[\uAC00-\uD7A3]/.test(a):true)return i}};
+    for(let i=0;i<s.length&&!shop;i++)if(s[i]>="\uE000"&&s[i]<="\uF8FF"){const n=V.fold(show(s[i])).replace(/\s|–/g,x=>x==="–"?"-":""),h=V.SHOPS.find(([w])=>w.replace(/\s/g,"")===n)||/^7.?(?:11|イレブン|eleven)|^七十?一/.test(n)&&["","mart"]||/^gs25$/.test(n)&&["","mart"]||/^(?:百|100)[元円]/.test(n)&&["","daily"];if(h){const t=(s.slice(i+1).match(/^(?:便利店|便利商店)/)||[""])[0];shop=s[i]+t;shopCat=h[1];cutAt(i,1+t.length)}}
+    if(!shop)for(const [w,c] of V.SHOPS){const i=word(w);if(i<0)continue;shop=s.slice(i,i+w.length);shopCat=c;const br=s.slice(i+w.length).match(/^[\u3400-\u9FFF]{0,5}店(?!员)/);cutAt(i,w.length+(br?br[0].length:0));if(br)shop+=br[0];break}
+    const generic=/^(?:便利店|便利商店|コンビニ|convenience store|combini|cua hang tien loi|편의점|超市|supermarket|スーパー|sieu thi|마트|菜市场|菜场|百元店|百均|居酒屋|izakaya|药妆店|藥妝店|ドラッグストア|drugstore|drug store|タクシー|taxi|出租车|计程车|택시|カラオケ|karaoke|卡拉ok|노래방)$/.test(V.fold(shop));
+    if(!shop||generic){let m=s.match(/(?:在|去了?|到了?|跑去|从)\s*([^\u0001，。、,]{1,16}?)(?=\s*(?:买|购|吃|喝|花|付|用了|刷|消费|加油|充|剪|看|点了|订|玩|住|结账|里|那边|\u0001|，|,|$))/)||s.match(/(?:^|[\u0001、。，\s]|[はとも])([^\u0001、。，\s]{2,16}?)\s?(?:で|にて)(?=[^\u3041-\u3096すし]|\u0001|[ぁ-ん一-龥]|$)/);
+      if(!m){const q=f.match(/\b(?:at|from)\s+(?:the\s+|a\s+)?([a-z0-9&'’.\- ]{2,28}?)(?=\s+(?:for|on|with|by|using|and|it|costs?|was|i|paid|in)\b|\s*\u0001|[,，]|\s*$)/)||V.fold(s)!==s.toLowerCase()&&f.match(/(?:^|\s|\u0001)(?:o|tai)\s+([^\u0001,，]{2,24}?)(?=\s+(?:het|mat|gia|bang|voi|ton|tra)\b|\s*\u0001|[,，]|\s*$)/);if(q)m=[q[0],s.substr(q.index+q[0].lastIndexOf(q[1]),q[1].length)]}
+      if(!m){const q=s.match(/((?:[\uAC00-\uD7A3A-Za-z0-9]+\s)?[\uAC00-\uD7A3A-Za-z0-9]+)에서/);if(q)m=q}
+      if(m){const n=V.trim(m[1]);if([...show(n)].length>1&&!/^(?:家里?|公司|那里|这里|网上|外面|日本|东京|全部|合計|home|work|online|nha|집|회사)$/i.test(n)){const i=s.indexOf(m[1]);if(generic&&!shopCat)shopCat="";shop=n;shopCat=shopCat&&generic&&/店$|カフェ/.test(n)?shopCat:"";s=s.slice(0,i)+GAP+s.slice(i+m[1].length).replace(/^\s?(?:에서|で|にて)/,"");f=V.fold(s)}}}
+    /* what is left says what was bought */
+    const rest=s.split(GAP).flatMap(x=>x.split(/[，,、。]/)).map(x=>V.trim(x).replace(/^(?:(?:吃|喝|买|点|坐|交|付|充|订)了?|看了?(?!病|医|牙))(?=[^\s]{2,})(?!饭|药|车)/,"")).filter(x=>x&&/[A-Za-z\u00C0-\u1EF9\u3041-\u9FFF\uAC00-\uD7A3\uE000-\uF8FF]/.test(x)),item=rest.sort((a,b)=>b.length-a.length)[0]||"";
+    const known=ok((S.settings.learn||{})[nk(shop)])||ok((S.settings.learn||{})[nk(item)]),word1=(V.FOR.find(([c,re])=>ok(c)&&re.test(say))||[])[0]||"",brand=!generic&&shop?ok(shopCat)||ok(guessCat(shop))||(b=>b&&ok(b.c))(SHOP.find(shop))||(KO.n(shop)?ok(KO.kind(shop)[0]!=="other"&&KO.kind(shop)[0]):""):"";
+    let cat=known||(brand&&brand!=="daily"?brand:"")||(generic?ok(shopCat):"")||word1||brand||ok(ownMatch(item))||ok(item&&guessCat(item))||"";if(generic&&word1&&/^(?:mart|daily)$/.test(shopCat)&&/^(?:util|rent|phone|tax|med|trans)$/.test(word1))cat=word1;
+    return {date:d?d.date:"",pay,shop,item,cat,inc,sure:!!cat}},
+  parse(text,lg){const V=VOICE,{s,show}=V.figures(String(text||""),lg),f=V.fold(s);if(!s)return {items:[],score:0,text};
+    let A=V.amounts(V.hideDays(f));const P=[];
+    if(A.length){/* does the amount stand before or after what it was for? */
+      const lead=V.trim(V.noDays(s.slice(0,A[0].i))),front=A.length>1&&!lead&&!/[，,、]/.test(s.slice(0,A[0].i));
+      A.forEach((a,n)=>{const from=front?n?A[n].i:0:n?A[n-1].i+A[n-1].l:0,to=front?n+1<A.length?A[n+1].i:s.length:n+1<A.length?a.i+a.l:s.length;let t0=s.slice(from,a.i),t1=s.slice(a.i+a.l,to);
+        /* 680的咖啡，午饭1200: what follows a comma belongs to the next one */
+        if(!front&&n+1<A.length){const rest=s.slice(a.i+a.l,A[n+1].i),c=rest.search(/[，,、]|然后|还有|另外|\band\b|それから|あと|\brồi\b|\bvà\b|그리고/);if(c>0&&V.trim(rest.slice(0,c))){t1=rest.slice(0,c);A[n].l+=c}}
+        P.push({a,o:V.one(t0+"\u0001"+t1,lg,show)})})}
+    const cnSide=/微信|支付宝|淘宝|天猫|京东|拼多多|美团|饿了么|滴滴|盒马|瑞幸|海底捞|蜜雪|人民币|在中国|国内|回国/.test(s),only=!A.length&&f?V.one(s,lg,show):null;let day="",pay="";
+    const items=P.map(({a,o})=>{if(o.date)day=o.date;let cur=a.cur;if(!cur||cur==="?")cur=o.pay==="wechat"||o.pay==="alipay"||cnSide?"CNY":o.pay==="momo"?"VND":cur==="?"&&(a.v%1||a.v<50)&&o.pay!=="paypay"&&o.pay!=="ic"?"CNY":a.v%1?"USD":"JPY";
+      const v=CUR[cur].dec?Math.round(a.v*100)/100:Math.round(a.v),shop=show(o.shop||o.item),item=o.shop?show(o.item):"";return {date:o.date||day||ymd(new Date()),said:!!(o.date||day),tm:"",amt:v,cur,type:o.inc?"inc":"exp",why:"",shop:shop.slice(0,40),item:nk(item)===nk(shop)?"":item.slice(0,60),pay:o.inc?"":o.pay,cat:o.inc||o.cat||"other",sure:!!o.cat,src:"voice"}});
+    /* paid the same way, said once at the end */
+    const ways=[...new Set(items.map(i=>i.pay).filter(Boolean))];if(ways.length===1)items.forEach(i=>{if(!i.pay&&i.type==="exp")i.pay=ways[0]});
+    const n=items.length,score=items.reduce((q,i,k)=>q+(P[k].a.cur?5:3)+(i.cat!=="other"?2:0)+(P[k].o.shop?1:0)+(i.pay?1:0)+(P[k].o.date?1:0),0)/(n||1)+(only&&(only.cat||only.shop)?1:0);
+    return {items,score,text:show(s),part:only&&(only.cat||only.shop||only.item)?{shop:show(only.shop||only.item),cat:only.cat||"other",pay:only.pay,date:only.date}:null}},
+  /* the same text without its days, with everything else in place */
+  hideDays(f){for(let k=0;k<4;k++){const d=VOICE.day(f);if(!d||!d.l)break;f=f.slice(0,d.i)+" ".repeat(d.l)+f.slice(d.i+d.l)}return f},
+  noDays(s){const f=VOICE.hideDays(VOICE.fold(s));return [...s].map((c,i)=>f[i]===" "?" ":c).join("")},
+  /* several ways to hear it: take the one that makes the most sense as a payment */
+  best(list,lg){let b=null;list.forEach((t,i)=>{const r=VOICE.parse(t,lg),v=r.score-i*.35;if(t&&(!b||v>b.v))b={v,t,r}});return b}
+};
+/* listens in the chosen language and shows what it understood while the person is still speaking.
+   Where the browser cannot listen, the microphone on the phone's keyboard types into the same box. */
+function openVoice(text0){
+  const root=$("#sheetRoot");if(!root.firstElementChild)backFocus=document.activeElement;
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition,LS=VOICE.LANGS,kept=S.settings.say;let lg=LS.some(l=>l[0]===kept)?kept:lang(),rec=null,best=null,hush=0,slow=0,typed=false;
+  root.innerHTML=sheetShell(t("vo.t"),`<div class="vo"><div class="langs" role="group" aria-label="${esc(t("vo.lang"))}">${LS.map(l=>`<button data-l="${l[0]}" lang="${l[0]}">${l[1]}</button>`).join("")}</div>
+    <textarea id="voT" rows="2" maxlength="300" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${esc(t("vo.box"))}"></textarea>
+    <div class="got" id="voR" aria-live="polite"></div>
+    ${SR?`<button class="mic" id="voM" aria-pressed="false" aria-label="${esc(t("vo.tap"))}">${svg("mic")}</button>`:""}<p class="vsay" id="voS" role="status"></p>${SR?`<p class="foot-note">${esc(t("vo.note"))}</p>`:""}</div>
+    <div class="sheet-foot"><button class="btn primary" id="voGo" disabled>${esc(t("vo.next"))}</button></div>`);
+  const sheet=root.querySelector(".sheet"),box=$("#voT"),mic=$("#voM"),out=$("#voR"),here=()=>root.contains(sheet),say=k=>{$("#voS").textContent=k?t(k):""};
+  const show=b=>{best=b;const r=b&&b.r,I=r?r.items:[];
+    out.innerHTML=I.map(i=>{const c=catMap[i.cat]||catMap.other;return `<div class="brow"><span class="glyph">${stamp(c)}</span><span class="mid"><b>${esc(i.shop||catName(c[0]))}</b><span>${esc([i.item,dayLabel(parse(i.date),true),i.cat==="other"?"":catName(c[0]),i.pay?payName(i.pay):""].filter(Boolean).join(lat()?", ":"、"))}</span></span><span class="amt">${i.type==="inc"?"+":""}${esc(fmt(i.amt,i.cur))}${i.cur!=="JPY"?`<small>${esc(inYen(i.amt,i.cur))}</small>`:""}</span></div>`}).join("");
+    const go=$("#voGo");go.disabled=!(I.length||r&&r.part);go.textContent=I.length>1?t("vo.many",String(I.length)):t("vo.next")};
+  const stop=quiet=>{clearTimeout(hush);clearTimeout(slow);const r=rec;rec=null;if(r){r.onresult=r.onerror=r.onend=r.onstart=r.onaudiostart=null;try{quiet?r.abort():r.stop()}catch(e){}}if(mic&&here()){mic.setAttribute("aria-pressed","false");mic.classList.remove("heard");mic.setAttribute("aria-label",t("vo.tap"))}};
+  const go=()=>{const r=best&&best.r;if(!r||!(r.items.length||r.part))return;stop(true);const text=r.text.trim();
+    if(r.items.length>1){openShots([{items:r.items}]);return}
+    const i=r.items[0]||{amt:"",cur:"JPY",type:"exp",date:r.part.date||ymd(new Date()),shop:r.part.shop,item:"",pay:r.part.pay,cat:r.part.cat},inc=i.type==="inc";
+    openSheet(null,{voice:text,draft:{cur:i.cur,cat:i.cat,pay:i.pay,date:i.date,total:i.amt,item:inc?i.item||i.shop:i.item,merchant:i.shop,sure:true,dated:true}},i.type)};
+  /* the words are complete: one payment opens the form, several open the list */
+  const finish=()=>{const b=best;stop();if(!here())return;if(b&&b.r.items.length){go();return}say(b&&b.t?"vo.noamt":"vo.none")};
+  const listen=()=>{
+    if(!SR||rec)return;box.blur();typed=false;box.value="";show(null);let heard="",began=false;
+    const r=rec=new SR();r.lang=LS.find(l=>l[0]===lg)[2];r.interimResults=true;r.continuous=false;r.maxAlternatives=5;
+    mic.setAttribute("aria-pressed","true");mic.setAttribute("aria-label",t("vo.stop"));say("vo.wait");
+    const on=()=>{if(rec!==r)return;if(!here()){stop(true);return}if(!began){began=true;clearTimeout(slow);say("vo.on");slow=setTimeout(()=>{if(rec===r&&!heard){stop(true);say("vo.none")}},12e3)}};
+    r.onstart=r.onaudiostart=on;
+    r.onresult=ev=>{if(rec!==r)return;if(!here()){stop(true);return}on();
+      /* some phones send the whole sentence again with every new word, others only the new piece */
+      let base="",last=[],done=true;for(let i=0;i<ev.results.length;i++){const q=ev.results[i],a=[...q].map(x=>String(x.transcript||"").trim()).filter(Boolean);if(!a.length)continue;const so=last[0]||"";if(so&&!a[0].startsWith(so))base=(base+" "+so).trim();last=a;done=done&&q.isFinal}
+      const all=last.map(x=>(base+" "+x).trim());if(!all.length)return;const b=VOICE.best(all,lg);if(!b)return;
+      if(b.t!==heard){heard=b.t;box.value=b.r.text||b.t;show(b);mic.classList.add("heard")}
+      clearTimeout(slow);clearTimeout(hush);const I=b.r.items;if(done){hush=setTimeout(finish,I.length?350:1200);return}
+      hush=setTimeout(finish,I.length?1600:4000)};
+    r.onerror=ev=>{if(rec!==r)return;const k=ev.error;if(heard&&k!=="not-allowed"){finish();return}stop(true);if(here())say(k==="not-allowed"?"vo.deny":k==="network"?"vo.net":k==="no-speech"||k==="aborted"?"vo.none":"vo.key")};
+    r.onend=()=>{if(rec!==r)return;finish()};
+    slow=setTimeout(()=>{if(rec===r&&!began)say("vo.key")},4000);
+    try{r.start()}catch(e){stop(true);say("vo.key")}};
+  const pressed=()=>{root.querySelectorAll("[data-l]").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.l===lg);});box.lang=lg;box.placeholder=LS.find(l=>l[0]===lg)[3]};
+  root.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{lg=b.dataset.l;S.settings.say=lg;saveSettings();pressed();const was=!!rec;stop(true);if(typed&&box.value.trim())show(VOICE.best([box.value],lg));else if(SR&&(was||!box.value))listen()});
+  root.querySelectorAll("[data-close]").forEach(x=>x.onclick=()=>{stop(true);root.innerHTML=""});
+  if(mic)mic.onclick=()=>{if(rec){if(best&&best.r.items.length)finish();else{stop();say("vo.tap")}}else listen()};
+  box.onfocus=()=>{if(rec)stop(true);say(best&&best.r.items.length?"":"vo.type")};box.oninput=()=>{typed=true;say("");show(box.value.trim()?VOICE.best([box.value],lg):null)};
+  box.onkeydown=ev=>{if(ev.key==="Enter"&&!ev.isComposing){ev.preventDefault();go()}};
+  $("#voGo").onclick=go;pressed();
+  if(text0){box.value=text0;typed=true;show(VOICE.best([text0],lg))}else if(SR)listen();else say("vo.key");
+}
 /* ================= sheets ================= */
 function sheetShell(title,inner,headHTML){return `<div class="scrim" data-close></div><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="in3">
   <div class="sheet-head">${headHTML||`<h2>${esc(title)}</h2>`}<button class="x" data-close aria-label="${esc(t("ed.cancel"))}">${svg("x")}</button></div>${inner}</div></div>`}
@@ -2876,6 +3264,7 @@ new MutationObserver(ms=>{for(const m of ms){const gone=[...m.removedNodes].filt
 let backFocus=null;
 const layers=new MutationObserver(()=>{const top=!!$("#catRoot").firstElementChild,open=top||!!$("#sheetRoot").firstElementChild;$("#sheetRoot").inert=top;const was=document.documentElement.classList.contains("lock");
   document.documentElement.classList.toggle("lock",open);["#head","#main","nav.tabs"].forEach(q=>{$(q).inert=open});
+  if(open&&!was&&Date.now()-toastAt>250)$("#toastRoot").innerHTML="";
   if(!open&&was){S.onRates=null;if(backFocus&&backFocus.isConnected)backFocus.focus({preventScroll:true});backFocus=null}});["#sheetRoot","#catRoot"].forEach(q=>layers.observe($(q),{childList:true}));
 document.addEventListener("keydown",ev=>{if(ev.key!=="Escape")return;if(S.catClose){S.catClose();return}if($("#sheetRoot").firstElementChild)$("#sheetRoot").innerHTML=""});
 /* keep the sheet and its save button above the phone keyboard */
@@ -2916,7 +3305,7 @@ function openSheet(existing,scan,startType,opts){
   opts=opts||{};const root=$("#sheetRoot");if(!root.firstElementChild)backFocus=document.activeElement;
   let d=scan&&scan.draft;const fresh=!existing&&!opts.draft;
   const newest=t2=>allEntries().filter(x=>x.type===t2&&!x.demo).sort((a,b)=>(b.ts||0)-(a.ts||0))[0]||{};
-  const e=existing?Object.assign({},existing):opts.draft?Object.assign({},opts.draft):{type:startType||"exp",cur:d?d.cur:"JPY",cat:d?d.cat:firstCat("exp","food"),pay:d&&d.pay||newest("exp").pay||"",date:d?d.date:ymd(new Date()),amt:d&&d.total?d.total:"",note:"",shop:d?d.merchant:""};
+  const e=existing?Object.assign({},existing):opts.draft?Object.assign({},opts.draft):{type:startType||"exp",cur:d?d.cur:"JPY",cat:d?d.cat:firstCat("exp","food"),pay:d&&d.pay||newest("exp").pay||"",date:d?d.date:ymd(new Date()),amt:d&&d.total?d.total:"",note:d&&d.item||"",shop:d?d.merchant:""};
   const lastVia=newest("fx").via;
   const st={type:e.type,cur2:e.cur2||(existing?"CNY":newest("fx").cur2&&fxDests().includes(newest("fx").cur2)&&!S.fxTo?newest("fx").cur2:fxTo()),cur:e.cur||"JPY",cat:e.cat||firstCat("exp","food"),pay:LEGACY_PAY[e.pay]||e.pay||"",via:LEGACY_VIA[e.via]||e.via||(existing?"":LEGACY_VIA[lastVia]||lastVia||"wise"),amt2Dirty:!!e.amt2&&!e.est,catPicked:!fresh||!!scan,sh:existing?!!e.sh:famDef(e.cat||firstCat("exp","food")),shSet:!!existing,
     hint:d&&d.cat!=="other"?d.cat:null,all:false,memo:!!scan,done:false};
@@ -2927,16 +3316,16 @@ function openSheet(existing,scan,startType,opts){
   const freq=fresh&&!scan?frequent().slice(0,6):[];
   const val=(id,v)=>{const x=$("#"+id);return x?x.value:v};
   const head=()=>`<div class="kinds">${["exp","inc","fx"].map(k=>`<button data-type="${k}" aria-pressed="${st.type===k}">${esc(t("kind."+k))}</button>`).join("")}</div>`;
-  const scanned=()=>scan?`<div class="scanned" id="scanBox">${scan.thumb?`<img src="${scan.thumb}" alt="">`:""}<div role="status">${scanSay()}</div>${scan.busy?`<button class="linkbtn" data-scan-stop>${esc(t("scan.stop"))}</button>`:d&&d.list?`<button class="linkbtn" data-shots>${esc(t("shots.open"))}</button>`:""}</div>`:"";
+  const scanned=()=>scan&&scan.voice?`<div class="scanned" id="scanBox"><span class="mc">${svg("mic")}</span><div role="status"><q>${esc(scan.voice)}</q>${d.total?"":`<small>${esc(t("vo.noamt"))}</small>`}</div><button class="linkbtn" data-again>${esc(t("vo.again"))}</button></div>`:scan?`<div class="scanned" id="scanBox">${scan.thumb?`<img src="${scan.thumb}" alt="">`:""}<div role="status">${scanSay()}</div>${scan.busy?`<button class="linkbtn" data-scan-stop>${esc(t("scan.stop"))}</button>`:d&&d.list?`<button class="linkbtn" data-shots>${esc(t("shots.open"))}</button>`:""}</div>`:"";
   const gotSay=low=>{const c=d.cat&&d.cat!=="other"&&catMap[d.cat]?catName(d.cat):"",w=[c,d.pay?payName(d.pay):""].filter(Boolean).join(lat()?", ":"、");if(low)return w?`<small>${esc(t("scan.got",w))}</small>`:"";return (w?`<b>${esc(t("scan.got",w))}</b>`:"")+`<small>${esc(t(c?"scan.tap":"scan.nocat")+(d.pay?"":t("scan.nopay")))}</small>`};
   /* two amounts that both could be it: none is filled in, the person taps the right one */
   const unclear=()=>!!(d&&!d.list&&!scan.busy&&!mine.amt&&d.ask&&d.ask.length>1);
-  const scanSay=()=>unclear()?`<b>${esc(t("scan.which"))}</b><div class="alts">${d.ask.map((v,i)=>`<button data-alt="${i}">${esc(fmt(v,d.cur))}</button>`).join("")}</div>${gotSay(true)}`:scan.busy?`<span class="spin sm" aria-hidden="true"></span> ${esc(t(scan.say))}${scan.say==="scan.loading"&&scan.share<1?` <span class="num" id="ocrPct">${Math.round(scan.share*100)}%</span><small>${esc(t("scan.wait"))}</small>`:""}`
+  const scanSay=()=>unclear()?`<b>${esc(t("scan.which"))}</b><div class="alts">${d.ask.map((v,i)=>`<button data-alt="${i}">${esc(fmt(v,d.cur))}</button>`).join("")}</div>${gotSay(true)}`:scan.busy?`<span class="spin sm" aria-hidden="true"></span> ${esc(t(scan.say))}${/load/.test(scan.say)&&scan.share<1?` <span class="num" id="ocrPct" data-k="${scan.say}">${Math.round(scan.share*100)}%</span>${scan.say==="scan.loading"?`<small>${esc(t("scan.wait"))}</small>`:""}`:""}`
     :scan.why&&!d?`<b>${esc(t(scan.why))}</b>`:`${d&&d.total&&!d.sure&&!mine.amt?`<b>${esc(t("scan.unsure"))}</b>${d.list?"":gotSay(true)}`:d&&d.total&&!d.list?gotSay():esc(d&&d.list?t("scan.many",String(d.list.items.length)):t(d&&d.many?"scan.many0":"ed.scannedLow"))}${d&&d.total&&!d.dated?`<br><b>${esc(t("scan.nodate"))}</b>`:""}${d&&!mine.shop&&d.merchant&&(d.old||d.vague)?`<small>${esc(t(d.old?"scan.old":"scan.vague"))}</small>`:""}`;
   /* the slip is still being read: what is found goes into the form, except where the person has already put something */
   const mine={},own=(k,x)=>{mine[k]=true;return x};
   if(scan){
-    scan.paint=()=>{const b=$("#scanBox");if(!b)return;const p=$("#ocrPct");if(p&&scan.busy&&scan.say==="scan.loading"&&scan.share<1){p.textContent=Math.round(scan.share*100)+"%";return}b.outerHTML=scanned();wireScan()};
+    scan.paint=()=>{const b=$("#scanBox");if(!b)return;const p=$("#ocrPct");if(p&&scan.busy&&/load/.test(scan.say)&&scan.share<1&&p.dataset.k===scan.say){p.textContent=Math.round(scan.share*100)+"%";return}b.outerHTML=scanned();wireScan();padSee()};
     scan.free=()=>root.contains(scan.at)&&!mine.amt&&!mine.shop&&!scan.held;
     scan.fill=x=>{
       if(!root.contains(scan.at))return;if(x)d=x;else if(!scan.busy)d=d&&d.sure?d:null;
@@ -2945,12 +3334,13 @@ function openSheet(existing,scan,startType,opts){
         if(!mine.amt&&(x.sure||!scan.busy)){const v=x.total&&!unclear()?grp(x.total):"";if(i.value!==v){i.value=v;got=!!v}}
         if(!mine.date&&x.dated&&set("#date",x.date)){$("#date").onchange();mine.date=false}
         if(!mine.shop&&x.merchant)set("#shop",x.merchant);
+        if(!mine.item&&x.item&&$("#itemL")){set("#note",x.item);$("#itemL").hidden=false}
         if(!mine.pay&&x.pay&&x.pay!==st.pay){const p=$("#paySel");if([...p.options].some(o=>o.value===x.pay)){p.value=x.pay;p.onchange();mine.pay=false}}
         if(!mine.shop&&!mine.cat&&x.cat!=="other")st.hint=x.cat;onAmt();if(got&&!calm()){const b=$("#amtBox");b.classList.remove("got");void b.offsetWidth;b.classList.add("got")}}
       scan.paint()};
   }
   const stopScan=()=>{if(scan&&scan.busy){scan.stopped=true;scan.busy=false}};
-  const wireScan=()=>{const b=root.querySelector("[data-scan-stop]");if(b)b.onclick=()=>{stopScan();scan.paint()};const l=root.querySelector("[data-shots]");if(l)l.onclick=()=>openShots([d.list]);root.querySelectorAll("[data-alt]").forEach(x=>x.onclick=()=>{const i=$("#amt");i.value=grp(d.ask[+x.dataset.alt]);own("amt");onAmt();scan.paint()})};
+  const wireScan=()=>{const b=root.querySelector("[data-scan-stop]");if(b)b.onclick=()=>{stopScan();scan.paint()};const ag=root.querySelector("[data-again]");if(ag)ag.onclick=()=>openVoice();const l=root.querySelector("[data-shots]");if(l)l.onclick=()=>openShots([d.list]);root.querySelectorAll("[data-alt]").forEach(x=>x.onclick=()=>{const i=$("#amt");i.value=grp(d.ask[+x.dataset.alt]);own("amt");onAmt();scan.paint()})};
   function body(){
     const kind=kindOf();
     if(st.type!=="fx"&&(!catMap[st.cat]||catMap[st.cat][5]!==kind))st.cat=firstCat(kind);
@@ -2978,16 +3368,16 @@ function openSheet(existing,scan,startType,opts){
   function quickBody(){
     const exp=st.type==="exp",free=exp?"shop":"note";
     return sheetShell(t("ed.new"),`${scanned()}
-      <div class="amtbox" id="amtBox"><input id="amt" inputmode="none" placeholder="0" value="${esc(e.type!=="fx"?grp(e.amt):"")}" autocomplete="off" aria-label="${esc(t("ed.amount"))}"><small id="amtU"></small></div>
+      <div class="amtbox" id="amtBox">${scan?`<button class="fix" data-pad aria-label="${esc(t("ed.fixAmt"))}">${svg("pen")}</button>`:""}<input id="amt" inputmode="none" placeholder="0" value="${esc(e.type!=="fx"?grp(e.amt):"")}" autocomplete="off" aria-label="${esc(t("ed.amount"))}"><small id="amtU"></small></div>
       <div class="conv num" id="conv"></div>
-      <div class="opts" id="opts">${exp&&!scan?`<button data-scan>${svg("camera")}${esc(t("act.scan"))}</button>`:""}
+      <div class="opts" id="opts">${exp&&!scan?`<button data-scan>${svg("camera")}${esc(t("act.scan"))}</button><button class="ico" data-say aria-label="${esc(t("vo.btn"))}">${svg("mic")}</button>`:""}
         <label><span id="dateL">${esc(dayLabel(parse(e.date),true))}</span><input type="date" id="date" value="${esc(e.date)}" aria-label="${esc(t("ed.date"))}"></label>
         ${drop("curSel",curName(st.cur),[...new Set([...myCurs(),st.cur])].map(k=>[k,curName(k)+" "+FLAG_TXT[k]]),st.cur,t("cur.pick"))}
         ${scan?"":`<button data-memo aria-expanded="${st.memo}">${esc(t(exp?"ed.shop":"ed.note"))}</button>`}
         ${exp?drop("paySel",payName(st.pay)||t("ed.pay"),[["",t("unset")],...paysFor(st.pay).map(p=>[p[0],pick(p.slice(1))])],st.pay,t("ed.pay")):""}
         ${exp&&fam()?drop("famSel",FAMS().find(x=>x[0]===famV())[1],FAMS(),famV(),t("fam.tog")):""}
         ${exp&&!scan?`<button data-import>${svg("card")}${esc(t("imp.t"))}</button>`:""}</div>
-      <input class="input memo" id="${free}" value="${esc(e[free]||"")}" maxlength="40" autocomplete="off" enterkeyhint="done" placeholder="${esc(t(exp?"ed.shopMemo":"ed.notePh"))}" aria-label="${esc(t(exp?"ed.shopMemo":"ed.note"))}" ${st.memo?"":"hidden"}>
+      ${exp&&scan?`<div class="two"><label><span>${esc(t("ed.shop"))}</span><input class="memo" id="shop" value="${esc(e.shop||"")}" maxlength="40" autocomplete="off" enterkeyhint="done"></label><label id="itemL" ${e.note?"":"hidden"}><span>${esc(t("ed.item"))}</span><input id="note" value="${esc(e.note||"")}" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="${esc(t("ed.itemPh"))}"></label></div>`:`<input class="input memo" id="${free}" value="${esc(e[free]||"")}" maxlength="40" autocomplete="off" enterkeyhint="done" placeholder="${esc(t(exp?"ed.shopMemo":"ed.notePh"))}" aria-label="${esc(t(exp?"ed.shopMemo":"ed.note"))}" ${st.memo?"":"hidden"}>`}
       <div class="pane" id="pane"></div>
       <div class="pad" id="pad">${["1","2","3","4","5","6","7","8","9","dot","0","del"].map(k=>`<button data-k="${k}"${k==="del"?` aria-label="${esc(t("ed.back"))}"`:""}>${k==="del"?`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11v12H9l-5-6zM12 10l4 4M16 10l-4 4"/></svg>`:k==="dot"?esc(dotKey()):k}</button>`).join("")}</div>`,head());
   }
@@ -3009,13 +3399,16 @@ function openSheet(existing,scan,startType,opts){
     else if(k==="."){if(!v.includes("."))v=(v||"0")+"."}
     else if(/^0+$/.test(k)&&k.length>1){if(+v)v+=k}
     else if(!(v.includes(".")&&v.split(".")[1].length>=dec))v=(v+k).replace(/^0+(?=\d)/,"");
-    if(v.replace(".","").length>11)return;own("amt");i.value=v;st.all=false;onAmt();
+    if(v.replace(".","").length>11)return;own("amt");st.pad=true;i.value=v;st.all=false;onAmt();
   }
+  /* an amount that was read or heard needs no keypad; tapping it brings the keypad up */
+  const padSee=()=>{const s=root.querySelector(".sheet");if(s&&scan)s.classList.toggle("known",!st.pad&&(!!scan.busy||typed()>0))};
+  const padUp=()=>{if(!scan||st.pad)return;st.pad=true;padSee();const p=$("#pad");if(p)p.scrollIntoView({block:"end",behavior:calm()?"auto":"smooth"})};
   function onAmt(){
     const i=$("#amt"),end=i.selectionStart===i.value.length||document.activeElement!==i;
     if(/^[\d,]+(\.\d*)?$/.test(i.value)&&end){const [a,b]=i.value.replace(/,/g,"").split("."),v=Number(a||0).toLocaleString("en-US")+(b==null?"":"."+b);if(v!==i.value)i.value=v}
     $("#amtBox").style.setProperty("--n",digitW(i.value||"0"));$("#amtU").textContent=mark(st.cur).trim();
-    pane();updateConv();
+    pane();updateConv();padSee();
   }
   function tapCat(id,b){
     if(st.done)return;
@@ -3026,14 +3419,14 @@ function openSheet(existing,scan,startType,opts){
   }
   function wireQuick(){
     const i=$("#amt"),memo=root.querySelector(".memo"),sheet=root.querySelector(".sheet");sheet.classList.add("add");
-    i.oninput=()=>{own("amt");onAmt()};i.onfocus=()=>{if(st.all){st.all=false;pane()}};
+    i.oninput=()=>{own("amt");onAmt()};const ab=$("#amtBox");if(scan)ab.onclick=()=>{padUp();i.focus({preventScroll:true})};i.onfocus=()=>{if(st.all){st.all=false;pane()}};
     let hold;const del=root.querySelector("[data-k=del]");del.onpointerdown=()=>{hold=setTimeout(()=>key("clear"),500)};del.onpointerup=del.onpointerleave=del.onpointercancel=()=>clearTimeout(hold);
     $("#pad").onclick=ev=>{const b=ev.target.closest("[data-k]");if(b)key(b.dataset.k)};
     $("#pane").onclick=ev=>{const b=ev.target.closest("button");if(!b)return;const x=b.dataset;
       if(x.cat)tapCat(x.cat,b);else if("more" in x){st.all=true;pane()}
       else if("catEdit" in x)openCats(kindOf(),made=>{if(made)st.hint=made;pane()});
       else if(x.quick){const f=freq[+x.quick];if(!f||st.done)return;const ne=famMark({id:uidGen(),type:"exp",date:ymd(new Date()),amt:f.amt,cur:f.cur,cat:f.cat,pay:f.pay||"",shop:f.shop||"",note:"",ts:Date.now(),r:snapRates()});if(putEntry(ne))landed(ne)}};
-    const sc=root.querySelector("[data-scan]"),im=root.querySelector("[data-import]");if(sc)sc.onclick=()=>actions.scan();if(im)im.onclick=()=>openPasteSheet();
+    const sc=root.querySelector("[data-scan]"),im=root.querySelector("[data-import]");const sy=root.querySelector("[data-say]");if(sy)sy.onclick=()=>openVoice();if(sc)sc.onclick=()=>actions.scan();if(im)im.onclick=()=>openPasteSheet();
     const dt=$("#date");dt.onclick=()=>{try{dt.showPicker()}catch(x){}};dt.onchange=()=>{own("date");if(!dt.value)dt.value=ymd(new Date());$("#dateL").textContent=dayLabel(parse(dt.value),true);updateConv()};
     const label=x=>x.previousElementSibling;
     const cs=$("#curSel");cs.onchange=()=>{own("cur");st.cur=cs.value;label(cs).textContent=curName(st.cur);root.querySelector("[data-k=dot]").textContent=dotKey();if(!CUR[st.cur].dec)i.value=i.value.split(".")[0];onAmt()};
@@ -3041,8 +3434,9 @@ function openSheet(existing,scan,startType,opts){
     const fs=$("#famSel");if(fs)fs.onchange=()=>{st.shSet=!!fs.value;st.sh=fs.value==="1";label(fs).textContent=FAMS().find(x=>x[0]===fs.value)[1]};
     const mb=root.querySelector("[data-memo]");if(mb)mb.onclick=()=>{st.memo=true;memo.hidden=false;mb.setAttribute("aria-expanded","true");memo.focus()};
     memo.oninput=()=>{if(memo.id!=="shop")return;own("shop");const g=guessCat(memo.value);if(g!==st.hint){st.hint=g;pane()}};
+    const it=$("#itemL")&&$("#note");if(it){it.oninput=()=>own("item");it.onfocus=()=>sheet.classList.add("typing");it.onblur=()=>setTimeout(()=>{if(it.isConnected&&!/^(?:shop|note)$/.test((document.activeElement||{}).id||""))sheet.classList.remove("typing")},250)}
     /* the phone's keyboard takes the keypad's place; wait a moment so a tap on a category still lands */
-    memo.onfocus=()=>sheet.classList.add("typing");memo.onblur=()=>setTimeout(()=>{if(memo.isConnected&&document.activeElement!==memo)sheet.classList.remove("typing")},250);
+    memo.onfocus=()=>sheet.classList.add("typing");memo.onblur=()=>setTimeout(()=>{if(memo.isConnected&&document.activeElement!==memo&&document.activeElement!==it)sheet.classList.remove("typing")},250);
     sheet.onkeydown=ev=>{if(ev.key!=="Enter"||ev.isComposing||!/^(amt|shop|note)$/.test(ev.target.id))return;ev.preventDefault();
       const b=root.querySelector("#pane [data-cat][aria-pressed=true]");if(b)tapCat(b.dataset.cat,b);else if(ev.target===memo)memo.blur();else toast(t(typed()>0?"ed.tapCat":"ed.needAmt"))};
     if(scan){scan.at=sheet;wireScan()}
@@ -3077,8 +3471,11 @@ function openSheet(existing,scan,startType,opts){
       const g=num($("#amt2").value,c2);
       if(a>0&&g>0){const loss=a-g*ref;c.innerHTML=esc(t("ed.fxRate",quote(c2,a/g,3),loss>0?t("ed.loss",fmt(loss,"JPY")):t("ed.gain",fmt(-loss,"JPY"))))+(!st.amt2Dirty&&est?`<br>${esc(t("ed.estHint",viaName(st.via)))}`:"")}
       else c.textContent=a>0&&!est?t("ed.noEst"):"";return}
-    const others=myCurs().filter(k=>k!==st.cur).slice(0,quick()?2:3),l=liveSrc(),old=!l||!l.ts||Date.now()-l.ts>24*36e5;
-    const tw=quick()&&st.type==="exp"&&a>0?twins($("#date").value||ymd(new Date()),a,st.cur)[0]:null;c.classList.toggle("twin",!!tw);if(tw){c.textContent=t(scan?"twin.scan":"twin.is",fmt(a,st.cur),tw.shop||catName(tw.cat));return}
+    const snap=existing&&existing.cur===st.cur&&existing.r||null,far=st.cur!=="JPY",others=myCurs().filter(k=>k!==st.cur&&!(far&&k==="JPY")).slice(0,far?1:quick()?2:3),l=liveSrc(),old=!l||!l.ts||Date.now()-l.ts>24*36e5;
+    const tw=quick()&&st.type==="exp"&&a>0?twins($("#date").value||ymd(new Date()),a,st.cur)[0]:null;c.classList.toggle("twin",!!tw);c.classList.toggle("yen",far&&a>0);const say=tw?t(scan&&!scan.voice?"twin.scan":"twin.is",fmt(a,st.cur),tw.shop||catName(tw.cat)):"";
+    /* an amount in foreign money: the yen stand in full size, with the rate they come from */
+    if(far&&a>0){c.innerHTML=`<b>${esc(inYen(a,st.cur,snap))}</b><small>${esc(yenRate(st.cur,snap))}${old&&!snap?` ${freshHTML()}`:""}</small>${say?`<em>${esc(say)}</em>`:""}`;return}
+    if(tw){c.textContent=say;return}
     c.innerHTML=a>0&&others.length?`<b>${esc("≈ "+others.map(k=>fmt(a*rateOf(null,st.cur)/rateOf(null,k),k)).join(lat()?", ":"，"))}</b>${quick()&&!old?"":` <span class="freshrow">${freshHTML()}</span>`}`:"";
   }
   const press=(attr,v)=>root.querySelectorAll(`[data-${attr}]`).forEach(y=>y.setAttribute("aria-pressed",y.dataset[attr]===v));
@@ -3104,11 +3501,11 @@ function openSheet(existing,scan,startType,opts){
     if(st.type==="fx"){const g=num($("#amt2").value,st.cur2);if(!(g>0)){toast(t("ed.needIn"));$("#amt2").focus();return false}if(!out.r[st.cur2])out.r=Object.assign({},out.r,{[st.cur2]:rates()[st.cur2]});Object.assign(out,{cur:"JPY",amt2:g,cur2:st.cur2,via:st.via},st.amt2Dirty?{}:{est:true})}
     else Object.assign(out,st.cur!=="JPY"&&!out.r[st.cur]?{r:Object.assign({},out.r,{[st.cur]:rates()[st.cur]})}:{},{cur:st.cur,cat:st.cat,pay:st.type==="exp"?st.pay:"",shop:st.type==="exp"?val("shop","").trim():(existing&&existing.shop||"")});
     ["demo","rcpt","src","mid","fixed","tm"].forEach(k=>{const v=(existing&&existing[k])||(opts.draft&&opts.draft[k]);if(v)out[k]=v});
-    if(!existing&&scan)out.rcpt=true;if(out.type==="exp"&&(fam()?st.sh:e.sh))out.sh=true;
+    if(!existing&&scan)if(scan.voice)out.src="voice";else out.rcpt=true;if(out.type==="exp"&&(fam()?st.sh:e.sh))out.sh=true;
     let msg="";if(out.type==="exp"&&out.shop&&st.catPicked&&learn(out.shop,out.cat))msg=t("learned",out.shop,catName(out.cat));
-    const kept=scan&&d&&!d.many&&out.type==="exp"&&out.shop&&SHOP.remember(d.id,d.raw,out.shop,out.cat)&&nk(out.shop)!==nk(d.merchant);
+    const shot=scan&&!scan.voice,kept=shot&&d&&!d.many&&out.type==="exp"&&out.shop&&SHOP.remember(d.id,d.raw,out.shop,out.cat)&&nk(out.shop)!==nk(d.merchant);
     /* a picture of a payment that is in the ledger already adds nothing, unless the person says it was a second one */
-    const twin=!existing&&scan&&out.type==="exp"?twins(out.date,out.amt,out.cur)[0]:null;
+    const twin=!existing&&shot&&out.type==="exp"?twins(out.date,out.amt,out.cur)[0]:null;
     if(twin){const fill=fillUp([{why:"same",had:twin,shop:out.shop,pay:out.pay}]);if(!commit()){fill.back();return false}
       close();S.day=null;render();toast(t("twin.kept",fmt(out.amt,out.cur),twin.shop||catName(twin.cat)),t("twin.both"),()=>{fill.back();if(putEntry(out))landed(out,"",true)});return true}
     if(!putEntry(out,existing&&existing.date))return false;if(kept)msg=t("scan.kept",out.shop);
@@ -3120,7 +3517,7 @@ function openSheet(existing,scan,startType,opts){
   function landed(x,say,sure){
     close();S.fresh=x.id;S.day=null;if(S.tab==="list"){S.f={q:"",cat:null,on:false};jumpTo(x)}render();if(S.tab==="list")window.scrollTo({top:0,behavior:calm()?"auto":"smooth"});
     const tw=!sure&&x.type==="exp"&&twins(x.date,x.amt,x.cur,x.id).length;
-    toast(tw?t("twin.two",fmt(x.amt,x.cur)):(say?say+" ":t("scan.saved",x.shop||catName(x.cat),fmt(x.amt,x.cur))),t(tw?"twin.one":"undo"),()=>{removeEntry(x);render()});
+    toast(tw?t("twin.two",fmt(x.amt,x.cur)):(say?say+" ":t("scan.saved",x.shop||catName(x.cat),fmt(x.amt,x.cur)+(x.cur==="JPY"?"":(lat()?" (":"（")+inYen(x.amt,x.cur,x.r)+(lat()?")":"）")))),t(tw?"twin.one":"undo"),()=>{removeEntry(x);render()});
   }
   function close(){stopScan();root.innerHTML=""}
   paint(true);
@@ -3901,8 +4298,9 @@ function demoEntries(){
 
 /* ================= misc ================= */
 let toastT=null;
+let toastAt=0;
 function toast(msg,actLabel,act){
-  const r=$("#toastRoot");
+  const r=$("#toastRoot");toastAt=Date.now();
   r.innerHTML=`<div class="toast" role="status"><span>${esc(msg)}</span>${actLabel?`<button id="toastAct">${esc(actLabel)}</button>`:""}</div>`;
   if(actLabel)$("#toastAct").onclick=()=>{act();r.innerHTML=""};
   clearTimeout(toastT);toastT=setTimeout(()=>r.innerHTML="",actLabel?5000:2600);
