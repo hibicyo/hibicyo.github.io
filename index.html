@@ -211,6 +211,9 @@ nav.tabs .fab{width:64px;height:64px;border-radius:50%;background:var(--blue);co
 .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px} .pad button{height:56px;border-radius:16px;background:var(--mist);font:500 28px var(--num);display:grid;place-items:center} .pad button:active{background:var(--mist2)} .pad .i{width:28px;height:28px}
 .all .pad{display:none} @media (pointer:coarse){.typing .pad{display:none}}
 .scanned{display:flex;gap:14px;align-items:center;background:var(--mist);border-radius:16px;padding:10px 14px 10px 10px;margin:4px 0 8px;font-size:13px} .scanned img{width:44px;height:56px;object-fit:cover;border-radius:8px;flex:none} .scanned>div{flex:1;min-width:0} .scanned small{display:block;font-size:13px;color:var(--stone);margin-top:2px} .scanned .spin.sm{vertical-align:-2px;margin-right:4px} .scanned .linkbtn{flex:none;min-height:44px}
+.frog{flex:none;width:80px;height:66px;margin:0 -4px 0 0;overflow:hidden} .frog.big{width:156px;height:128px;margin:0} .frog .ln{stroke:#12163A;stroke-width:2.4;stroke-linejoin:round} .frog .ec{opacity:0} .frog .gum{transform-origin:0 -36px;transform:scaleY(.3)}
+.frog .lid{animation:fOpen .95s .35s var(--ease)} .frog .gum{animation:fGum .95s .35s var(--ease)} .frog .bite{animation:fBite .95s .35s linear backwards} .frog .all{transform-origin:0 0;animation:fChew .42s 1.3s ease-in-out infinite alternate} .frog .eo{animation:fOff .01s 1.3s forwards} .frog .ec{animation:fOn .01s 1.3s forwards}
+@keyframes fOpen{0%,100%{transform:none}20%,66%{transform:translateY(-15px)}} @keyframes fGum{0%,100%{transform:scaleY(.3)}20%,66%{transform:scaleY(1)}} @keyframes fBite{0%,10%{transform:translateY(-104px)}34%,42%{transform:translateY(-44px)}70%,100%{transform:none}} @keyframes fChew{from{transform:scale(1.05,.93)}to{transform:scale(.97,1.04)}} @keyframes fOff{to{opacity:0}} @keyframes fOn{to{opacity:1}}
 .amtbox.got{animation:got .3s var(--ease)} @keyframes got{from{transform:translateY(10px);opacity:.2}}
 .labrow{display:flex;justify-content:space-between;align-items:center;margin:-8px 0 -4px}
 
@@ -258,7 +261,7 @@ nav.tabs .fab{width:64px;height:64px;border-radius:50%;background:var(--blue);co
 .mic{position:relative;display:grid;place-items:center;width:80px;height:80px;margin:20px auto 12px;border-radius:50%;background:var(--blue);color:var(--on)} .mic .i{width:32px;height:32px;position:relative} .mic::before{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;z-index:0} .mic[aria-pressed="true"]{background:var(--sun);color:#12163A} .mic[aria-pressed="true"]::before{animation:hear 1.5s ease-in-out infinite alternate} .mic.heard::before{animation-duration:.5s!important} @keyframes hear{from{transform:scale(1)}to{transform:scale(1.22)}}
 .vsay{text-align:center;font-size:16px;line-height:1.5;min-height:24px;margin:0} .vo .foot-note{text-align:center;margin-inline:auto}
 @media (max-height:660px){.mic{width:64px;height:64px;margin:12px auto 8px}.vo textarea{min-height:76px}}
-@media (max-width:350px){.vo .langs{gap:4px} .snap .btn{font-size:14px;gap:6px;padding:0 6px} .sheet-head{gap:0} .sheet-head .kinds{margin-left:-10px;min-width:0} .sheet-head .kinds button{padding:0 9px;font-size:15px;letter-spacing:-.01em} .wrap{padding-inline:20px} .sky{width:calc(100% + 40px);margin-inline:-20px} .grid2{gap:8px} .sheet .in3{padding-inline:20px} .dawn{width:calc(100% + 40px);margin-inline:-20px} .mhelp{margin-inline:-20px;padding-inline:20px} .opts{margin:0 -20px;padding-inline:20px} .sheet-foot{margin-inline:-20px;padding-inline:20px} nav.tabs .in2{padding:0 4px} .adj{grid-template-columns:minmax(0,1fr) 60px 56px 56px;gap:6px} .adj label{font-size:13px;letter-spacing:-.02em}}
+@media (max-width:350px){.scanned .frog{width:64px;height:53px} .vo .langs{gap:4px} .snap .btn{font-size:14px;gap:6px;padding:0 6px} .sheet-head{gap:0} .sheet-head .kinds{margin-left:-10px;min-width:0} .sheet-head .kinds button{padding:0 9px;font-size:15px;letter-spacing:-.01em} .wrap{padding-inline:20px} .sky{width:calc(100% + 40px);margin-inline:-20px} .grid2{gap:8px} .sheet .in3{padding-inline:20px} .dawn{width:calc(100% + 40px);margin-inline:-20px} .mhelp{margin-inline:-20px;padding-inline:20px} .opts{margin:0 -20px;padding-inline:20px} .sheet-foot{margin-inline:-20px;padding-inline:20px} nav.tabs .in2{padding:0 4px} .adj{grid-template-columns:minmax(0,1fr) 60px 56px 56px;gap:6px} .adj label{font-size:13px;letter-spacing:-.02em}}
 @media (max-height:720px){.pad button{height:48px}.cats button{min-height:66px;gap:3px;padding-top:5px}.pane{min-height:136px}.amtbox,.amtbox input{height:64px;line-height:64px}.amtbox{font-size:min(60px,calc((var(--cw) - 90px - var(--pen,0px))/var(--n,1)))}}
 @media (max-height:660px){.sheet .in3{padding-top:4px}.pad{gap:6px;margin-top:6px}.pad button{height:44px}.cats button{min-height:58px;gap:2px;padding-top:3px}.cats .glyph{width:30px;height:30px}.pane{min-height:120px}.amtbox,.amtbox input{height:52px;line-height:52px}.amtbox{font-size:min(50px,calc((var(--cw) - 90px - var(--pen,0px))/var(--n,1)))}.opts{padding-block:4px 8px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
@@ -1815,7 +1818,7 @@ const actions={
 };
 
 /* ================= boot (data lives in this browser) ================= */
-const APP_VER="4.1";
+const APP_VER="4.2";
 function loadStore(){
   const raw=localStorage.getItem(LS_KEY);if(!raw)return;
   let j=null;try{j=JSON.parse(raw);const d=cleanData(j);S.months=d.months;S.settings=d.settings;S.mail=d.mail;syncCats();lsStamp=raw}
@@ -3147,13 +3150,21 @@ async function readPicture(img,stopped,tell,found,when){
   /* a reader gave up, most likely for lack of memory: once more with a single one */
   catch(e){if(stopped()||!OCR.up())throw e;OCR.rest();return go({...READER,workers:1})}
 }
+/* While a picture is read, a small frog purse eats it. がま口, the clasp purse, means "toad's mouth"; and かえる is both "frog" and "to come back", as money should. */
+function frogPic(src,big){const G="#D8F3DA",rim=d=>`<path d="${d}" fill="none" stroke="#12163A" stroke-width="9" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#F4C95D" stroke-width="4.600" stroke-linecap="round"/>`;
+  return `<svg class="frog${big?" big":""}" viewBox="-62 -100 124 102" aria-hidden="true"><clipPath id="frogIn"><path d="M-60-140H60V-31H-60z"/></clipPath><g class="all"><path class="ln gum" d="M-47 -56H47V-36H-47Z" fill="#FFB9B5"/>
+<g class="lid"><circle class="ln" cx="-25" cy="-68" r="13.500" fill="${G}"/><circle class="ln" cx="25" cy="-68" r="13.500" fill="${G}"/><path class="ln" d="M-49 -38C-49 -60 -28 -69 0 -69S49 -60 49 -38Q0 -28 -49 -38Z" fill="${G}"/><path d="M-35 -70C-30 -61 -20 -61 -14 -66.800Q0 -69 14 -66.800C20 -61 30 -61 35 -70L37 -56H-37Z" fill="${G}"/><ellipse cx="-36" cy="-50" rx="6" ry="3.600" fill="#FFB9B0"/><ellipse cx="36" cy="-50" rx="6" ry="3.600" fill="#FFB9B0"/><g class="eo" fill="#12163A"><circle cx="-25" cy="-69" r="4"/><circle cx="25" cy="-69" r="4"/></g><path class="ln ec" d="M-31 -67q6 -6 12 0M19 -67q6 -6 12 0" fill="none" stroke-linecap="round"/>${rim("M-49 -38Q0 -28 49 -38")}<circle class="ln" cx="-5" cy="-41" r="5" fill="#F4C95D"/></g>
+${src?`<g clip-path="url(#frogIn)"><g class="bite"><rect class="ln" x="-18" y="-34" width="36" height="46" rx="3" fill="#fff"/><image href="${src}" x="-16" y="-32" width="32" height="42" preserveAspectRatio="xMidYMin slice"/></g></g>`:""}
+<path class="ln" d="M-49 -37C-62 -14 -48 -2 -28 -2H28C48 -2 62 -14 49 -37Q0 -27 -49 -37Z" fill="${G}"/><path d="M-53 -19C-52 -7 -42 -3.200 -28 -3.200H28C42 -3.200 52 -7 53 -19C44 -9 26 -9.500 0 -9.500S-44 -9 -53 -19Z" fill="#B4E3BE"/>${rim("M-49 -37Q0 -27 49 -37")}<circle class="ln" cx="5" cy="-39.500" r="5" fill="#F4C95D"/></g></svg>`}
+/* a small copy of a picture: enough to recognise it, light enough to move */
+const smallPic=img=>{const th=document.createElement("canvas"),k=Math.min(1,360/Math.max(img.naturalWidth,img.naturalHeight));th.width=img.naturalWidth*k;th.height=img.naturalHeight*k;th.getContext("2d").drawImage(img,0,0,th.width,th.height);return th.toDataURL("image/jpeg",.6)};
 async function handleFile(file){
   try{localStorage.removeItem(CAM)}catch(e){}if(!file)return;
   /* the form opens at once; what is on the slip appears in it line by line */
   const url=URL.createObjectURL(file),img=new Image(),scan={thumb:url,busy:true,say:"scan.reading2",share:0};let end;scan.end=new Promise(z=>end=z);
   openSheet(null,scan);const off=()=>!!scan.stopped;let d=null,why="";
   try{img.src=url;await img.decode()}catch(e){why="scan.fail"}
-  if(!why&&!off()){const th=document.createElement("canvas"),k=Math.min(1,360/Math.max(img.naturalWidth,img.naturalHeight));th.width=img.naturalWidth*k;th.height=img.naturalHeight*k;th.getContext("2d").drawImage(img,0,0,th.width,th.height);scan.thumb=th.toDataURL("image/jpeg",.6);
+  if(!why&&!off()){scan.thumb=smallPic(img);
     try{d=await readPicture(img,off,(k,p)=>{scan.say=k;scan.share=p;scan.paint()},x=>scan.fill(x),await SHOT.when(file))}catch(e){why="scan.netfail";console.warn(e)}}
   scan.busy=false;scan.why=why;URL.revokeObjectURL(url);if(d&&d.list&&!off()&&scan.free()){end();openShots([d.list]);return}if(!off())scan.fill(d);end();
 }
@@ -3161,10 +3172,10 @@ async function handleFile(file){
 async function handleFiles(files){
   try{localStorage.removeItem(CAM)}catch(e){}const F=[...files||[]].slice(0,30);if(F.length<2)return handleFile(F[0]);
   const root=$("#sheetRoot");if(!root.firstElementChild)backFocus=document.activeElement;
-  root.innerHTML=sheetShell(t("shots.read"),`<div class="wel" role="status"><span class="spin sm"></span><p id="shotsAt"></p></div>`);
+  root.innerHTML=sheetShell(t("shots.read"),`<div class="wel"><div id="shotsFrog">${frogPic("",true)}</div><p id="shotsAt" role="status"></p></div>`);
   const at=$("#shotsAt"),off=()=>!at.isConnected,lists=[];let lost=0;root.querySelectorAll("[data-close]").forEach(x=>x.onclick=()=>root.innerHTML="");
   for(let i=0;i<F.length&&!off();i++){const url=URL.createObjectURL(F[i]),img=new Image();at.textContent=t("shots.at",String(i+1),String(F.length));let d=null;
-    try{img.src=url;await img.decode();d=await readPicture(img,off,(k,p)=>{at.textContent=k==="scan.loading"&&p<1?t("scan.loading")+" "+Math.round(p*100)+"%":t("shots.at",String(i+1),String(F.length))},()=>{},await SHOT.when(F[i]))}catch(e){console.warn(e)}
+    try{img.src=url;await img.decode();if(!off())$("#shotsFrog").innerHTML=frogPic(smallPic(img),true);d=await readPicture(img,off,(k,p)=>{at.textContent=k==="scan.loading"&&p<1?t("scan.loading")+" "+Math.round(p*100)+"%":t("shots.at",String(i+1),String(F.length))},()=>{},await SHOT.when(F[i]))}catch(e){console.warn(e)}
     URL.revokeObjectURL(url);img.src="";
     if(d&&d.list)lists.push(d.list);else if(d&&d.total)lists.push({items:[asItem(d)]});else lost++}
   if(!off())openShots(lists,lost);
@@ -3427,16 +3438,18 @@ function openSheet(existing,scan,startType,opts){
   const freq=fresh&&!scan?frequent().slice(0,6):[];
   const val=(id,v)=>{const x=$("#"+id);return x?x.value:v};
   const head=()=>`<div class="kinds">${["exp","inc","fx"].map(k=>`<button data-type="${k}" aria-pressed="${st.type===k}">${esc(t("kind."+k))}</button>`).join("")}</div>`;
-  const scanned=()=>scan&&scan.voice?`<div class="scanned" id="scanBox"><span class="mc">${svg("mic")}</span><div role="status"><q>${esc(scan.voice)}</q>${d.total?"":`<small>${esc(t("vo.noamt"))}</small>`}</div><button class="linkbtn" data-again>${esc(t("vo.again"))}</button></div>`:scan?`<div class="scanned" id="scanBox">${scan.thumb?`<img src="${scan.thumb}" alt="">`:""}<div role="status">${scanSay()}</div>${scan.busy?`<button class="linkbtn" data-scan-stop>${esc(t("scan.stop"))}</button>`:d&&d.list?`<button class="linkbtn" data-shots>${esc(t("shots.open"))}</button>`:""}</div>`:"";
+  const scanned=()=>scan&&scan.voice?`<div class="scanned" id="scanBox"><span class="mc">${svg("mic")}</span><div role="status"><q>${esc(scan.voice)}</q>${d.total?"":`<small>${esc(t("vo.noamt"))}</small>`}</div><button class="linkbtn" data-again>${esc(t("vo.again"))}</button></div>`:scan?`<div class="scanned" id="scanBox">${scan.busy?frogPic(scan.thumb):scan.thumb?`<img src="${scan.thumb}" alt="">`:""}<div role="status">${scanSay()}</div>${scan.busy?`<button class="linkbtn" data-scan-stop>${esc(t("scan.stop"))}</button>`:d&&d.list?`<button class="linkbtn" data-shots>${esc(t("shots.open"))}</button>`:""}</div>`:"";
   const gotSay=low=>{const c=d.cat&&d.cat!=="other"&&catMap[d.cat]?catName(d.cat):"",w=[c,d.pay?payName(d.pay):""].filter(Boolean).join(lat()?", ":"、");if(low)return w?`<small>${esc(t("scan.got",w))}</small>`:"";return (w?`<b>${esc(t("scan.got",w))}</b>`:"")+`<small>${esc(t(c?"scan.tap":"scan.nocat")+(d.pay?"":t("scan.nopay")))}</small>`};
   /* two amounts that both could be it: none is filled in, the person taps the right one */
   const unclear=()=>!!(d&&!d.list&&!scan.busy&&!mine.amt&&d.ask&&d.ask.length>1);
-  const scanSay=()=>unclear()?`<b>${esc(t("scan.which"))}</b><div class="alts">${d.ask.map((v,i)=>`<button data-alt="${i}">${esc(fmt(v,d.cur))}</button>`).join("")}</div>${d.page?`<button class="linkbtn all" data-allpaid>${esc(t("scan.allpaid"))}</button>`:""}${gotSay(true)}`:scan.busy?`<span class="spin sm" aria-hidden="true"></span> ${esc(t(scan.say))}${/load/.test(scan.say)&&scan.share<1?` <span class="num" id="ocrPct" data-k="${scan.say}">${Math.round(scan.share*100)}%</span>${scan.say==="scan.loading"?`<small>${esc(t("scan.wait"))}</small>`:""}`:""}`
+  const scanSay=()=>unclear()?`<b>${esc(t("scan.which"))}</b><div class="alts">${d.ask.map((v,i)=>`<button data-alt="${i}">${esc(fmt(v,d.cur))}</button>`).join("")}</div>${d.page?`<button class="linkbtn all" data-allpaid>${esc(t("scan.allpaid"))}</button>`:""}${gotSay(true)}`:scan.busy?`${esc(t(scan.say))}${/load/.test(scan.say)&&scan.share<1?` <span class="num" id="ocrPct" data-k="${scan.say}">${Math.round(scan.share*100)}%</span>${scan.say==="scan.loading"?`<small>${esc(t("scan.wait"))}</small>`:""}`:""}`
     :scan.why&&!d?`<b>${esc(t(scan.why))}</b>`:`${d&&d.total&&!d.sure&&!mine.amt?`<b>${esc(t("scan.unsure"))}</b>${d.list?"":gotSay(true)}`:d&&d.total&&!d.list?gotSay():esc(d&&d.list?t("scan.many",String(d.list.items.length)):t(d&&d.many?"scan.many0":"ed.scannedLow"))}${d&&d.total&&!d.dated?`<br><b>${esc(t("scan.nodate"))}</b>`:""}${d&&!mine.shop&&d.merchant&&(d.old||d.vague)?`<small>${esc(t(d.old?"scan.old":"scan.vague"))}</small>`:""}`;
   /* the slip is still being read: what is found goes into the form, except where the person has already put something */
   const mine={},own=(k,x)=>{mine[k]=true;return x};
   if(scan){
-    scan.paint=()=>{const b=$("#scanBox");if(!b)return;const p=$("#ocrPct");if(p&&scan.busy&&/load/.test(scan.say)&&scan.share<1&&p.dataset.k===scan.say){p.textContent=Math.round(scan.share*100)+"%";return}b.outerHTML=scanned();wireScan();padSee()};
+    scan.paint=()=>{const b=$("#scanBox");if(!b)return;const p=$("#ocrPct");if(p&&scan.busy&&/load/.test(scan.say)&&scan.share<1&&p.dataset.k===scan.say){p.textContent=Math.round(scan.share*100)+"%";return}
+      if(scan.busy&&b.querySelector(".frog")){const im=b.querySelector("image");if(im&&im.getAttribute("href")!==scan.thumb)im.setAttribute("href",scan.thumb);b.querySelector("[role=status]").innerHTML=scanSay();padSee();return}
+      b.outerHTML=scanned();wireScan();padSee()};
     scan.free=()=>root.contains(scan.at)&&!mine.amt&&!mine.shop&&!scan.held;
     scan.fill=x=>{
       if(!root.contains(scan.at))return;if(x)d=x;else if(!scan.busy)d=d&&d.sure?d:null;
